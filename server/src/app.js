@@ -1,0 +1,84 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import rateLimit from 'express-rate-limit';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+import authRoutes from './routes/authRoutes.js';
+import superAdminRoutes from './routes/superAdminRoutes.js';
+import { notFound, errorHandler } from './middleware/errorMiddleware.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const app = express();
+
+// Security HTTP headers
+app.use(helmet({
+  crossOriginResourcePolicy: false,
+}));
+
+// CORS configuration
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  process.env.CLIENT_ORIGIN
+].filter(Boolean);
+
+app.use(cors({
+  origin: (origin, callback) => {
+    // allow requests with no origin (like mobile apps, curl, postman)
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(null, true); // Dev permissive
+  },
+  credentials: true
+}));
+
+// Rate limiter for authentication routes
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100, // 100 attempts per window
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many authentication attempts from this IP, please try again after 15 minutes.'
+  }
+});
+
+// Parsers
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// Logging
+if (process.env.NODE_ENV !== 'test') {
+  app.use(morgan('dev'));
+}
+
+// Static files for uploads (profile photos, documents, receipts)
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+
+// Health Check API
+app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'ONLINE',
+    system: 'Enterprise School ERP Management Platform',
+    timestamp: new Date().toISOString(),
+    uptime: Math.floor(process.uptime()),
+    boardSupport: ['CBSE', 'ICSE', 'State Board', 'IB']
+  });
+});
+
+// Mount Routes
+app.use('/api/auth', authLimiter, authRoutes);
+app.use('/api/superadmin', superAdminRoutes);
+
+// Error handling
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;

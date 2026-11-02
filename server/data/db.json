@@ -1,0 +1,575 @@
+{
+  "schools": [
+    {
+      "name": "Delhi Public International School",
+      "code": "DPIS-MAIN",
+      "board": "CBSE",
+      "affiliationNumber": "CBSE/AFF/2026/10293",
+      "logoUrl": "/assets/school-logo.svg",
+      "sealUrl": "/assets/school-seal.png",
+      "address": {
+        "street": "Sector 14, Institutional Area",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "pincode": "110001",
+        "country": "India"
+      },
+      "contact": {
+        "phone": "+91 11 4982 0000",
+        "email": "info@delhipublic.edu.in",
+        "website": "https://delhipublic.edu.in"
+      },
+      "currency": "INR",
+      "currencySymbol": "₹",
+      "academicYearStartMonth": 4,
+      "settings": {
+        "allowOnlineFeePayment": true,
+        "sendWhatsappAlerts": true,
+        "enableMultiBranch": true,
+        "autoGenerateAdmissionNumber": true,
+        "themePrimaryColor": "#4f46e5"
+      },
+      "modulesEnabled": {
+        "admissions": true,
+        "attendance": true,
+        "examinations": true,
+        "fees": true,
+        "lms": true,
+        "transport": true,
+        "library": true,
+        "hostel": true,
+        "medical": true,
+        "aiAssistant": true,
+        "hrPayroll": true
+      },
+      "status": "active",
+      "_id": "e671f8a2c5e5b8821c27a6b1",
+      "createdAt": "2026-11-02T07:37:50.006Z",
+      "updatedAt": "2026-11-02T07:37:50.006Z"
+    }
+  ],
+  "branchs": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchName": "Main Campus (Sector 14)",
+      "branchCode": "DPIS-DEL-01",
+      "address": "Sector 14, Institutional Area, New Delhi",
+      "phone": "+91 11 4982 0001",
+      "email": "main@delhipublic.edu.in",
+      "isMainBranch": true,
+      "status": "active",
+      "_id": "3b4fd394caa89b2aa0bd110f",
+      "createdAt": "2026-11-02T07:37:50.011Z",
+      "updatedAt": "2026-11-02T07:37:50.011Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchName": "South City Campus (Gurugram)",
+      "branchCode": "DPIS-GUR-02",
+      "address": "South City II, Golf Course Ext., Gurugram, Haryana",
+      "phone": "+91 124 4982 0002",
+      "email": "gurugram@delhipublic.edu.in",
+      "isMainBranch": false,
+      "status": "active",
+      "_id": "eaeb74e82b2a9f6cb32305e7",
+      "createdAt": "2026-11-02T07:37:50.011Z",
+      "updatedAt": "2026-11-02T07:37:50.011Z"
+    }
+  ],
+  "academicyears": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "yearName": "2026-2027",
+      "startDate": "2026-04-01",
+      "endDate": "2027-03-31",
+      "isCurrent": true,
+      "status": "active",
+      "_id": "c674039e13808c01a106662b",
+      "createdAt": "2026-11-02T07:37:50.011Z",
+      "updatedAt": "2026-11-02T07:37:50.011Z"
+    }
+  ],
+  "users": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Vikramaditya",
+      "lastName": "Singhania",
+      "email": "superadmin@schoolerp.in",
+      "phone": "+91 99000 11223",
+      "passwordHash": "$2a$10$Qq1e0q0EVKq9DZLlJS9vBeVv94zzGxvaK63t.RKI9b0TIh26GLSwq",
+      "role": "super_admin",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 1,
+      "lastLoginAt": "2026-11-02T07:42:42.218Z",
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "68e4a42c67ea7501430a1cfe",
+      "createdAt": "2026-11-02T07:42:23.605Z",
+      "updatedAt": "2026-11-02T07:42:42.290Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Dr. Anand",
+      "lastName": "Poddar",
+      "email": "owner@schoolerp.in",
+      "phone": "+91 99000 11224",
+      "passwordHash": "$2a$10$Qq1e0q0EVKq9DZLlJS9vBeVv94zzGxvaK63t.RKI9b0TIh26GLSwq",
+      "role": "school_owner",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "5e187c90da6be9cae3036d0d",
+      "createdAt": "2026-11-02T07:42:23.606Z",
+      "updatedAt": "2026-11-02T07:42:23.606Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Dr. Meenakshi",
+      "lastName": "Sundaram",
+      "email": "principal@schoolerp.in",
+      "phone": "+91 98111 22334",
+      "passwordHash": "$2a$10$Qq1e0q0EVKq9DZLlJS9vBeVv94zzGxvaK63t.RKI9b0TIh26GLSwq",
+      "role": "principal",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "10d78f9a743d86c8478fba39",
+      "createdAt": "2026-11-02T07:42:23.606Z",
+      "updatedAt": "2026-11-02T07:42:23.606Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Rajesh",
+      "lastName": "Kulkarni",
+      "email": "teacher@schoolerp.in",
+      "phone": "+91 98222 33445",
+      "passwordHash": "$2a$10$hRoottj0SpFW9CP94qnliOvvRvvEUIn8r4Tlpgqi6Le7.n3/vUCwG",
+      "role": "teacher",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "54b917305f072e8e344a45d4",
+      "createdAt": "2026-11-02T07:42:23.607Z",
+      "updatedAt": "2026-11-02T07:42:23.607Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Aarav",
+      "lastName": "Sharma",
+      "email": "student@schoolerp.in",
+      "phone": "+91 98333 44556",
+      "passwordHash": "$2a$10$DU9XPydww2s0gMkb.StIvu/XB5dsA2zJHn9IV5v7o8yXOmUrYv.NC",
+      "role": "student",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "e56c42dd6a173cc6eef110e0",
+      "createdAt": "2026-11-02T07:42:23.607Z",
+      "updatedAt": "2026-11-02T07:42:23.607Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Rajesh",
+      "lastName": "Sharma",
+      "email": "parent@schoolerp.in",
+      "phone": "+91 98444 55667",
+      "passwordHash": "$2a$10$EsK5rE39Mb.wG38N3W13d.hDhbVkRvXZ2RQoUC0Ihkindq2e8QjJ6",
+      "role": "parent",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "e3821bff90a77c0a404c0907",
+      "createdAt": "2026-11-02T07:42:23.607Z",
+      "updatedAt": "2026-11-02T07:42:23.607Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Suresh",
+      "lastName": "Agarwal",
+      "email": "accountant@schoolerp.in",
+      "phone": "+91 98555 66778",
+      "passwordHash": "$2a$10$Qq1e0q0EVKq9DZLlJS9vBeVv94zzGxvaK63t.RKI9b0TIh26GLSwq",
+      "role": "accountant",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "45ff246303d7b1cfadf6b785",
+      "createdAt": "2026-11-02T07:42:23.607Z",
+      "updatedAt": "2026-11-02T07:42:23.607Z"
+    }
+  ],
+  "classs": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "className": "Class 10",
+      "classNumeric": 10,
+      "stream": "General",
+      "status": "active",
+      "_id": "e0c498d163519111b4d46350",
+      "createdAt": "2026-11-02T07:42:23.608Z",
+      "updatedAt": "2026-11-02T07:42:23.608Z"
+    }
+  ],
+  "sections": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "classId": "e0c498d163519111b4d46350",
+      "sectionName": "A",
+      "roomNumber": "Room 301",
+      "maxCapacity": 40,
+      "classTeacherId": null,
+      "status": "active",
+      "_id": "80748a74cda8539cad7a9f2f",
+      "createdAt": "2026-11-02T07:42:23.608Z",
+      "updatedAt": "2026-11-02T07:42:23.608Z"
+    }
+  ],
+  "subjects": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "subjectName": "English Communicative",
+      "subjectCode": "ENG-101",
+      "type": "Core",
+      "creditHours": 5,
+      "status": "active",
+      "_id": "f4390cc96a0d3e579d8e7d28",
+      "createdAt": "2026-11-02T07:42:23.608Z",
+      "updatedAt": "2026-11-02T07:42:23.608Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "subjectName": "Mathematics Standard",
+      "subjectCode": "MATH-041",
+      "type": "Core",
+      "creditHours": 6,
+      "status": "active",
+      "_id": "16323bf4063ffed664cd37f8",
+      "createdAt": "2026-11-02T07:42:23.608Z",
+      "updatedAt": "2026-11-02T07:42:23.608Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "subjectName": "Science & Technology",
+      "subjectCode": "SCI-086",
+      "type": "Core",
+      "creditHours": 6,
+      "status": "active",
+      "_id": "79bd05d3cd050f4a2ce194d2",
+      "createdAt": "2026-11-02T07:42:23.608Z",
+      "updatedAt": "2026-11-02T07:42:23.608Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "subjectName": "Social Science",
+      "subjectCode": "SST-087",
+      "type": "Core",
+      "creditHours": 5,
+      "status": "active",
+      "_id": "079e23c2ccfa4afae977b185",
+      "createdAt": "2026-11-02T07:42:23.608Z",
+      "updatedAt": "2026-11-02T07:42:23.608Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "subjectName": "Information Technology",
+      "subjectCode": "IT-402",
+      "type": "Elective",
+      "creditHours": 4,
+      "status": "active",
+      "_id": "280b9970ea0f68b0a3af351e",
+      "createdAt": "2026-11-02T07:42:23.608Z",
+      "updatedAt": "2026-11-02T07:42:23.608Z"
+    }
+  ],
+  "students": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "userId": "e56c42dd6a173cc6eef110e0",
+      "admissionNumber": "ADM-2026-001",
+      "rollNumber": "101",
+      "currentClassId": "e0c498d163519111b4d46350",
+      "currentSectionId": "80748a74cda8539cad7a9f2f",
+      "currentAcademicYearId": "c674039e13808c01a106662b",
+      "firstName": "Aarav",
+      "middleName": "",
+      "lastName": "Sharma",
+      "dob": "2010-05-15",
+      "gender": "Male",
+      "bloodGroup": "B+",
+      "category": "General",
+      "religion": "Hindu",
+      "nationality": "Indian",
+      "motherTongue": "Hindi",
+      "aadharNumber": "XXXX-XXXX-1234",
+      "address": {
+        "residential": "Flat 402, Royal Enclave, New Delhi",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "pincode": "110025"
+      },
+      "emergencyContact": {
+        "contactPerson": "Rajesh Sharma",
+        "relationship": "Father",
+        "phone": "+91 98765 43210"
+      },
+      "admissionDate": "2026-04-01",
+      "status": "active",
+      "profilePhoto": "/assets/avatars/student1.jpg",
+      "_id": "65b3c76deeedb7a1ea758560",
+      "createdAt": "2026-11-02T07:42:23.608Z",
+      "updatedAt": "2026-11-02T07:42:23.608Z"
+    }
+  ],
+  "employees": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "userId": "54b917305f072e8e344a45d4",
+      "employeeCode": "EMP-T-042",
+      "designation": "Senior PGT Mathematics",
+      "department": "Academics",
+      "joiningDate": "2021-06-15",
+      "qualification": "M.Sc. Mathematics, B.Ed.",
+      "experienceYears": 8,
+      "specialization": "Advanced Calculus & Algebra",
+      "employmentType": "Full-Time",
+      "employmentStatus": "Active",
+      "assignedSubjects": [],
+      "assignedClasses": [],
+      "emergencyContact": {
+        "contactPerson": "Sunita Verma",
+        "relationship": "Spouse",
+        "phone": "+91 98111 22334"
+      },
+      "bankDetails": {
+        "bankName": "State Bank of India",
+        "accountNumber": "XXXXXX5678",
+        "ifscCode": "SBIN0001234",
+        "panNumber": "ABCDE1234F"
+      },
+      "salaryStructure": {
+        "basicSalary": 45000,
+        "hra": 18000,
+        "da": 9000,
+        "allowances": 3000,
+        "pfDeduction": 5400,
+        "tdsDeduction": 2000,
+        "netSalary": 64600
+      },
+      "_id": "ae2c3d846e9e79d4c75461de",
+      "createdAt": "2026-11-02T07:42:23.609Z",
+      "updatedAt": "2026-11-02T07:42:23.609Z"
+    }
+  ],
+  "feeinvoices": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "studentId": null,
+      "academicYearId": null,
+      "invoiceNumber": "INV-2026-Q1-001",
+      "billingCycle": "Quarter 1 (Apr - Jun 2026)",
+      "lineItems": [
+        {
+          "feeHeadName": "Tuition Fee",
+          "originalAmount": 18000,
+          "discountAmount": 0,
+          "payableAmount": 18000
+        },
+        {
+          "feeHeadName": "Computer & Lab Fee",
+          "originalAmount": 3500,
+          "discountAmount": 0,
+          "payableAmount": 3500
+        },
+        {
+          "feeHeadName": "Development Fee",
+          "originalAmount": 2500,
+          "discountAmount": 0,
+          "payableAmount": 2500
+        }
+      ],
+      "totalAmount": 24500,
+      "paidAmount": 24500,
+      "balanceAmount": 0,
+      "dueDate": "2026-04-15",
+      "lateFineApplied": 0,
+      "status": "Paid",
+      "paymentHistory": [],
+      "_id": "38fb5486c23e8c7ac3650f6e",
+      "createdAt": "2026-11-02T07:42:23.609Z",
+      "updatedAt": "2026-11-02T07:42:23.609Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "studentId": null,
+      "academicYearId": null,
+      "invoiceNumber": "INV-2026-Q2-002",
+      "billingCycle": "Quarter 2 (Jul - Sep 2026)",
+      "lineItems": [
+        {
+          "feeHeadName": "Tuition Fee",
+          "originalAmount": 18000,
+          "discountAmount": 0,
+          "payableAmount": 18000
+        },
+        {
+          "feeHeadName": "Computer & Lab Fee",
+          "originalAmount": 3500,
+          "discountAmount": 0,
+          "payableAmount": 3500
+        },
+        {
+          "feeHeadName": "Development Fee",
+          "originalAmount": 2500,
+          "discountAmount": 0,
+          "payableAmount": 2500
+        }
+      ],
+      "totalAmount": 24500,
+      "paidAmount": 10000,
+      "balanceAmount": 14500,
+      "dueDate": "2026-07-15",
+      "lateFineApplied": 0,
+      "status": "Partially Paid",
+      "paymentHistory": [],
+      "_id": "c7f80005658ce1e7b84d902d",
+      "createdAt": "2026-11-02T07:42:23.609Z",
+      "updatedAt": "2026-11-02T07:42:23.609Z"
+    }
+  ],
+  "notices": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "title": "CBSE Board Examination Registration 2026-27",
+      "content": "Registration for Class 10 & 12 Board Examinations has commenced. Please verify LOC details.",
+      "targetAudience": "All",
+      "priority": "Urgent",
+      "publishDate": "2026-11-02T07:42:23.610Z",
+      "expiryDate": null,
+      "isEmergency": false,
+      "createdBy": null,
+      "_id": "31f8be0e8f29836c788b07bc",
+      "createdAt": "2026-11-02T07:42:23.610Z",
+      "updatedAt": "2026-11-02T07:42:23.610Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "title": "Inter-School Science & AI Exhibition",
+      "content": "DPIS invites student innovators for the National Science & Robotics Challenge next Friday.",
+      "targetAudience": "Students",
+      "priority": "High",
+      "publishDate": "2026-11-02T07:42:23.610Z",
+      "expiryDate": null,
+      "isEmergency": false,
+      "createdBy": null,
+      "_id": "032aa14dc46b4472fdfd86bb",
+      "createdAt": "2026-11-02T07:42:23.610Z",
+      "updatedAt": "2026-11-02T07:42:23.610Z"
+    }
+  ],
+  "examinations": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "academicYearId": "c674039e13808c01a106662b",
+      "examName": "Mid-Term Examination 2026",
+      "examType": "Half_Yearly",
+      "startDate": "2026-09-15",
+      "endDate": "2026-09-28",
+      "gradingSystem": "CBSE_CCE",
+      "isPublished": true,
+      "status": "active",
+      "_id": "2c6bafce8ddb7e1f75276081",
+      "createdAt": "2026-11-02T07:42:23.609Z",
+      "updatedAt": "2026-11-02T07:42:23.609Z"
+    }
+  ],
+  "auditlogs": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": null,
+      "userName": "System Initializer",
+      "userRole": "super_admin",
+      "action": "INITIALIZE",
+      "module": "SYSTEM",
+      "targetEntity": "Enterprise ERP Setup",
+      "entityId": null,
+      "description": "System successfully provisioned with CBSE board curriculum and master admin profiles.",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Browser/1.0",
+      "timestamp": "2026-11-02T07:42:20.305Z",
+      "_id": "b144f21f13d4c944630f1a6b",
+      "createdAt": "2026-11-02T07:42:23.610Z",
+      "updatedAt": "2026-11-02T07:42:23.610Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-02T07:42:42.012Z",
+      "_id": "6034b52ad97dec80a2fda23c",
+      "createdAt": "2026-11-02T07:42:42.223Z",
+      "updatedAt": "2026-11-02T07:42:42.223Z"
+    }
+  ],
+  "attendances": []
+}
