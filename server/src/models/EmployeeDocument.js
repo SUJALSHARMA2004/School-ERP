@@ -16,3 +16,4 @@ const defaultSchema = {
 
 export const EmployeeDocument = registerModel('EmployeeDocument', null, defaultSchema);
 export default EmployeeDocument;
+

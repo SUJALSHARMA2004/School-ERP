@@ -62,11 +62,11 @@ export const Login = () => {
             <GraduationCap className="w-9 h-9" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Delhi Public International School
+            Career Convent High School Garhi
           </h1>
           <div className="inline-flex items-center space-x-2 mt-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-300">
             <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span className="font-medium">CBSE Affiliation # 2026/10293</span>
+            <span className="font-medium">MP Affiliation # 2026/10293</span>
             <span className="text-slate-600">•</span>
             <span className="text-brand-400 font-semibold">Enterprise ERP</span>
           </div>

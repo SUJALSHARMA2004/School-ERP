@@ -18,3 +18,4 @@ const defaultSchema = {
 
 export const HomeworkSubmission = registerModel('HomeworkSubmission', null, defaultSchema);
 export default HomeworkSubmission;
+

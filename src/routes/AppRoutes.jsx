@@ -6,12 +6,22 @@ import Login from '../pages/auth/Login';
 import Dashboard from '../pages/superadmin/Dashboard';
 import SchoolsManagement from '../pages/superadmin/SchoolsManagement';
 import AuditLogs from '../pages/superadmin/AuditLogs';
+
+// Phase 2 Views
 import StudentDirectory from '../pages/student/StudentDirectory';
 import StudentProfile360 from '../pages/student/StudentProfile360';
 import TeacherDirectory from '../pages/teacher/TeacherDirectory';
 import ParentDashboard from '../pages/parent/ParentDashboard';
 import StudentDashboard from '../pages/studentportal/StudentDashboard';
 import TeacherDashboard from '../pages/teacherportal/TeacherDashboard';
+
+// Phase 3 Views
+import StudentAttendance from '../pages/attendance/StudentAttendance';
+import StaffAttendance from '../pages/attendance/StaffAttendance';
+import ExamList from '../pages/examination/ExamList';
+import MarksEntry from '../pages/examination/MarksEntry';
+import ReportCardGenerator from '../pages/examination/ReportCardGenerator';
+
 import ModulePlaceholder from '../pages/common/ModulePlaceholder';
 import {
   GraduationCap,
@@ -83,7 +93,7 @@ export const AppRoutes = () => {
         <Route path="schools" element={<SchoolsManagement />} />
         <Route path="audit-logs" element={<AuditLogs />} />
 
-        {/* Phase 2: Live Functional Modules */}
+        {/* Phase 2: Live Modules */}
         <Route path="students" element={<StudentDirectory />} />
         <Route path="students/:id/360" element={<StudentProfile360 />} />
         <Route path="teachers" element={<TeacherDirectory />} />
@@ -93,41 +103,16 @@ export const AppRoutes = () => {
         <Route path="portal/student" element={<StudentDashboard />} />
         <Route path="portal/teacher" element={<TeacherDashboard />} />
 
+        {/* Phase 3: Attendance Engine */}
+        <Route path="attendance" element={<StudentAttendance />} />
+        <Route path="attendance/staff" element={<StaffAttendance />} />
+
+        {/* Phase 3: Examinations & CBSE CCE Report Cards */}
+        <Route path="examinations" element={<ExamList />} />
+        <Route path="examinations/marks-entry" element={<MarksEntry />} />
+        <Route path="examinations/report-card" element={<ReportCardGenerator />} />
+
         {/* Upcoming Phases Modules */}
-        <Route
-          path="attendance"
-          element={
-            <ModulePlaceholder
-              title="Smart Student & Staff Attendance Engine"
-              department="STUDENT AFFAIRS"
-              description="Daily, class-wise, period-wise attendance marking, QR/Biometric gate sync, and low-attendance parent alerts"
-              icon={CalendarCheck}
-              features={[
-                { name: 'Class & Period Attendance', desc: 'Present, Absent, Late, Half-day, Leave statuses with percentage calculations.' },
-                { name: 'Staff Check-In & Check-Out', desc: 'Daily biometric/QR terminal integration, duty leaves, late-arrival registers.' },
-                { name: 'Automated Parent SMS & Alerts', desc: 'Instant absence notifications to parents and low-attendance threshold warnings.' }
-              ]}
-            />
-          }
-        />
-
-        <Route
-          path="examinations"
-          element={
-            <ModulePlaceholder
-              title="CBSE / ICSE Examination & Report Card Generation"
-              department="EXAMINATION CONTROLLER"
-              description="Exam schedules, theory/practical marks entry, 9-point CBSE grading calculations, and high-fidelity PDF report cards"
-              icon={Award}
-              features={[
-                { name: 'Examination Scheduler', desc: 'Unit Tests, Term 1, Half-Yearly, Pre-Boards, Annual CBSE Exams.' },
-                { name: 'Marks Entry & Lockout Workflow', desc: 'Teacher-wise entry with verification approval and immutable audit lock.' },
-                { name: 'PDF Report Cards & Admit Cards', desc: 'Automated printable report cards with school seal, logo, and QR verification.' }
-              ]}
-            />
-          }
-        />
-
         <Route
           path="fees"
           element={

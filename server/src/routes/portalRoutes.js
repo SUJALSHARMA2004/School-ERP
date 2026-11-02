@@ -32,3 +32,4 @@ router.get('/teacher/dashboard', authorize(ROLES.SUPER_ADMIN, ROLES.TEACHER, ROL
 router.post('/teacher/create-homework', authorize(ROLES.SUPER_ADMIN, ROLES.TEACHER), createTeacherHomework);
 
 export default router;
+

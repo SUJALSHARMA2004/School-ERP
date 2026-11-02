@@ -23,3 +23,4 @@ const defaultSchema = {
 
 export const Parent = registerModel('Parent', null, defaultSchema);
 export default Parent;
+

@@ -19,3 +19,4 @@ const defaultSchema = {
 
 export const StudentDocument = registerModel('StudentDocument', null, defaultSchema);
 export default StudentDocument;
+

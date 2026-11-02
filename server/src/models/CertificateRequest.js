@@ -16,3 +16,4 @@ const defaultSchema = {
 
 export const CertificateRequest = registerModel('CertificateRequest', null, defaultSchema);
 export default CertificateRequest;
+

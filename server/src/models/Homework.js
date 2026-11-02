@@ -22,3 +22,4 @@ const defaultSchema = {
 
 export const Homework = registerModel('Homework', null, defaultSchema);
 export default Homework;
+

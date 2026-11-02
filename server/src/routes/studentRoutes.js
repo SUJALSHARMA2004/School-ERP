@@ -30,3 +30,4 @@ router.post('/:studentId/documents', authorize(ROLES.SUPER_ADMIN, ROLES.PRINCIPA
 router.patch('/documents/:docId/verify', authorize(ROLES.SUPER_ADMIN, ROLES.PRINCIPAL, ROLES.ADMIN_STAFF, ROLES.ADMISSION_OFFICER), verifyStudentDocument);
 
 export default router;
+

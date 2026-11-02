@@ -104,12 +104,12 @@
       "isActive": true,
       "isLocked": false,
       "failedLoginAttempts": 0,
-      "lastLoginAt": "2026-11-02T07:59:10.254Z",
+      "lastLoginAt": "2026-11-02T08:08:54.532Z",
       "resetPasswordToken": null,
       "resetPasswordExpire": null,
       "_id": "68e4a42c67ea7501430a1cfe",
       "createdAt": "2026-11-02T07:42:23.605Z",
-      "updatedAt": "2026-11-02T07:59:10.254Z"
+      "updatedAt": "2026-11-02T08:08:54.532Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -667,6 +667,21 @@
       "_id": "2c6bafce8ddb7e1f75276081",
       "createdAt": "2026-11-02T07:42:23.609Z",
       "updatedAt": "2026-11-02T07:42:23.609Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "academicYearId": null,
+      "examName": "Annual Board Examination 2027",
+      "examType": "Annual",
+      "startDate": "2027-02-15",
+      "endDate": "2027-03-05",
+      "gradingSystem": "CBSE_CCE",
+      "isPublished": false,
+      "status": "active",
+      "_id": "cd7c7f2e627a2d153a9787ba",
+      "createdAt": "2026-11-02T08:08:54.552Z",
+      "updatedAt": "2026-11-02T08:08:54.552Z"
     }
   ],
   "auditlogs": [
@@ -726,9 +741,66 @@
       "_id": "5fa910a499df46b29a3bc42c",
       "createdAt": "2026-11-02T07:59:10.258Z",
       "updatedAt": "2026-11-02T07:59:10.258Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-02T08:08:54.350Z",
+      "_id": "efc2505c463d4931416bde83",
+      "createdAt": "2026-11-02T08:08:54.536Z",
+      "updatedAt": "2026-11-02T08:08:54.536Z"
     }
   ],
-  "attendances": [],
+  "attendances": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "academicYearId": null,
+      "type": "student",
+      "targetId": "65b3c76deeedb7a1ea758560",
+      "date": "2026-11-02",
+      "status": "Present",
+      "checkInTime": null,
+      "checkOutTime": null,
+      "periodWise": [],
+      "remarks": "Arrived promptly at 07:55 AM",
+      "markedBy": "68e4a42c67ea7501430a1cfe",
+      "_id": "74784735e8d5b57aad6db015",
+      "createdAt": "2026-11-02T08:08:54.547Z",
+      "updatedAt": "2026-11-02T08:08:54.547Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": null,
+      "academicYearId": null,
+      "type": "staff",
+      "targetId": "ae2c3d846e9e79d4c75461de",
+      "classId": null,
+      "sectionId": null,
+      "date": "2026-11-02",
+      "status": "Present",
+      "checkInTime": "08:15 AM",
+      "checkOutTime": null,
+      "periodWise": [],
+      "remarks": "",
+      "markedBy": null,
+      "lateMinutes": 0,
+      "_id": "a4b2b73a8d3337075bc7448b",
+      "createdAt": "2026-11-02T08:08:54.551Z",
+      "updatedAt": "2026-11-02T08:08:54.551Z"
+    }
+  ],
   "parents": [
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -785,5 +857,146 @@
     }
   ],
   "homeworksubmissions": [],
-  "certificaterequests": []
+  "certificaterequests": [],
+  "examsubjects": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "examId": "cd7c7f2e627a2d153a9787ba",
+      "className": "Class 10",
+      "subjectId": null,
+      "subjectName": "Science Standard",
+      "subjectCode": "SCI-086",
+      "examDate": "2027-02-18",
+      "startTime": "09:00",
+      "endTime": "12:00",
+      "maxMarksTheory": 80,
+      "maxMarksPractical": 0,
+      "maxMarksInternal": 20,
+      "passMarksTheory": 27,
+      "passMarksPractical": 0,
+      "roomAllocation": "Hall A",
+      "_id": "208bc2282b1a961b8eff29eb",
+      "createdAt": "2026-11-02T08:08:54.554Z",
+      "updatedAt": "2026-11-02T08:08:54.554Z"
+    }
+  ],
+  "marksentrys": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "examId": "cd7c7f2e627a2d153a9787ba",
+      "examSubjectId": null,
+      "studentId": "65b3c76deeedb7a1ea758560",
+      "studentName": "Aarav Sharma",
+      "rollNumber": "101",
+      "subjectName": "Science Standard",
+      "theoryMarks": 76,
+      "practicalMarks": 0,
+      "internalMarks": 18,
+      "totalMarks": 94,
+      "maxTotalMarks": 100,
+      "percentage": 94,
+      "grade": "A1",
+      "gradePoint": 10,
+      "remarks": "Excellent practical concept grasp",
+      "isAbsent": false,
+      "enteredBy": "68e4a42c67ea7501430a1cfe",
+      "enteredByName": "Vikramaditya Singhania",
+      "isLocked": false,
+      "lockedAt": null,
+      "_id": "88338e329d6487fb122c46a2",
+      "createdAt": "2026-11-02T08:08:54.556Z",
+      "updatedAt": "2026-11-02T08:08:54.556Z"
+    }
+  ],
+  "reportcards": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "academicYearId": null,
+      "academicYearName": "2026-2027",
+      "examId": "cd7c7f2e627a2d153a9787ba",
+      "examName": "Annual Board Examination 2027",
+      "studentId": "65b3c76deeedb7a1ea758560",
+      "studentName": "Aarav Sharma",
+      "admissionNumber": "ADM-2026-001",
+      "rollNumber": "101",
+      "className": "Class 10",
+      "sectionName": "A",
+      "scholasticMarks": [
+        {
+          "subjectName": "English Communicative",
+          "maxMarks": 100,
+          "theoryMarks": 74,
+          "practicalMarks": 0,
+          "internalMarks": 18,
+          "totalMarks": 92,
+          "grade": "A1",
+          "gradePoint": 10
+        },
+        {
+          "subjectName": "Mathematics Standard",
+          "maxMarks": 100,
+          "theoryMarks": 76,
+          "practicalMarks": 0,
+          "internalMarks": 19,
+          "totalMarks": 95,
+          "grade": "A1",
+          "gradePoint": 10
+        },
+        {
+          "subjectName": "Science & Technology",
+          "maxMarks": 100,
+          "theoryMarks": 70,
+          "practicalMarks": 0,
+          "internalMarks": 18,
+          "totalMarks": 88,
+          "grade": "A2",
+          "gradePoint": 9
+        },
+        {
+          "subjectName": "Social Science",
+          "maxMarks": 100,
+          "theoryMarks": 72,
+          "practicalMarks": 0,
+          "internalMarks": 19,
+          "totalMarks": 91,
+          "grade": "A1",
+          "gradePoint": 10
+        },
+        {
+          "subjectName": "Information Technology",
+          "maxMarks": 100,
+          "theoryMarks": 78,
+          "practicalMarks": 0,
+          "internalMarks": 18,
+          "totalMarks": 96,
+          "grade": "A1",
+          "gradePoint": 10
+        }
+      ],
+      "totalMarksObtained": 462,
+      "grandTotalMaxMarks": 500,
+      "overallPercentage": 92.4,
+      "overallGrade": "A1",
+      "classRank": 2,
+      "coScholasticGrades": {
+        "workEducation": "A",
+        "artEducation": "A",
+        "healthAndPhysicalEducation": "A",
+        "discipline": "A"
+      },
+      "attendanceRecord": {
+        "totalWorkingDays": 120,
+        "presentDays": 113,
+        "percentage": 94.2
+      },
+      "teacherRemarks": "Shows exceptional analytical insight, creative expression, and exemplary peer teamwork.",
+      "principalRemarks": "Promoted with high honors. Commendable dedication.",
+      "qrVerificationCode": "DPIS:CBSE:RC:2026:ADM-2026-001:A1:92.4%",
+      "isPublished": true,
+      "generatedDate": "2026-11-02T08:08:54.557Z",
+      "_id": "372ecf8cfd671aa257711867",
+      "createdAt": "2026-11-02T08:08:54.557Z",
+      "updatedAt": "2026-11-02T08:08:54.557Z"
+    }
+  ]
 }

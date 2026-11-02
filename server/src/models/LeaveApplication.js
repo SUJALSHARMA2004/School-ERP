@@ -21,3 +21,4 @@ const defaultSchema = {
 
 export const LeaveApplication = registerModel('LeaveApplication', null, defaultSchema);
 export default LeaveApplication;
+

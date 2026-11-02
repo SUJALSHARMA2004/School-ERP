@@ -23,3 +23,4 @@ router.post('/', authorize(ROLES.SUPER_ADMIN, ROLES.PRINCIPAL, ROLES.HR_MANAGER)
 router.post('/:employeeId/documents', authorize(ROLES.SUPER_ADMIN, ROLES.HR_MANAGER, ROLES.PRINCIPAL), upload.single('document'), uploadEmployeeDocument);
 
 export default router;
+
