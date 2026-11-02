@@ -11,3 +11,4 @@ const defaultSchema = {
 
 export const ClassModel = registerModel('Class', null, defaultSchema);
 export default ClassModel;
+

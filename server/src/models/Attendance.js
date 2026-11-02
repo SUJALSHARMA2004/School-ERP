@@ -20,3 +20,4 @@ const defaultSchema = {
 
 export const Attendance = registerModel('Attendance', null, defaultSchema);
 export default Attendance;
+

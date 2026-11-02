@@ -15,3 +15,4 @@ const defaultSchema = {
 
 export const Examination = registerModel('Examination', null, defaultSchema);
 export default Examination;
+

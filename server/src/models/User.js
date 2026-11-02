@@ -35,3 +35,4 @@ export const comparePassword = async (plainPassword, hashedPassword) => {
 };
 
 export default User;
+

@@ -13,3 +13,4 @@ const defaultSchema = {
 
 export const Branch = registerModel('Branch', null, defaultSchema);
 export default Branch;
+

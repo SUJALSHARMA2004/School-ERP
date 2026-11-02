@@ -39,3 +39,4 @@ const defaultSchema = {
 
 export const Employee = registerModel('Employee', null, defaultSchema);
 export default Employee;
+

@@ -38,3 +38,4 @@ const defaultSchema = {
 
 export const Student = registerModel('Student', null, defaultSchema);
 export default Student;
+

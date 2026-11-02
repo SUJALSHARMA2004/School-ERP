@@ -15,3 +15,4 @@ const defaultSchema = {
 
 export const Notice = registerModel('Notice', null, defaultSchema);
 export default Notice;
+

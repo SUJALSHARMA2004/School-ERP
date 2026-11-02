@@ -67,3 +67,4 @@ export const verifySchoolScope = (req, res, next) => {
 
   next();
 };
+

@@ -24,3 +24,4 @@ export const generateTokens = (user) => {
 
   return { token, refreshToken };
 };
+

@@ -19,3 +19,4 @@ const defaultSchema = {
 
 export const AuditLog = registerModel('AuditLog', null, defaultSchema);
 export default AuditLog;
+

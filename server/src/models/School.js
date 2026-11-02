@@ -50,3 +50,4 @@ const defaultSchema = {
 
 export const School = registerModel('School', null, defaultSchema);
 export default School;
+

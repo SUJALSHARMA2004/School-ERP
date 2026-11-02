@@ -128,3 +128,4 @@ export const getCbseGrade = (percentage) => {
   const found = CBSE_GRADING_SCALE.find(g => p >= g.minMarks && p <= g.maxMarks);
   return found || CBSE_GRADING_SCALE[CBSE_GRADING_SCALE.length - 1];
 };
+

@@ -13,3 +13,4 @@ const defaultSchema = {
 
 export const Section = registerModel('Section', null, defaultSchema);
 export default Section;
+

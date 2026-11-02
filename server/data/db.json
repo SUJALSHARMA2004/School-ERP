@@ -103,13 +103,13 @@
       "avatar": "",
       "isActive": true,
       "isLocked": false,
-      "failedLoginAttempts": 1,
-      "lastLoginAt": "2026-11-02T07:42:42.218Z",
+      "failedLoginAttempts": 0,
+      "lastLoginAt": "2026-11-02T07:59:10.254Z",
       "resetPasswordToken": null,
       "resetPasswordExpire": null,
       "_id": "68e4a42c67ea7501430a1cfe",
       "createdAt": "2026-11-02T07:42:23.605Z",
-      "updatedAt": "2026-11-02T07:42:42.290Z"
+      "updatedAt": "2026-11-02T07:59:10.254Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -236,6 +236,69 @@
       "_id": "45ff246303d7b1cfadf6b785",
       "createdAt": "2026-11-02T07:42:23.607Z",
       "updatedAt": "2026-11-02T07:42:23.607Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Ananya",
+      "lastName": "Verma",
+      "email": "ananya.adm-2026-0102@schoolerp.in",
+      "phone": "+91 98111 22334",
+      "passwordHash": "$2a$10$ahQI7xwG8llz86hyh16gu.7aXvHK/aLxVjJGwMFKBbPn5agQavE.S",
+      "role": "student",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "6ae76e4b8f6961f79c3af3fa",
+      "createdAt": "2026-11-02T07:59:10.335Z",
+      "updatedAt": "2026-11-02T07:59:10.335Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Deepak",
+      "lastName": "Verma",
+      "email": "deepak.verma@example.com",
+      "phone": "+91 98111 22334",
+      "passwordHash": "$2a$10$E0UTnDIta9n9UucWIyl19.nZ94npsJi20s4UG0HLJLP5CXx2XtQtS",
+      "role": "parent",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "4dce247914c0fe3e0678465f",
+      "createdAt": "2026-11-02T07:59:10.404Z",
+      "updatedAt": "2026-11-02T07:59:10.404Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Meenakshi",
+      "lastName": "Iyer",
+      "email": "meenakshi.iyer@schoolerp.in",
+      "phone": "+91 98777 88990",
+      "passwordHash": "$2a$10$aBQa8TGyHrDtK90iF5L62OQsAyjhebKR7ZWHXUxMdQHnL8XHNEgRG",
+      "role": "teacher",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "8d8a881f1658d6da262bcf3b",
+      "createdAt": "2026-11-02T07:59:10.475Z",
+      "updatedAt": "2026-11-02T07:59:10.475Z"
     }
   ],
   "classs": [
@@ -361,6 +424,42 @@
       "_id": "65b3c76deeedb7a1ea758560",
       "createdAt": "2026-11-02T07:42:23.608Z",
       "updatedAt": "2026-11-02T07:42:23.608Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "userId": "6ae76e4b8f6961f79c3af3fa",
+      "admissionNumber": "ADM-2026-0102",
+      "rollNumber": "2",
+      "currentAcademicYearId": null,
+      "firstName": "Ananya",
+      "middleName": "",
+      "lastName": "Verma",
+      "dob": "2011-08-20",
+      "gender": "Female",
+      "bloodGroup": "O+",
+      "category": "General",
+      "religion": "Hindu",
+      "nationality": "Indian",
+      "motherTongue": "Hindi",
+      "aadharNumber": "XXXX-XXXX-1234",
+      "address": {
+        "residential": "Flat 402, Royal Enclave, New Delhi",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "pincode": "110025"
+      },
+      "emergencyContact": {
+        "contactPerson": "Deepak Verma",
+        "relationship": "Father",
+        "phone": "+91 98111 22334"
+      },
+      "admissionDate": "2026-11-02",
+      "status": "active",
+      "profilePhoto": "/assets/avatars/student1.jpg",
+      "_id": "bdee4d3be4b91abd5e96e382",
+      "createdAt": "2026-11-02T07:59:10.336Z",
+      "updatedAt": "2026-11-02T07:59:10.336Z"
     }
   ],
   "employees": [
@@ -402,6 +501,45 @@
       "_id": "ae2c3d846e9e79d4c75461de",
       "createdAt": "2026-11-02T07:42:23.609Z",
       "updatedAt": "2026-11-02T07:42:23.609Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "userId": "8d8a881f1658d6da262bcf3b",
+      "employeeCode": "EMP-T-102",
+      "designation": "PGT Physics",
+      "department": "Science",
+      "joiningDate": "2026-11-02",
+      "qualification": "M.Sc. Physics, B.Ed.",
+      "experienceYears": 7,
+      "specialization": "Quantum & Classical Mechanics",
+      "employmentType": "Full-Time",
+      "employmentStatus": "Active",
+      "assignedSubjects": [],
+      "assignedClasses": [],
+      "emergencyContact": {
+        "contactPerson": "Sunita Verma",
+        "relationship": "Spouse",
+        "phone": "+91 98111 22334"
+      },
+      "bankDetails": {
+        "bankName": "State Bank of India",
+        "accountNumber": "XXXXXX5678",
+        "ifscCode": "SBIN0001234",
+        "panNumber": "ABCDE1234F"
+      },
+      "salaryStructure": {
+        "basicSalary": 48000,
+        "hra": 19200,
+        "da": 9600,
+        "allowances": 3000,
+        "pfDeduction": 5760,
+        "tdsDeduction": 2000,
+        "netSalary": 71040
+      },
+      "_id": "baa67f1b1ca7bd3acfb8bbd3",
+      "createdAt": "2026-11-02T07:59:10.476Z",
+      "updatedAt": "2026-11-02T07:59:10.476Z"
     }
   ],
   "feeinvoices": [
@@ -569,7 +707,83 @@
       "_id": "6034b52ad97dec80a2fda23c",
       "createdAt": "2026-11-02T07:42:42.223Z",
       "updatedAt": "2026-11-02T07:42:42.223Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-02T07:59:10.069Z",
+      "_id": "5fa910a499df46b29a3bc42c",
+      "createdAt": "2026-11-02T07:59:10.258Z",
+      "updatedAt": "2026-11-02T07:59:10.258Z"
     }
   ],
-  "attendances": []
+  "attendances": [],
+  "parents": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "4dce247914c0fe3e0678465f",
+      "studentIds": [
+        "bdee4d3be4b91abd5e96e382"
+      ],
+      "fatherName": "Deepak Verma",
+      "fatherPhone": "+91 98111 22334",
+      "fatherEmail": "deepak.verma@example.com",
+      "fatherOccupation": "Architect",
+      "motherName": "Pooja Verma",
+      "motherEmail": "sunita.sharma@gmail.com",
+      "motherOccupation": "Professor",
+      "guardianName": "",
+      "guardianPhone": "",
+      "guardianRelation": "",
+      "residentialAddress": "Tower 4, Green View Apartments, Gurugram",
+      "permanentAddress": "Flat 402, Royal Enclave, Sector 14, New Delhi",
+      "annualIncome": "18,00,000",
+      "status": "active",
+      "_id": "f08aa975c161fa866606ef81",
+      "createdAt": "2026-11-02T07:59:10.405Z",
+      "updatedAt": "2026-11-02T07:59:10.405Z"
+    }
+  ],
+  "studentdocuments": [],
+  "employeedocuments": [],
+  "leaveapplications": [],
+  "homeworks": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "classId": null,
+      "className": "Class 10",
+      "sectionId": null,
+      "sectionName": "A",
+      "subjectId": null,
+      "subjectName": "Mathematics Standard",
+      "teacherId": null,
+      "teacherName": "Vikramaditya Singhania",
+      "title": "Trigonometric Identities Problem Set",
+      "description": "Prove standard trigonometric identities 1 to 5 and solve practice problem 10.",
+      "assignedDate": "2026-11-02",
+      "dueDate": "2026-11-05",
+      "attachmentUrls": [
+        "/uploads/homework/math_exercise_4.pdf"
+      ],
+      "maxMarks": 20,
+      "status": "active",
+      "_id": "4fe09e623a42502ee910acb9",
+      "createdAt": "2026-11-02T07:59:10.485Z",
+      "updatedAt": "2026-11-02T07:59:10.485Z"
+    }
+  ],
+  "homeworksubmissions": [],
+  "certificaterequests": []
 }

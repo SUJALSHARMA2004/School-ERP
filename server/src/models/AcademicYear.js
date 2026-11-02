@@ -11,3 +11,4 @@ const defaultSchema = {
 
 export const AcademicYear = registerModel('AcademicYear', null, defaultSchema);
 export default AcademicYear;
+

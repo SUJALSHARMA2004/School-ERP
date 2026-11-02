@@ -67,3 +67,4 @@ export const ModulePlaceholder = ({ title, department, description, icon: Icon, 
 };
 
 export default ModulePlaceholder;
+

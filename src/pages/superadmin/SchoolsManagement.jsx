@@ -458,3 +458,4 @@ export const SchoolsManagement = () => {
 };
 
 export default SchoolsManagement;
+

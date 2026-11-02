@@ -21,3 +21,4 @@ export const Badge = ({ children, variant = 'primary', size = 'sm', className = 
 };
 
 export default Badge;
+

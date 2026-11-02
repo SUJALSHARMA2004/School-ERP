@@ -34,3 +34,4 @@ router.post('/toggle-module', auditAction('SETTINGS', 'TOGGLE_MODULE'), toggleMo
 router.get('/database-stats', getDatabaseStats);
 
 export default router;
+

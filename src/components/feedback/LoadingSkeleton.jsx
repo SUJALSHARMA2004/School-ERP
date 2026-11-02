@@ -16,3 +16,4 @@ export const LoadingSkeleton = ({ lines = 4, className = '' }) => {
 };
 
 export default LoadingSkeleton;
+

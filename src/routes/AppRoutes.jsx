@@ -6,6 +6,12 @@ import Login from '../pages/auth/Login';
 import Dashboard from '../pages/superadmin/Dashboard';
 import SchoolsManagement from '../pages/superadmin/SchoolsManagement';
 import AuditLogs from '../pages/superadmin/AuditLogs';
+import StudentDirectory from '../pages/student/StudentDirectory';
+import StudentProfile360 from '../pages/student/StudentProfile360';
+import TeacherDirectory from '../pages/teacher/TeacherDirectory';
+import ParentDashboard from '../pages/parent/ParentDashboard';
+import StudentDashboard from '../pages/studentportal/StudentDashboard';
+import TeacherDashboard from '../pages/teacherportal/TeacherDashboard';
 import ModulePlaceholder from '../pages/common/ModulePlaceholder';
 import {
   GraduationCap,
@@ -26,7 +32,6 @@ import {
   BarChart3
 } from 'lucide-react';
 
-// Protected Route Wrapper
 const ProtectedRoute = ({ children, allowedRoles }) => {
   const { user, loading, isAuthenticated } = useAuth();
 
@@ -56,17 +61,15 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
 };
 
 export const AppRoutes = () => {
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated } = useAuth();
 
   return (
     <Routes>
-      {/* Public Login Route */}
       <Route
         path="/login"
         element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Login />}
       />
 
-      {/* Protected ERP Application Routes */}
       <Route
         path="/"
         element={
@@ -80,41 +83,17 @@ export const AppRoutes = () => {
         <Route path="schools" element={<SchoolsManagement />} />
         <Route path="audit-logs" element={<AuditLogs />} />
 
-        {/* Academic & Operations Modules */}
-        <Route
-          path="students"
-          element={
-            <ModulePlaceholder
-              title="Student 360° Management & Digital Profiles"
-              department="ACADEMIC DEPT"
-              description="Comprehensive student records, Aadhar verification, admission timeline, academic history, documents & bonafide certificates"
-              icon={GraduationCap}
-              features={[
-                { name: '360° Digital Student Profile', desc: 'Chronological timeline, parent bio, blood group, emergency contact, previous school.' },
-                { name: 'Document Vault & Verification', desc: 'Birth certificates, transfer certificates, character certificates with status tracking.' },
-                { name: 'Academic Results & History', desc: 'Term-wise marks, CBSE CCE grades, attendance percentage, remarks archive.' }
-              ]}
-            />
-          }
-        />
+        {/* Phase 2: Live Functional Modules */}
+        <Route path="students" element={<StudentDirectory />} />
+        <Route path="students/:id/360" element={<StudentProfile360 />} />
+        <Route path="teachers" element={<TeacherDirectory />} />
 
-        <Route
-          path="teachers"
-          element={
-            <ModulePlaceholder
-              title="Teacher & Faculty Workload Management"
-              department="HR & ACADEMIC"
-              description="Employee profiles, qualification verification, teaching workloads, timetable allocations, and lesson tracking"
-              icon={Users}
-              features={[
-                { name: 'Employee Digital Profiles', desc: 'Resume, certificates, PAN/Aadhar, qualification & subject specializations.' },
-                { name: 'Workload & Timetable Planner', desc: 'Assigned classes, subject periods, clash detection, and substitute teacher cover.' },
-                { name: 'Performance & Appraisals', desc: 'Syllabus completion percentage, student feedback ratings, annual reviews.' }
-              ]}
-            />
-          }
-        />
+        {/* Phase 2: Dedicated Portals */}
+        <Route path="portal/parent" element={<ParentDashboard />} />
+        <Route path="portal/student" element={<StudentDashboard />} />
+        <Route path="portal/teacher" element={<TeacherDashboard />} />
 
+        {/* Upcoming Phases Modules */}
         <Route
           path="attendance"
           element={
@@ -369,61 +348,8 @@ export const AppRoutes = () => {
             />
           }
         />
-
-        {/* Dedicated Portals */}
-        <Route
-          path="portal/student"
-          element={
-            <ModulePlaceholder
-              title="Student Digital Portal"
-              department="MY LEARNING"
-              description="Digital student ID card, today's timetable, exam datesheet, online homework submissions, and CBSE report cards"
-              icon={GraduationCap}
-              features={[
-                { name: 'Digital Student ID Card', desc: 'Barcode student badge with admission number, class, and blood group.' },
-                { name: 'Class Timetable & Homework', desc: 'Today\'s 6 periods, assigned tasks, and digital submission upload.' },
-                { name: 'My Examination Results', desc: 'Term marks, grades, attendance percentage, and downloadable report cards.' }
-              ]}
-            />
-          }
-        />
-
-        <Route
-          path="portal/parent"
-          element={
-            <ModulePlaceholder
-              title="Parent & Guardian Digital Portal"
-              department="PARENT 360°"
-              description="Multi-child switcher, daily attendance tracking, quarterly fee payments, teacher communications, and report cards"
-              icon={Users}
-              features={[
-                { name: 'Multi-Child Profile Switcher', desc: 'Easily switch between siblings enrolled in different classes.' },
-                { name: 'Online Fee Payment (UPI/Cards)', desc: 'Pay quarterly school fees securely and download instant receipts.' },
-                { name: 'Attendance & Result Tracker', desc: 'Real-time morning check-in alerts, remarks, and examination marksheets.' }
-              ]}
-            />
-          }
-        />
-
-        <Route
-          path="portal/teacher"
-          element={
-            <ModulePlaceholder
-              title="Teacher & Digital Classroom Portal"
-              department="TEACHER CONSOLE"
-              description="Assigned classes, daily period timetable, attendance marking, homework creation, and CBSE marks entry"
-              icon={BookOpen}
-              features={[
-                { name: 'Class Attendance Register', desc: 'Quick-tap student presence marking with automatic tally.' },
-                { name: 'Examination Gradebook Entry', desc: 'Enter theory and practical marks with instant total & grade calculation.' },
-                { name: 'Homework & Study Material Dispatch', desc: 'Assign homework with attachments and review submitted student work.' }
-              ]}
-            />
-          }
-        />
       </Route>
 
-      {/* 404 Fallback */}
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   );

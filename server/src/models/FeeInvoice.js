@@ -24,3 +24,4 @@ const defaultSchema = {
 
 export const FeeInvoice = registerModel('FeeInvoice', null, defaultSchema);
 export default FeeInvoice;
+
