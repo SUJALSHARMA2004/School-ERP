@@ -24,3 +24,4 @@ const defaultSchema = {
 
 export const TimetableSlot = registerModel('TimetableSlot', null, defaultSchema);
 export default TimetableSlot;
+

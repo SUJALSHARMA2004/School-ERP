@@ -104,12 +104,12 @@
       "isActive": true,
       "isLocked": false,
       "failedLoginAttempts": 0,
-      "lastLoginAt": "2026-11-16T06:28:53.885Z",
+      "lastLoginAt": "2026-11-16T06:39:07.029Z",
       "resetPasswordToken": null,
       "resetPasswordExpire": null,
       "_id": "68e4a42c67ea7501430a1cfe",
       "createdAt": "2026-11-02T07:42:23.605Z",
-      "updatedAt": "2026-11-16T06:28:53.885Z"
+      "updatedAt": "2026-11-16T06:39:07.029Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -467,6 +467,69 @@
       "_id": "809d7cfa3e2bf3b2512ddc64",
       "createdAt": "2026-11-16T06:28:53.525Z",
       "updatedAt": "2026-11-16T06:28:53.525Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Ananya",
+      "lastName": "Verma",
+      "email": "ananya.adm-2026-0108@schoolerp.in",
+      "phone": "+91 98111 22334",
+      "passwordHash": "$2a$10$klqmwkqMklwuDZ9RQinXQOTdmP5j45DM7l5BrS1T9DceCG7PMhcZy",
+      "role": "student",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "891d7c713418fe467c2f463c",
+      "createdAt": "2026-11-16T06:39:05.403Z",
+      "updatedAt": "2026-11-16T06:39:05.403Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Meenakshi",
+      "lastName": "Iyer",
+      "email": "meenakshi.iyer@schoolerp.in",
+      "phone": "+91 98777 88990",
+      "passwordHash": "$2a$10$.nwnh48oo9QQNAv3PuMnMeHRR1hfvzByTpx0X6jh6OogZkv7KIBxW",
+      "role": "teacher",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "47eb8a7df6f8202cda0ab326",
+      "createdAt": "2026-11-16T06:39:05.476Z",
+      "updatedAt": "2026-11-16T06:39:05.476Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Kabir",
+      "lastName": "Malhotra",
+      "email": "kabir.adm-2026-0109@schoolerp.in",
+      "phone": "+91 98222 11000",
+      "passwordHash": "$2a$10$9bazLUbB6FTojwnIrapSJu9wvD.8OxtL3C78QjeNX1htUrsEQV75.",
+      "role": "student",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "a0876b64d475b57a9bfd4462",
+      "createdAt": "2026-11-16T06:39:06.261Z",
+      "updatedAt": "2026-11-16T06:39:06.261Z"
     }
   ],
   "classs": [
@@ -814,6 +877,80 @@
       "_id": "fda3b231582cc139c7e54be2",
       "createdAt": "2026-11-16T06:28:53.526Z",
       "updatedAt": "2026-11-16T06:28:53.526Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "userId": "891d7c713418fe467c2f463c",
+      "admissionNumber": "ADM-2026-0108",
+      "rollNumber": "8",
+      "currentAcademicYearId": null,
+      "firstName": "Ananya",
+      "middleName": "",
+      "lastName": "Verma",
+      "dob": "2011-08-20",
+      "gender": "Female",
+      "bloodGroup": "O+",
+      "category": "General",
+      "religion": "Hindu",
+      "nationality": "Indian",
+      "motherTongue": "Hindi",
+      "aadharNumber": "XXXX-XXXX-1234",
+      "address": {
+        "residential": "Flat 402, Royal Enclave, New Delhi",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "pincode": "110025"
+      },
+      "emergencyContact": {
+        "contactPerson": "Deepak Verma",
+        "relationship": "Father",
+        "phone": "+91 98111 22334"
+      },
+      "admissionDate": "2026-11-16",
+      "status": "active",
+      "profilePhoto": "/assets/avatars/student1.jpg",
+      "_id": "633dfdeff4fec4a9a513ca50",
+      "createdAt": "2026-11-16T06:39:05.404Z",
+      "updatedAt": "2026-11-16T06:39:05.404Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "userId": "a0876b64d475b57a9bfd4462",
+      "admissionNumber": "ADM-2026-0109",
+      "rollNumber": "9",
+      "currentClassId": null,
+      "currentSectionId": null,
+      "currentAcademicYearId": null,
+      "firstName": "Kabir",
+      "middleName": "",
+      "lastName": "Malhotra",
+      "dob": "2011-03-10",
+      "gender": "Male",
+      "bloodGroup": "B+",
+      "category": "General",
+      "religion": "Hindu",
+      "nationality": "Indian",
+      "motherTongue": "Hindi",
+      "aadharNumber": "XXXX-XXXX-1234",
+      "address": {
+        "residential": "Flat 402, Royal Enclave, New Delhi",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "pincode": "110025"
+      },
+      "emergencyContact": {
+        "contactPerson": "Sanjay Malhotra",
+        "relationship": "Parent",
+        "phone": "+91 98222 11000"
+      },
+      "admissionDate": "2026-11-16",
+      "status": "active",
+      "profilePhoto": "/assets/avatars/student1.jpg",
+      "_id": "316ea3706fa14b5519b8af85",
+      "createdAt": "2026-11-16T06:39:06.262Z",
+      "updatedAt": "2026-11-16T06:39:06.262Z"
     }
   ],
   "employees": [
@@ -972,6 +1109,45 @@
       "_id": "4d06000e26f5c5cc5c7ec81c",
       "createdAt": "2026-11-16T06:28:52.741Z",
       "updatedAt": "2026-11-16T06:28:52.741Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "userId": "47eb8a7df6f8202cda0ab326",
+      "employeeCode": "EMP-T-105",
+      "designation": "PGT Physics",
+      "department": "Science",
+      "joiningDate": "2026-11-16",
+      "qualification": "M.Sc. Physics, B.Ed.",
+      "experienceYears": 7,
+      "specialization": "Quantum & Classical Mechanics",
+      "employmentType": "Full-Time",
+      "employmentStatus": "Active",
+      "assignedSubjects": [],
+      "assignedClasses": [],
+      "emergencyContact": {
+        "contactPerson": "Sunita Verma",
+        "relationship": "Spouse",
+        "phone": "+91 98111 22334"
+      },
+      "bankDetails": {
+        "bankName": "State Bank of India",
+        "accountNumber": "XXXXXX5678",
+        "ifscCode": "SBIN0001234",
+        "panNumber": "ABCDE1234F"
+      },
+      "salaryStructure": {
+        "basicSalary": 48000,
+        "hra": 19200,
+        "da": 9600,
+        "allowances": 3000,
+        "pfDeduction": 5760,
+        "tdsDeduction": 2000,
+        "netSalary": 71040
+      },
+      "_id": "533741178873d0c8e2df421c",
+      "createdAt": "2026-11-16T06:39:05.477Z",
+      "updatedAt": "2026-11-16T06:39:05.477Z"
     }
   ],
   "feeinvoices": [
@@ -1003,7 +1179,7 @@
         }
       ],
       "totalAmount": 24500,
-      "paidAmount": 54500,
+      "paidAmount": 64500,
       "balanceAmount": 0,
       "dueDate": "2026-04-15",
       "lateFineApplied": 0,
@@ -1011,7 +1187,7 @@
       "paymentHistory": [],
       "_id": "38fb5486c23e8c7ac3650f6e",
       "createdAt": "2026-11-02T07:42:23.609Z",
-      "updatedAt": "2026-11-16T06:28:53.534Z"
+      "updatedAt": "2026-11-16T06:39:06.271Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -1146,6 +1322,38 @@
       "_id": "cdf76e0e4a32dc44a8e6b290",
       "createdAt": "2026-11-16T06:28:53.527Z",
       "updatedAt": "2026-11-16T06:28:53.527Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "studentId": "316ea3706fa14b5519b8af85",
+      "academicYearId": null,
+      "invoiceNumber": "INV-2026-ADM-0109",
+      "billingCycle": "Admission & Term 1 Invoicing",
+      "lineItems": [
+        {
+          "feeHeadName": "One-Time Admission & Registration Fee",
+          "originalAmount": 15000,
+          "discountAmount": 0,
+          "payableAmount": 15000
+        },
+        {
+          "feeHeadName": "Tuition Fee (Quarter 1)",
+          "originalAmount": 18000,
+          "discountAmount": 0,
+          "payableAmount": 18000
+        }
+      ],
+      "totalAmount": 33000,
+      "paidAmount": 0,
+      "balanceAmount": 33000,
+      "dueDate": "2026-12-01",
+      "lateFineApplied": 0,
+      "status": "Unpaid",
+      "paymentHistory": [],
+      "_id": "cbb487571a981236cbfb96f1",
+      "createdAt": "2026-11-16T06:39:06.264Z",
+      "updatedAt": "2026-11-16T06:39:06.264Z"
     }
   ],
   "notices": [
@@ -1208,6 +1416,21 @@
       "_id": "5239784e22d8738b9c26503e",
       "createdAt": "2026-11-16T06:28:53.908Z",
       "updatedAt": "2026-11-16T06:28:53.908Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "title": "CBSE Pre-Board Examination Schedule & Revision Strategy",
+      "content": "Pre-board examinations for Class 10 & 12 commence from 10th December. Remedial doubt-clearing sessions are scheduled after 2:00 PM daily.",
+      "targetAudience": "All",
+      "priority": "High",
+      "publishDate": "2026-11-16T06:39:06.670Z",
+      "expiryDate": null,
+      "isEmergency": false,
+      "createdBy": "68e4a42c67ea7501430a1cfe",
+      "_id": "831f0c23a0688655de7a3300",
+      "createdAt": "2026-11-16T06:39:06.670Z",
+      "updatedAt": "2026-11-16T06:39:06.670Z"
     }
   ],
   "examinations": [
@@ -1270,6 +1493,21 @@
       "_id": "d0521b64258bbdcd674b7d77",
       "createdAt": "2026-11-16T06:28:53.108Z",
       "updatedAt": "2026-11-16T06:28:53.108Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "academicYearId": null,
+      "examName": "Annual Board Examination 2027",
+      "examType": "Annual",
+      "startDate": "2027-02-15",
+      "endDate": "2027-03-05",
+      "gradingSystem": "CBSE_CCE",
+      "isPublished": false,
+      "status": "active",
+      "_id": "1f670ecb9252ff7b9a22d916",
+      "createdAt": "2026-11-16T06:39:05.832Z",
+      "updatedAt": "2026-11-16T06:39:05.832Z"
     }
   ],
   "auditlogs": [
@@ -1519,6 +1757,120 @@
       "_id": "4ed015745896d0eff423e31a",
       "createdAt": "2026-11-16T06:28:53.887Z",
       "updatedAt": "2026-11-16T06:28:53.887Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-16T06:33:48.167Z",
+      "_id": "ffc31d418939652157dd911b",
+      "createdAt": "2026-11-16T06:33:48.340Z",
+      "updatedAt": "2026-11-16T06:33:48.340Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-16T06:39:05.177Z",
+      "_id": "9d02eda0e1cc6fad98371a36",
+      "createdAt": "2026-11-16T06:39:05.328Z",
+      "updatedAt": "2026-11-16T06:39:05.328Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-16T06:39:05.696Z",
+      "_id": "902e0f8f4c91be62c9923aec",
+      "createdAt": "2026-11-16T06:39:05.816Z",
+      "updatedAt": "2026-11-16T06:39:05.816Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-16T06:39:06.058Z",
+      "_id": "ace6f90f5487c33b60200b59",
+      "createdAt": "2026-11-16T06:39:06.179Z",
+      "updatedAt": "2026-11-16T06:39:06.179Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-16T06:39:06.520Z",
+      "_id": "3bcb341b34330b52eee30b77",
+      "createdAt": "2026-11-16T06:39:06.651Z",
+      "updatedAt": "2026-11-16T06:39:06.651Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-16T06:39:06.911Z",
+      "_id": "2d32bb0d8aa5c41fe2fdc3fa",
+      "createdAt": "2026-11-16T06:39:07.032Z",
+      "updatedAt": "2026-11-16T06:39:07.032Z"
     }
   ],
   "attendances": [
@@ -1574,7 +1926,7 @@
       "markedBy": "68e4a42c67ea7501430a1cfe",
       "_id": "6f4e553b26ead786fd83ade3",
       "createdAt": "2026-11-16T06:18:35.687Z",
-      "updatedAt": "2026-11-16T06:28:53.102Z"
+      "updatedAt": "2026-11-16T06:39:05.826Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -1594,7 +1946,7 @@
       "lateMinutes": 0,
       "_id": "3523ac4ca175e0188bde3f84",
       "createdAt": "2026-11-16T06:18:35.691Z",
-      "updatedAt": "2026-11-16T06:28:53.106Z"
+      "updatedAt": "2026-11-16T06:39:05.830Z"
     }
   ],
   "parents": [
@@ -1604,7 +1956,8 @@
       "studentIds": [
         "bdee4d3be4b91abd5e96e382",
         "180bb23ab76364e8d8166374",
-        "a71361856dfa00270b8a6830"
+        "a71361856dfa00270b8a6830",
+        "633dfdeff4fec4a9a513ca50"
       ],
       "fatherName": "Deepak Verma",
       "fatherPhone": "+91 98111 22334",
@@ -1622,7 +1975,7 @@
       "status": "active",
       "_id": "f08aa975c161fa866606ef81",
       "createdAt": "2026-11-02T07:59:10.405Z",
-      "updatedAt": "2026-11-16T06:28:52.672Z"
+      "updatedAt": "2026-11-16T06:39:05.405Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -1630,7 +1983,8 @@
       "studentIds": [
         "1aab57597e46d7eb410a9342",
         "888cd8e09990cefe843d0d4b",
-        "fda3b231582cc139c7e54be2"
+        "fda3b231582cc139c7e54be2",
+        "316ea3706fa14b5519b8af85"
       ],
       "fatherName": "Sanjay Malhotra",
       "fatherPhone": "+91 98222 11000",
@@ -1649,7 +2003,7 @@
       "status": "active",
       "_id": "5aa7fc79fbc68308fe518323",
       "createdAt": "2026-11-16T06:10:19.439Z",
-      "updatedAt": "2026-11-16T06:28:53.527Z"
+      "updatedAt": "2026-11-16T06:39:06.263Z"
     }
   ],
   "studentdocuments": [],
@@ -1771,6 +2125,52 @@
       "_id": "8bfea1b33cb86ff8fe4a47e7",
       "createdAt": "2026-11-16T06:28:53.903Z",
       "updatedAt": "2026-11-16T06:28:53.903Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "classId": null,
+      "className": "Class 10",
+      "sectionId": null,
+      "sectionName": "A",
+      "subjectId": null,
+      "subjectName": "Mathematics Standard",
+      "teacherId": null,
+      "teacherName": "Vikramaditya Singhania",
+      "title": "Trigonometric Identities Problem Set",
+      "description": "Prove standard trigonometric identities 1 to 5 and solve practice problem 10.",
+      "assignedDate": "2026-11-16",
+      "dueDate": "2026-11-19",
+      "attachmentUrls": [
+        "/uploads/homework/math_exercise_4.pdf"
+      ],
+      "maxMarks": 20,
+      "status": "active",
+      "_id": "0c1f39b92ba2574cf4f5ee8f",
+      "createdAt": "2026-11-16T06:39:05.485Z",
+      "updatedAt": "2026-11-16T06:39:05.485Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "classId": null,
+      "className": "Class 10",
+      "sectionId": null,
+      "sectionName": "A",
+      "subjectId": null,
+      "subjectName": "Science (Physics)",
+      "teacherId": "68e4a42c67ea7501430a1cfe",
+      "teacherName": "Vikramaditya Singhania",
+      "title": "Light Reflection & Spherical Mirrors Ray Diagrams",
+      "description": "Draw concave and convex mirror ray diagrams for all 6 object positions as per NCERT Chapter 10.",
+      "assignedDate": "2026-11-16",
+      "dueDate": "2026-11-20",
+      "attachmentUrls": [],
+      "maxMarks": 25,
+      "status": "active",
+      "_id": "b0b846ce055ad3ff402b11aa",
+      "createdAt": "2026-11-16T06:39:06.664Z",
+      "updatedAt": "2026-11-16T06:39:06.664Z"
     }
   ],
   "homeworksubmissions": [
@@ -1828,6 +2228,34 @@
       "_id": "838eac9e9b72cc8b09f84a74",
       "createdAt": "2026-11-16T06:28:53.904Z",
       "updatedAt": "2026-11-16T06:28:53.906Z",
+      "teacherRemarks": "Excellent precision in ray trace angles and focal point labeling."
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "homeworkId": "b0b846ce055ad3ff402b11aa",
+      "studentId": "65b3c76deeedb7a1ea758560",
+      "studentName": "Aarav Sharma",
+      "rollNumber": "101",
+      "submissionDate": "2026-11-16T06:39:06.666Z",
+      "submissionUrls": [
+        "/uploads/submissions/aarav_math_hw.pdf"
+      ],
+      "studentNotes": "Completed all 10 problems with discriminant proofs.",
+      "status": "Submitted",
+      "marksObtained": 24,
+      "teacherFeedback": "",
+      "evaluatedAt": "2026-11-16T06:39:06.668Z",
+      "evaluatedBy": null,
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "admissionNumber": "ADM-2026-001",
+      "submissionText": "Completed questions 1 to 10 with verified quadratic root derivations.",
+      "fileUrls": [
+        "/uploads/homework_solutions/math_ex4_aarav.pdf"
+      ],
+      "evaluationStatus": "Evaluated",
+      "_id": "84b18a1a43a124f9abf6c538",
+      "createdAt": "2026-11-16T06:39:06.666Z",
+      "updatedAt": "2026-11-16T06:39:06.668Z",
       "teacherRemarks": "Excellent precision in ray trace angles and focal point labeling."
     }
   ],
@@ -1892,6 +2320,26 @@
       "_id": "1fa4c380c568a86502e959aa",
       "createdAt": "2026-11-16T06:28:53.110Z",
       "updatedAt": "2026-11-16T06:28:53.110Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "examId": "1f670ecb9252ff7b9a22d916",
+      "className": "Class 10",
+      "subjectId": null,
+      "subjectName": "Science Standard",
+      "subjectCode": "SCI-086",
+      "examDate": "2027-02-18",
+      "startTime": "09:00",
+      "endTime": "12:00",
+      "maxMarksTheory": 80,
+      "maxMarksPractical": 0,
+      "maxMarksInternal": 20,
+      "passMarksTheory": 27,
+      "passMarksPractical": 0,
+      "roomAllocation": "Hall A",
+      "_id": "b6c3c7ce3fc17c30aef2fce3",
+      "createdAt": "2026-11-16T06:39:05.834Z",
+      "updatedAt": "2026-11-16T06:39:05.834Z"
     }
   ],
   "marksentrys": [
@@ -1972,6 +2420,32 @@
       "_id": "4fbf9ace03b5d14551aebb42",
       "createdAt": "2026-11-16T06:28:53.112Z",
       "updatedAt": "2026-11-16T06:28:53.112Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "examId": "1f670ecb9252ff7b9a22d916",
+      "examSubjectId": null,
+      "studentId": "65b3c76deeedb7a1ea758560",
+      "studentName": "Aarav Sharma",
+      "rollNumber": "101",
+      "subjectName": "Science Standard",
+      "theoryMarks": 76,
+      "practicalMarks": 0,
+      "internalMarks": 18,
+      "totalMarks": 94,
+      "maxTotalMarks": 100,
+      "percentage": 94,
+      "grade": "A1",
+      "gradePoint": 10,
+      "remarks": "Excellent practical concept grasp",
+      "isAbsent": false,
+      "enteredBy": "68e4a42c67ea7501430a1cfe",
+      "enteredByName": "Vikramaditya Singhania",
+      "isLocked": false,
+      "lockedAt": null,
+      "_id": "18d947855de41eb2bb0edcd7",
+      "createdAt": "2026-11-16T06:39:05.836Z",
+      "updatedAt": "2026-11-16T06:39:05.836Z"
     }
   ],
   "reportcards": [
@@ -1979,7 +2453,7 @@
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
       "academicYearId": null,
       "academicYearName": "2026-2027",
-      "examId": "d0521b64258bbdcd674b7d77",
+      "examId": "1f670ecb9252ff7b9a22d916",
       "examName": "Annual Board Examination 2027",
       "studentId": "65b3c76deeedb7a1ea758560",
       "studentName": "Aarav Sharma",
@@ -2059,10 +2533,10 @@
       "principalRemarks": "Promoted with high honors. Commendable dedication.",
       "qrVerificationCode": "DPIS:CBSE:RC:2026:ADM-2026-001:A1:92.4%",
       "isPublished": true,
-      "generatedDate": "2026-11-16T06:28:53.114Z",
+      "generatedDate": "2026-11-16T06:39:05.840Z",
       "_id": "372ecf8cfd671aa257711867",
       "createdAt": "2026-11-02T08:08:54.557Z",
-      "updatedAt": "2026-11-16T06:28:53.114Z"
+      "updatedAt": "2026-11-16T06:39:05.840Z"
     }
   ],
   "admissioninquirys": [
@@ -2134,6 +2608,29 @@
       "_id": "704dd5eac5e9fa1cb446ae89",
       "createdAt": "2026-11-16T06:28:53.456Z",
       "updatedAt": "2026-11-16T06:28:53.528Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "inquiryNumber": "INQ-2026-0104",
+      "parentName": "Sanjay Malhotra",
+      "email": "sanjay.malhotra@example.com",
+      "phone": "+91 98222 11000",
+      "studentName": "Kabir Malhotra",
+      "dob": "2011-03-10",
+      "gender": "Male",
+      "applyingForClass": "Class 10",
+      "previousSchool": "Modern Vidya Mandir",
+      "source": "Website Enquiry",
+      "status": "Admitted",
+      "entranceTestScore": 92,
+      "interviewRemarks": "Demonstrated superior proficiency in science and logical reasoning.",
+      "rejectionReason": "",
+      "notes": "Requested science stream with computer elective • Converted to official admission #ADM-2026-0109",
+      "inquiryDate": "2026-11-16T06:39:06.072Z",
+      "_id": "df7999d857dc91e91db110df",
+      "createdAt": "2026-11-16T06:39:06.191Z",
+      "updatedAt": "2026-11-16T06:39:06.265Z"
     }
   ],
   "feestructures": [
@@ -2226,6 +2723,36 @@
       "_id": "9ccf8b0b2aa953e7b4de55b2",
       "createdAt": "2026-11-16T06:28:53.532Z",
       "updatedAt": "2026-11-16T06:28:53.532Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "academicYearId": null,
+      "className": "Class 10",
+      "feeHeads": [
+        {
+          "headName": "Tuition Fee (Quarterly)",
+          "amount": 18000,
+          "frequency": "Quarterly"
+        },
+        {
+          "headName": "Development Fund",
+          "amount": 3500,
+          "frequency": "Quarterly"
+        },
+        {
+          "headName": "Lab & Library Charges",
+          "amount": 3000,
+          "frequency": "Quarterly"
+        }
+      ],
+      "totalAnnualFee": 24500,
+      "dueCycleDays": 15,
+      "lateFinePerDay": 50,
+      "status": "active",
+      "_id": "6d5fd42f10b96c903f48b39c",
+      "createdAt": "2026-11-16T06:39:06.268Z",
+      "updatedAt": "2026-11-16T06:39:06.268Z"
     }
   ],
   "paymenttransactions": [
@@ -2291,6 +2818,27 @@
       "_id": "65b0fea108e95c13fdd00415",
       "createdAt": "2026-11-16T06:28:53.535Z",
       "updatedAt": "2026-11-16T06:28:53.535Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "feeInvoiceId": "38fb5486c23e8c7ac3650f6e",
+      "invoiceNumber": "INV-2026-Q1-001",
+      "studentName": "Enrolled Student",
+      "admissionNumber": "ADM-2026-001",
+      "transactionNumber": "TXN-2026-000004",
+      "amountPaid": 10000,
+      "paymentDate": "2026-11-16T06:39:06.272Z",
+      "paymentMode": "UPI",
+      "transactionReference": "UPI/382910391/HDFC",
+      "receiptNumber": "RCP-2026-01004",
+      "cashierId": "68e4a42c67ea7501430a1cfe",
+      "cashierName": "Vikramaditya Singhania",
+      "status": "Success",
+      "remarks": "Counter payment collected via QR",
+      "_id": "04beec9e0211707603563107",
+      "createdAt": "2026-11-16T06:39:06.272Z",
+      "updatedAt": "2026-11-16T06:39:06.272Z"
     }
   ],
   "schoolexpenses": [
@@ -2341,6 +2889,22 @@
       "_id": "86315edc0fa3a38a606d8adf",
       "createdAt": "2026-11-16T06:28:53.549Z",
       "updatedAt": "2026-11-16T06:28:53.549Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "category": "Campus Utilities",
+      "title": "High-Speed Fiber Broadband Bill",
+      "amount": 32000,
+      "expenseDate": "2026-11-16",
+      "vendorName": "Airtel Enterprise",
+      "paymentMode": "Net Banking",
+      "approvedBy": "68e4a42c67ea7501430a1cfe",
+      "approvedByName": "Vikramaditya Singhania",
+      "status": "Approved",
+      "_id": "72c3c5b40b6ca4c1057c078a",
+      "createdAt": "2026-11-16T06:39:06.309Z",
+      "updatedAt": "2026-11-16T06:39:06.309Z"
     }
   ],
   "payrollrecords": [
@@ -2368,13 +2932,13 @@
       "totalDeductions": 8463,
       "netSalary": 66537,
       "paymentStatus": "Paid",
-      "paymentDate": "2026-11-16T06:28:53.551Z",
+      "paymentDate": "2026-11-16T06:39:06.311Z",
       "paymentMode": "Direct Bank NEFT (SBI CMS)",
-      "transactionReference": "NEFT/CMS/10533551/SBI",
+      "transactionReference": "NEFT/CMS/11146311/SBI",
       "payslipNumber": "PAY-2026-OCT-EMP-T-042",
       "_id": "1d2f1db7eeece9173556b30a",
       "createdAt": "2026-11-16T06:10:19.485Z",
-      "updatedAt": "2026-11-16T06:28:53.551Z"
+      "updatedAt": "2026-11-16T06:39:06.311Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -2400,13 +2964,13 @@
       "totalDeductions": 8859,
       "netSalary": 70941,
       "paymentStatus": "Paid",
-      "paymentDate": "2026-11-16T06:28:53.552Z",
+      "paymentDate": "2026-11-16T06:39:06.312Z",
       "paymentMode": "Direct Bank NEFT (SBI CMS)",
-      "transactionReference": "NEFT/CMS/10533552/SBI",
+      "transactionReference": "NEFT/CMS/11146312/SBI",
       "payslipNumber": "PAY-2026-OCT-EMP-T-102",
       "_id": "2fff187f6913f01ad2e7f0cf",
       "createdAt": "2026-11-16T06:10:19.486Z",
-      "updatedAt": "2026-11-16T06:28:53.552Z"
+      "updatedAt": "2026-11-16T06:39:06.312Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -2432,13 +2996,13 @@
       "totalDeductions": 8859,
       "netSalary": 70941,
       "paymentStatus": "Paid",
-      "paymentDate": "2026-11-16T06:28:53.553Z",
+      "paymentDate": "2026-11-16T06:39:06.313Z",
       "paymentMode": "Direct Bank NEFT (SBI CMS)",
-      "transactionReference": "NEFT/CMS/10533553/SBI",
+      "transactionReference": "NEFT/CMS/11146313/SBI",
       "payslipNumber": "PAY-2026-OCT-EMP-T-103",
       "_id": "a67b988af58b9a824f0ce237",
       "createdAt": "2026-11-16T06:28:53.553Z",
-      "updatedAt": "2026-11-16T06:28:53.553Z"
+      "updatedAt": "2026-11-16T06:39:06.313Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -2464,13 +3028,45 @@
       "totalDeductions": 8859,
       "netSalary": 70941,
       "paymentStatus": "Paid",
-      "paymentDate": "2026-11-16T06:28:53.553Z",
+      "paymentDate": "2026-11-16T06:39:06.314Z",
       "paymentMode": "Direct Bank NEFT (SBI CMS)",
-      "transactionReference": "NEFT/CMS/10533553/SBI",
+      "transactionReference": "NEFT/CMS/11146314/SBI",
       "payslipNumber": "PAY-2026-OCT-EMP-T-104",
       "_id": "60fd5b72b0c0ede082539319",
       "createdAt": "2026-11-16T06:28:53.553Z",
-      "updatedAt": "2026-11-16T06:28:53.553Z"
+      "updatedAt": "2026-11-16T06:39:06.314Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "employeeId": "533741178873d0c8e2df421c",
+      "employeeName": "Meenakshi Iyer",
+      "employeeCode": "EMP-T-105",
+      "designation": "PGT Physics",
+      "department": "Science",
+      "month": "October",
+      "year": 2026,
+      "workingDays": 26,
+      "paidDays": 26,
+      "basicSalary": 48000,
+      "hra": 19200,
+      "da": 9600,
+      "allowances": 3000,
+      "grossSalary": 79800,
+      "pfDeduction": 5760,
+      "esiDeduction": 599,
+      "tdsDeduction": 2500,
+      "otherDeductions": 0,
+      "totalDeductions": 8859,
+      "netSalary": 70941,
+      "paymentStatus": "Paid",
+      "paymentDate": "2026-11-16T06:39:06.314Z",
+      "paymentMode": "Direct Bank NEFT (SBI CMS)",
+      "transactionReference": "NEFT/CMS/11146314/SBI",
+      "payslipNumber": "PAY-2026-OCT-EMP-T-105",
+      "_id": "1ba0bbc0f0da18a99955e05e",
+      "createdAt": "2026-11-16T06:39:06.314Z",
+      "updatedAt": "2026-11-16T06:39:06.314Z"
     }
   ],
   "timetableslots": [
@@ -2496,7 +3092,7 @@
       "status": "active",
       "_id": "032a1a877d860d0ce9177644",
       "createdAt": "2026-11-16T06:25:27.588Z",
-      "updatedAt": "2026-11-16T06:28:53.900Z",
+      "updatedAt": "2026-11-16T06:39:06.662Z",
       "remarks": "Faculty attending CBSE curriculum workshop"
     },
     {
@@ -3338,6 +3934,729 @@
       "_id": "a549a13783b09618c7f5247c",
       "createdAt": "2026-11-16T06:25:27.609Z",
       "updatedAt": "2026-11-16T06:25:27.609Z"
+    }
+  ],
+  "transportroutes": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "routeName": "Route 4 - South Extension & Malviya Nagar",
+      "vehicleNumber": "DL-01-AB-4920",
+      "vehicleModel": "Tata Starbus 42-Seater",
+      "seatingCapacity": 42,
+      "driverName": "Ram Singh Yadav",
+      "driverPhone": "+91 98111 23456",
+      "driverLicenseNumber": "DL-042011009218",
+      "conductorName": "Suraj Pal",
+      "conductorPhone": "+91 98111 23457",
+      "gpsDeviceImei": "864201049281029",
+      "gpsStatus": "Live (Active Tracking)",
+      "speedLimitKmph": 45,
+      "stops": [
+        {
+          "stopName": "Hauz Khas Metro Gate 2",
+          "morningPickupTime": "07:15",
+          "afternoonDropTime": "02:30",
+          "feePerMonth": 2200
+        },
+        {
+          "stopName": "Malviya Nagar Market",
+          "morningPickupTime": "07:30",
+          "afternoonDropTime": "02:45",
+          "feePerMonth": 2000
+        },
+        {
+          "stopName": "Saket City Hospital",
+          "morningPickupTime": "07:45",
+          "afternoonDropTime": "03:00",
+          "feePerMonth": 1800
+        },
+        {
+          "stopName": "Pushp Vihar Sector 4",
+          "morningPickupTime": "08:00",
+          "afternoonDropTime": "03:15",
+          "feePerMonth": 1500
+        }
+      ],
+      "allocatedStudentsCount": 28,
+      "insuranceExpiryDate": "2027-04-30",
+      "fitnessExpiryDate": "2027-02-15",
+      "status": "active",
+      "_id": "746d0bdba8f6483aeefd11cd",
+      "createdAt": "2026-11-16T06:33:48.350Z",
+      "updatedAt": "2026-11-16T06:33:48.350Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "routeName": "Route 8 - Dwarka & Janakpuri",
+      "vehicleNumber": "DL-01-EF-8819",
+      "vehicleModel": "Tata Starbus 42-Seater",
+      "seatingCapacity": 45,
+      "driverName": "Jagdish Chandra",
+      "driverPhone": "+91 98711 00223",
+      "driverLicenseNumber": "DL-042011009218",
+      "conductorName": "Suraj Pal",
+      "conductorPhone": "+91 98111 23457",
+      "gpsDeviceImei": "864201049281029",
+      "gpsStatus": "Live (Active Tracking)",
+      "speedLimitKmph": 45,
+      "stops": [
+        {
+          "stopName": "Dwarka Sector 10 Metro",
+          "morningPickupTime": "07:10",
+          "afternoonDropTime": "02:40",
+          "feePerMonth": 2400
+        },
+        {
+          "stopName": "Janakpuri District Centre",
+          "morningPickupTime": "07:35",
+          "afternoonDropTime": "03:00",
+          "feePerMonth": 2100
+        }
+      ],
+      "allocatedStudentsCount": 0,
+      "insuranceExpiryDate": "2027-04-30",
+      "fitnessExpiryDate": "2027-02-15",
+      "status": "active",
+      "_id": "4363c6488751689c37c99fa4",
+      "createdAt": "2026-11-16T06:33:48.353Z",
+      "updatedAt": "2026-11-16T06:33:48.353Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "routeName": "Route 8 - Dwarka & Janakpuri",
+      "vehicleNumber": "DL-01-EF-8819",
+      "vehicleModel": "Tata Starbus 42-Seater",
+      "seatingCapacity": 45,
+      "driverName": "Jagdish Chandra",
+      "driverPhone": "+91 98711 00223",
+      "driverLicenseNumber": "DL-042011009218",
+      "conductorName": "Suraj Pal",
+      "conductorPhone": "+91 98111 23457",
+      "gpsDeviceImei": "864201049281029",
+      "gpsStatus": "Live (Active Tracking)",
+      "speedLimitKmph": 45,
+      "stops": [
+        {
+          "stopName": "Dwarka Sector 10 Metro",
+          "morningPickupTime": "07:10",
+          "afternoonDropTime": "02:40",
+          "feePerMonth": 2400
+        },
+        {
+          "stopName": "Janakpuri District Centre",
+          "morningPickupTime": "07:35",
+          "afternoonDropTime": "03:00",
+          "feePerMonth": 2100
+        }
+      ],
+      "allocatedStudentsCount": 0,
+      "insuranceExpiryDate": "2027-04-30",
+      "fitnessExpiryDate": "2027-02-15",
+      "status": "active",
+      "_id": "97171c128f72f736b958c38a",
+      "createdAt": "2026-11-16T06:39:07.042Z",
+      "updatedAt": "2026-11-16T06:39:07.042Z"
+    }
+  ],
+  "librarybooks": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "title": "Concepts of Physics (Vol 1 & 2)",
+      "author": "Dr. H.C. Verma",
+      "isbn": "978-8177091878",
+      "publisher": "Bharati Bhawan",
+      "edition": "2025 Revised Edition",
+      "category": "Science & Physics",
+      "shelfRackNumber": "Rack B-14",
+      "totalCopies": 15,
+      "availableCopies": 10,
+      "price": 450,
+      "barcode": "LIB-PHY-01042",
+      "status": "available",
+      "_id": "90b9a644961c7551ad6e6162",
+      "createdAt": "2026-11-16T06:33:48.355Z",
+      "updatedAt": "2026-11-16T06:39:07.049Z",
+      "$inc": {
+        "availableCopies": 1
+      }
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "title": "Mathematics for Class 10 (CBSE)",
+      "author": "R.D. Sharma",
+      "isbn": "978-9391065421",
+      "publisher": "Bharati Bhawan",
+      "edition": "2025 Revised Edition",
+      "category": "Mathematics",
+      "shelfRackNumber": "Rack A-08",
+      "totalCopies": 20,
+      "availableCopies": 18,
+      "price": 450,
+      "barcode": "LIB-MTH-02019",
+      "status": "available",
+      "_id": "281720a9bb0f3d2128afae4c",
+      "createdAt": "2026-11-16T06:33:48.355Z",
+      "updatedAt": "2026-11-16T06:33:48.355Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "title": "NCERT Exemplar Problems in Chemistry",
+      "author": "NCERT Editorial Board",
+      "isbn": "978-8174509812",
+      "publisher": "Bharati Bhawan",
+      "edition": "2025 Revised Edition",
+      "category": "Chemistry",
+      "shelfRackNumber": "Rack B-19",
+      "totalCopies": 12,
+      "availableCopies": 10,
+      "price": 450,
+      "barcode": "LIB-CHM-03011",
+      "status": "available",
+      "_id": "9bbb4b3cb3017d14104d9519",
+      "createdAt": "2026-11-16T06:33:48.356Z",
+      "updatedAt": "2026-11-16T06:33:48.356Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "title": "India: The Ancient Past",
+      "author": "R.S. Sharma",
+      "isbn": "978-0195687859",
+      "publisher": "Bharati Bhawan",
+      "edition": "2025 Revised Edition",
+      "category": "History & Social Science",
+      "shelfRackNumber": "Rack C-02",
+      "totalCopies": 10,
+      "availableCopies": 8,
+      "price": 450,
+      "barcode": "LIB-HIS-04022",
+      "status": "available",
+      "_id": "747212d66742e33cf0fd0b27",
+      "createdAt": "2026-11-16T06:33:48.357Z",
+      "updatedAt": "2026-11-16T06:33:48.357Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "title": "The Oxford Guide to English Grammar",
+      "author": "John Eastwood",
+      "isbn": "978-0194313512",
+      "publisher": "Bharati Bhawan",
+      "edition": "2025 Revised Edition",
+      "category": "English Literature",
+      "shelfRackNumber": "Rack D-05",
+      "totalCopies": 14,
+      "availableCopies": 11,
+      "price": 450,
+      "barcode": "LIB-ENG-05018",
+      "status": "available",
+      "_id": "fc5f980628e82730e8ba9dbe",
+      "createdAt": "2026-11-16T06:33:48.357Z",
+      "updatedAt": "2026-11-16T06:33:48.357Z"
+    }
+  ],
+  "libraryborrows": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "bookId": "90b9a644961c7551ad6e6162",
+      "bookTitle": "Concepts of Physics (Vol 1 & 2)",
+      "barcode": "LIB-PHY-01042",
+      "borrowerType": "Student",
+      "borrowerId": null,
+      "borrowerName": "Aarav Sharma",
+      "admissionOrEmployeeNumber": "ADM-2026-001",
+      "issueDate": "2026-11-16",
+      "dueDate": "2026-11-30",
+      "returnDate": "2026-11-16",
+      "fineAmount": 0,
+      "finePaid": false,
+      "status": "Returned",
+      "_id": "8e6c4032c4a852ee6006bc4c",
+      "createdAt": "2026-11-16T06:33:48.359Z",
+      "updatedAt": "2026-11-16T06:33:48.362Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "bookId": "90b9a644961c7551ad6e6162",
+      "bookTitle": "Concepts of Physics (Vol 1 & 2)",
+      "barcode": "LIB-PHY-01042",
+      "borrowerType": "Student",
+      "borrowerId": null,
+      "borrowerName": "Aarav Sharma",
+      "admissionOrEmployeeNumber": "ADM-2026-001",
+      "issueDate": "2026-11-16",
+      "dueDate": "2026-11-30",
+      "returnDate": "2026-11-16",
+      "fineAmount": 0,
+      "finePaid": false,
+      "status": "Returned",
+      "_id": "489acd45f2406b5d1b42ce43",
+      "createdAt": "2026-11-16T06:39:07.045Z",
+      "updatedAt": "2026-11-16T06:39:07.048Z"
+    }
+  ],
+  "inventoryitems": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "itemCode": "INV-LAB-CHM-01",
+      "itemName": "Borosilicate Glass Beakers (250ml)",
+      "category": "Science Laboratory Gear",
+      "unitOfMeasure": "Box of 12",
+      "quantityInStock": 48,
+      "minSafetyThreshold": 15,
+      "unitPrice": 1200,
+      "vendorName": "Borosil Scientific Supplies Ltd.",
+      "storageLocation": "Central Science Store - Cupboard 3",
+      "status": "In_Stock",
+      "_id": "28ae03a1b18b9358dfb824e3",
+      "createdAt": "2026-11-16T06:33:48.365Z",
+      "updatedAt": "2026-11-16T06:33:48.365Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "itemCode": "INV-STA-PRN-02",
+      "itemName": "A4 Copier Printing Paper (75 GSM)",
+      "category": "Stationery & Books",
+      "unitOfMeasure": "Ream (500 Sheets)",
+      "quantityInStock": 120,
+      "minSafetyThreshold": 30,
+      "unitPrice": 280,
+      "vendorName": "JK Paper Mills Ltd.",
+      "storageLocation": "Central Science Store - Cupboard 3",
+      "status": "In_Stock",
+      "_id": "abf55b9a8541ff5b53a680b8",
+      "createdAt": "2026-11-16T06:33:48.366Z",
+      "updatedAt": "2026-11-16T06:33:48.366Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "itemCode": "INV-SPT-FTB-03",
+      "itemName": "Cosco FIFA Approved Footballs (Size 5)",
+      "category": "Sports & Athletics",
+      "unitOfMeasure": "Piece",
+      "quantityInStock": 24,
+      "minSafetyThreshold": 8,
+      "unitPrice": 850,
+      "vendorName": "Cosco Sports India",
+      "storageLocation": "Central Science Store - Cupboard 3",
+      "status": "In_Stock",
+      "_id": "9423990a59f1d4d10eaa748b",
+      "createdAt": "2026-11-16T06:33:48.366Z",
+      "updatedAt": "2026-11-16T06:33:48.366Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "itemCode": "INV-IT-PRJ-04",
+      "itemName": "Interactive Smart Board Touch Stylus Pens",
+      "category": "IT & Electronics",
+      "unitOfMeasure": "Pack of 5",
+      "quantityInStock": 8,
+      "minSafetyThreshold": 10,
+      "unitPrice": 1500,
+      "vendorName": "EduTech Interactive Systems",
+      "storageLocation": "Central Science Store - Cupboard 3",
+      "status": "Low_Stock",
+      "_id": "54767bb8f89e7a339bfd0a29",
+      "createdAt": "2026-11-16T06:33:48.367Z",
+      "updatedAt": "2026-11-16T06:33:48.367Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "itemCode": "INV-MED-FAK-05",
+      "itemName": "First Aid Antiseptic & Bandage Refill Kits",
+      "category": "Facilities Maintenance",
+      "unitOfMeasure": "Kit",
+      "quantityInStock": 18,
+      "minSafetyThreshold": 5,
+      "unitPrice": 650,
+      "vendorName": "Apollo Pharmacy Healthcare",
+      "storageLocation": "Central Science Store - Cupboard 3",
+      "status": "In_Stock",
+      "_id": "e75ec4ec0782c32c781e753a",
+      "createdAt": "2026-11-16T06:33:48.368Z",
+      "updatedAt": "2026-11-16T06:33:48.368Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "itemCode": "INV-SCI-106",
+      "itemName": "Digital Vernier Calipers (0.01mm)",
+      "category": "Science Laboratory Gear",
+      "unitOfMeasure": "Piece",
+      "quantityInStock": 25,
+      "minSafetyThreshold": 8,
+      "unitPrice": 950,
+      "vendorName": "Apex Precision Instruments",
+      "storageLocation": "Central Science Store - Cupboard 3",
+      "status": "In_Stock",
+      "_id": "49587bf93c3e2fcba282f2aa",
+      "createdAt": "2026-11-16T06:33:48.371Z",
+      "updatedAt": "2026-11-16T06:33:48.371Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "itemCode": "INV-SCI-107",
+      "itemName": "Digital Vernier Calipers (0.01mm)",
+      "category": "Science Laboratory Gear",
+      "unitOfMeasure": "Piece",
+      "quantityInStock": 25,
+      "minSafetyThreshold": 8,
+      "unitPrice": 950,
+      "vendorName": "Apex Precision Instruments",
+      "storageLocation": "Central Science Store - Cupboard 3",
+      "status": "In_Stock",
+      "_id": "35ba4acabd1acd0242349a35",
+      "createdAt": "2026-11-16T06:39:07.052Z",
+      "updatedAt": "2026-11-16T06:39:07.052Z"
+    }
+  ],
+  "hostelrooms": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "blockName": "Tagore Block (Senior Boys)",
+      "roomNumber": "B-201",
+      "floor": 2,
+      "roomType": "Double Sharing",
+      "isAirConditioned": true,
+      "totalBeds": 2,
+      "occupiedBeds": 2,
+      "feePerTerm": 45000,
+      "wardenName": "Col. Virender Rathore (Retd.)",
+      "wardenPhone": "+91 98333 44001",
+      "residents": [
+        {
+          "studentId": null,
+          "studentName": "Aarav Sharma",
+          "admissionNumber": "ADM-2026-001",
+          "bedNumber": "Bed 1",
+          "checkInDate": "2026-07-01"
+        },
+        {
+          "studentId": null,
+          "studentName": "Rohan Mehra",
+          "admissionNumber": "ADM-2026-018",
+          "bedNumber": "Bed 2",
+          "checkInDate": "2026-07-01"
+        }
+      ],
+      "status": "Fully_Occupied",
+      "_id": "4d42561efe3ac4fcd55ea7b3",
+      "createdAt": "2026-11-16T06:33:48.372Z",
+      "updatedAt": "2026-11-16T06:33:48.372Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "blockName": "Tagore Block (Senior Boys)",
+      "roomNumber": "B-202",
+      "floor": 2,
+      "roomType": "Triple Sharing",
+      "isAirConditioned": true,
+      "totalBeds": 3,
+      "occupiedBeds": 3,
+      "feePerTerm": 40000,
+      "wardenName": "Col. Virender Rathore (Retd.)",
+      "wardenPhone": "+91 98333 44001",
+      "residents": [
+        {
+          "studentId": null,
+          "studentName": "Aarav Sharma",
+          "admissionNumber": "ADM-2026-001",
+          "bedNumber": "Bed 1",
+          "checkInDate": "2026-07-01"
+        },
+        {
+          "studentId": null,
+          "studentName": "Rohan Mehra",
+          "admissionNumber": "ADM-2026-018",
+          "bedNumber": "Bed 2",
+          "checkInDate": "2026-07-01"
+        },
+        {
+          "studentName": "Kabir Malhotra",
+          "admissionNumber": "ADM-2026-0103",
+          "bedNumber": "Bed 3",
+          "checkInDate": "2026-11-16"
+        }
+      ],
+      "status": "Fully_Occupied",
+      "_id": "8d542add32b2881318507a00",
+      "createdAt": "2026-11-16T06:33:48.373Z",
+      "updatedAt": "2026-11-16T06:33:48.378Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "blockName": "Tagore Block (Senior Boys)",
+      "roomNumber": "B-203",
+      "floor": 2,
+      "roomType": "Triple Sharing",
+      "isAirConditioned": true,
+      "totalBeds": 3,
+      "occupiedBeds": 3,
+      "feePerTerm": 40000,
+      "wardenName": "Col. Virender Rathore (Retd.)",
+      "wardenPhone": "+91 98333 44001",
+      "residents": [
+        {
+          "studentId": null,
+          "studentName": "Aarav Sharma",
+          "admissionNumber": "ADM-2026-001",
+          "bedNumber": "Bed 1",
+          "checkInDate": "2026-07-01"
+        },
+        {
+          "studentId": null,
+          "studentName": "Rohan Mehra",
+          "admissionNumber": "ADM-2026-018",
+          "bedNumber": "Bed 2",
+          "checkInDate": "2026-07-01"
+        },
+        {
+          "studentName": "Kabir Malhotra",
+          "admissionNumber": "ADM-2026-0103",
+          "bedNumber": "Bed 3",
+          "checkInDate": "2026-11-16"
+        }
+      ],
+      "status": "Fully_Occupied",
+      "_id": "65be7d8c38973cab92755cd6",
+      "createdAt": "2026-11-16T06:33:48.374Z",
+      "updatedAt": "2026-11-16T06:39:07.055Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "blockName": "Sarojini Block (Girls Hostel)",
+      "roomNumber": "G-101",
+      "floor": 2,
+      "roomType": "Double Sharing",
+      "isAirConditioned": true,
+      "totalBeds": 2,
+      "occupiedBeds": 2,
+      "feePerTerm": 45000,
+      "wardenName": "Col. Virender Rathore (Retd.)",
+      "wardenPhone": "+91 98333 44001",
+      "residents": [
+        {
+          "studentId": null,
+          "studentName": "Aarav Sharma",
+          "admissionNumber": "ADM-2026-001",
+          "bedNumber": "Bed 1",
+          "checkInDate": "2026-07-01"
+        },
+        {
+          "studentId": null,
+          "studentName": "Rohan Mehra",
+          "admissionNumber": "ADM-2026-018",
+          "bedNumber": "Bed 2",
+          "checkInDate": "2026-07-01"
+        }
+      ],
+      "status": "Fully_Occupied",
+      "_id": "d89eb85b4d0c9be30e15a083",
+      "createdAt": "2026-11-16T06:33:48.375Z",
+      "updatedAt": "2026-11-16T06:33:48.375Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "blockName": "Sarojini Block (Girls Hostel)",
+      "roomNumber": "G-102",
+      "floor": 2,
+      "roomType": "Double Sharing",
+      "isAirConditioned": true,
+      "totalBeds": 2,
+      "occupiedBeds": 1,
+      "feePerTerm": 45000,
+      "wardenName": "Col. Virender Rathore (Retd.)",
+      "wardenPhone": "+91 98333 44001",
+      "residents": [
+        {
+          "studentId": null,
+          "studentName": "Aarav Sharma",
+          "admissionNumber": "ADM-2026-001",
+          "bedNumber": "Bed 1",
+          "checkInDate": "2026-07-01"
+        },
+        {
+          "studentId": null,
+          "studentName": "Rohan Mehra",
+          "admissionNumber": "ADM-2026-018",
+          "bedNumber": "Bed 2",
+          "checkInDate": "2026-07-01"
+        }
+      ],
+      "status": "Partially_Occupied",
+      "_id": "3462771535b15d6044ae4d09",
+      "createdAt": "2026-11-16T06:33:48.376Z",
+      "updatedAt": "2026-11-16T06:33:48.376Z"
+    }
+  ],
+  "medicalrecords": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "studentId": null,
+      "studentName": "Aarav Sharma",
+      "admissionNumber": "ADM-2026-001",
+      "className": "Class 10",
+      "sectionName": "A",
+      "bloodGroup": "B+ Positive",
+      "knownAllergies": "Peanuts, Dust Mites",
+      "chronicConditions": "Mild Exercise-Induced Asthma",
+      "emergencyContactName": "Rajesh Sharma (Father)",
+      "emergencyContactPhone": "+91 98101 23456",
+      "visitDate": "2026-11-16T06:33:48.211Z",
+      "symptoms": "Sudden headache and mild dizziness after sports period",
+      "temperatureF": 98.6,
+      "bloodPressure": "118/78",
+      "pulseRate": 76,
+      "treatmentAdministered": "Paracetamol 500mg given with oral rehydration solution (ORS). Rested in infirmary for 45 mins.",
+      "nurseName": "Sister Annam Thomas (RN)",
+      "dischargedAt": "2026-11-16T07:33:48.211Z",
+      "parentNotified": true,
+      "status": "Resolved",
+      "_id": "b3903118a3d4ca35f0a95816",
+      "createdAt": "2026-11-16T06:33:48.380Z",
+      "updatedAt": "2026-11-16T06:33:48.380Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "studentId": null,
+      "studentName": "Ananya Verma",
+      "admissionNumber": "ADM-2026-0105",
+      "className": "Class 10-A",
+      "sectionName": "A",
+      "bloodGroup": "O+ Positive",
+      "knownAllergies": "None",
+      "chronicConditions": "Mild Exercise-Induced Asthma (Inhaler kept in medical box)",
+      "emergencyContactName": "Rajesh Sharma (Father)",
+      "emergencyContactPhone": "+91 98101 23456",
+      "visitDate": "2026-11-16T06:33:48.382Z",
+      "symptoms": "Mild sports abrasion on left knee during relay sprint",
+      "temperatureF": 98.6,
+      "bloodPressure": "118/78",
+      "pulseRate": 76,
+      "treatmentAdministered": "Betadine antiseptic dressing applied with sterile bandage.",
+      "nurseName": "Vikramaditya Singhania (Staff RN)",
+      "dischargedAt": "2026-11-16T07:33:48.211Z",
+      "parentNotified": true,
+      "status": "Resolved",
+      "_id": "9f1e55abb33aff420aaed76f",
+      "createdAt": "2026-11-16T06:33:48.382Z",
+      "updatedAt": "2026-11-16T06:33:48.382Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "studentId": null,
+      "studentName": "Ananya Verma",
+      "admissionNumber": "ADM-2026-0105",
+      "className": "Class 10-A",
+      "sectionName": "A",
+      "bloodGroup": "O+ Positive",
+      "knownAllergies": "None",
+      "chronicConditions": "Mild Exercise-Induced Asthma (Inhaler kept in medical box)",
+      "emergencyContactName": "Rajesh Sharma (Father)",
+      "emergencyContactPhone": "+91 98101 23456",
+      "visitDate": "2026-11-16T06:39:07.058Z",
+      "symptoms": "Mild sports abrasion on left knee during relay sprint",
+      "temperatureF": 98.6,
+      "bloodPressure": "118/78",
+      "pulseRate": 76,
+      "treatmentAdministered": "Betadine antiseptic dressing applied with sterile bandage.",
+      "nurseName": "Vikramaditya Singhania (Staff RN)",
+      "dischargedAt": "2026-11-16T07:39:06.926Z",
+      "parentNotified": true,
+      "status": "Resolved",
+      "_id": "a0db4ef5a251868cecaa0bc7",
+      "createdAt": "2026-11-16T06:39:07.058Z",
+      "updatedAt": "2026-11-16T06:39:07.058Z"
+    }
+  ],
+  "visitorpasss": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "passNumber": "GP-2026-1049",
+      "visitorName": "Manoj Bajpayee",
+      "visitorPhone": "+91 98450 12345",
+      "idProofType": "Aadhaar Card / Driving License",
+      "idProofNumber": "XXXX-XXXX-9821",
+      "purposeOfVisit": "Parent Teacher Consultation",
+      "personToMeet": "Principal Dr. Manisha Mathur",
+      "departmentToVisit": "Administration Wing",
+      "studentToPickup": null,
+      "checkInTime": "2026-11-16T06:33:48.212Z",
+      "checkOutTime": null,
+      "gateNumber": "Main Gate 1",
+      "securityOfficerName": "Havildar Ranveer Singh",
+      "qrCodeData": "GP-2026-1049:VERIFIED:MAIN_GATE",
+      "status": "Checked_In",
+      "_id": "4b6c42fb635e784a5c4bb9c5",
+      "createdAt": "2026-11-16T06:33:48.383Z",
+      "updatedAt": "2026-11-16T06:33:48.383Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "passNumber": "GP-2026-1051",
+      "visitorName": "Devendra Joshi",
+      "visitorPhone": "+91 98200 44556",
+      "idProofType": "Aadhaar Card",
+      "idProofNumber": "XXXX-XXXX-9821",
+      "purposeOfVisit": "Admission Inquiry Consultation",
+      "personToMeet": "Admission Officer Mrs. Shalini Verma",
+      "departmentToVisit": "Administration / Academic Wing",
+      "studentToPickup": null,
+      "checkInTime": "2026-11-16T06:33:48.385Z",
+      "checkOutTime": "2026-11-16T06:33:48.387Z",
+      "gateNumber": "Main Gate 1",
+      "securityOfficerName": "Vikramaditya Singhania",
+      "qrCodeData": "GP-2026-1049:VERIFIED:MAIN_GATE",
+      "status": "Checked_Out",
+      "_id": "8a5d87ddb060ef4440027291",
+      "createdAt": "2026-11-16T06:33:48.385Z",
+      "updatedAt": "2026-11-16T06:33:48.387Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "passNumber": "GP-2026-1052",
+      "visitorName": "Devendra Joshi",
+      "visitorPhone": "+91 98200 44556",
+      "idProofType": "Aadhaar Card",
+      "idProofNumber": "XXXX-XXXX-9821",
+      "purposeOfVisit": "Admission Inquiry Consultation",
+      "personToMeet": "Admission Officer Mrs. Shalini Verma",
+      "departmentToVisit": "Administration / Academic Wing",
+      "studentToPickup": null,
+      "checkInTime": "2026-11-16T06:39:07.060Z",
+      "checkOutTime": "2026-11-16T06:39:07.062Z",
+      "gateNumber": "Main Gate 1",
+      "securityOfficerName": "Vikramaditya Singhania",
+      "qrCodeData": "GP-2026-1049:VERIFIED:MAIN_GATE",
+      "status": "Checked_Out",
+      "_id": "9ba9d59e7815b02ecfa6896c",
+      "createdAt": "2026-11-16T06:39:07.060Z",
+      "updatedAt": "2026-11-16T06:39:07.062Z"
     }
   ]
 }

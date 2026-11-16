@@ -33,6 +33,14 @@ import TimetableScheduler from '../pages/academics/TimetableScheduler';
 import DigitalLMS from '../pages/lms/DigitalLMS';
 import CircularsAndNotices from '../pages/communication/CircularsAndNotices';
 
+// Phase 6 Views
+import TransportManagement from '../pages/operations/TransportManagement';
+import LibraryManagement from '../pages/operations/LibraryManagement';
+import InventoryManagement from '../pages/operations/InventoryManagement';
+import HostelManagement from '../pages/operations/HostelManagement';
+import MedicalInfirmary from '../pages/operations/MedicalInfirmary';
+import VisitorGatePass from '../pages/operations/VisitorGatePass';
+
 import ModulePlaceholder from '../pages/common/ModulePlaceholder';
 import {
   GraduationCap,
@@ -134,92 +142,15 @@ export const AppRoutes = () => {
         <Route path="lms" element={<DigitalLMS />} />
         <Route path="notices" element={<CircularsAndNotices />} />
 
-        {/* Upcoming Phases Modules */}
-        <Route
-          path="transport"
-          element={
-            <ModulePlaceholder
-              title="Fleet, Bus Routes & Real-Time Student Transport"
-              department="TRANSPORT DEPT"
-              description="Vehicle maintenance, driver profiles, route stops, student bus allocation, and real-time tracking"
-              icon={Bus}
-              features={[
-                { name: 'Fleet & Vehicle Registrations', desc: 'Insurance reminders, fitness certificate expiry alerts, seating capacities.' },
-                { name: 'Route & Stop Management', desc: 'Pickup and drop timings, stop-wise fee mapping, and driver assignments.' },
-                { name: 'Student Manifest & Boarding Log', desc: 'Real-time boarding confirmation and parent SMS arrival alerts.' }
-              ]}
-            />
-          }
-        />
+        {/* Phase 6: Campus Operations */}
+        <Route path="transport" element={<TransportManagement />} />
+        <Route path="library" element={<LibraryManagement />} />
+        <Route path="inventory" element={<InventoryManagement />} />
+        <Route path="hostel" element={<HostelManagement />} />
+        <Route path="medical" element={<MedicalInfirmary />} />
+        <Route path="visitors" element={<VisitorGatePass />} />
 
-        <Route
-          path="library"
-          element={
-            <ModulePlaceholder
-              title="Library Catalog & Barcode Circulation"
-              department="LIBRARY DEPT"
-              description="ISBN cataloging, rack locations, barcode book issues, returns, reservations, and overdue fine management"
-              icon={Library}
-              features={[
-                { name: 'Book Catalog & ISBN Lookup', desc: 'Author, publisher, edition, shelf rack index, and total available copies.' },
-                { name: 'Circulation & Due Date Engine', desc: 'Student and staff book lending history, issue timestamps, and returns.' },
-                { name: 'Overdue Fine Collection', desc: 'Automatic fine calculation per overdue day and lost book reconciliation.' }
-              ]}
-            />
-          }
-        />
-
-        <Route
-          path="inventory"
-          element={
-            <ModulePlaceholder
-              title="Campus Inventory, Assets & Vendor Management"
-              department="OPERATIONS"
-              description="Stationery, uniforms, lab equipment, IT assets, purchase orders, vendor registry, and low-stock alerts"
-              icon={Layers}
-              features={[
-                { name: 'Stock & Asset Registry', desc: 'Tracking consumables, computers, science laboratory gear, and furniture.' },
-                { name: 'Purchase Orders & Vendors', desc: 'Vendor directory, quotations, purchase order workflows, and goods receipts.' },
-                { name: 'Low Stock Auto-Alerts', desc: 'Notification triggers when stationery or uniforms dip below safety thresholds.' }
-              ]}
-            />
-          }
-        />
-
-        <Route
-          path="hostel"
-          element={
-            <ModulePlaceholder
-              title="Hostel Rooms, Bed Allocation & Mess Management"
-              department="HOSTEL WARDEN"
-              description="Hostel block registry, room and bed assignments, evening roll-calls, mess menus, and visitor logs"
-              icon={Building}
-              features={[
-                { name: 'Room & Bed Allocations', desc: 'AC/Non-AC block rooms, occupied beds, per-bed fee mapping, and vacancy.' },
-                { name: 'Curfew & Night Attendance', desc: 'Warden roll-call register, outing passes, and gate departure authorization.' },
-                { name: 'Mess & Meal Schedules', desc: 'Weekly nutritional meal menus and student dietary preference logs.' }
-              ]}
-            />
-          }
-        />
-
-        <Route
-          path="medical"
-          element={
-            <ModulePlaceholder
-              title="School Infirmary & Medical Health Records"
-              department="HEALTH & WELLNESS"
-              description="Confidential medical profiles, student allergy alerts, first-aid logs, and infirmary visit registers"
-              icon={HeartPulse}
-              features={[
-                { name: 'Restricted Medical Profiles', desc: 'Blood group, chronic allergies, vaccination history, and emergency hospital.' },
-                { name: 'Infirmary Visit Register', desc: 'Symptoms, treatment given, nurse observations, and medicine dosage logs.' },
-                { name: 'Emergency Parent Alerts', desc: 'Instant dispatch of infirmary notices to parents in acute conditions.' }
-              ]}
-            />
-          }
-        />
-
+        {/* Phase 7 / Upcoming Modules */}
         <Route
           path="counseling"
           element={
@@ -232,23 +163,6 @@ export const AppRoutes = () => {
                 { name: 'Counseling Appointment Scheduling', desc: 'Student and teacher referral booking with confidential time slots.' },
                 { name: 'Restricted Progress Notes', desc: 'Private counselor logs protected by strict role-based access control.' },
                 { name: 'Wellbeing & Mental Health Programs', desc: 'Workshops, career guidance, and anti-bullying awareness records.' }
-              ]}
-            />
-          }
-        />
-
-        <Route
-          path="visitors"
-          element={
-            <ModulePlaceholder
-              title="Gate Pass & Campus Visitor Security"
-              department="SECURITY & RECEPTION"
-              description="Visitor identity verification, purpose of visit, host approval, digital visitor passes, and early student departures"
-              icon={DoorOpen}
-              features={[
-                { name: 'Visitor Digital Registration', desc: 'Photo capture, phone OTP / ID verification, and purpose of meeting.' },
-                { name: 'Host Approval & Gate Pass', desc: 'Staff approval notification before gate entry and printable QR badge.' },
-                { name: 'Student Early Pickup Authorization', desc: 'Verifies authorized parent identity before permitting early exit.' }
               ]}
             />
           }
