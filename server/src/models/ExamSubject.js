@@ -21,3 +21,4 @@ const defaultSchema = {
 
 export const ExamSubject = registerModel('ExamSubject', null, defaultSchema);
 export default ExamSubject;
+

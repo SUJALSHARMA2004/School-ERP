@@ -287,3 +287,4 @@ export const markStaffCheckIn = async (req, res, next) => {
     next(error);
   }
 };
+

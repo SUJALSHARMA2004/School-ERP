@@ -31,3 +31,4 @@ router.post('/generate-report-card', authorize(ROLES.SUPER_ADMIN, ROLES.PRINCIPA
 router.get('/report-card/:studentId', authorize(ROLES.SUPER_ADMIN, ROLES.PRINCIPAL, ROLES.EXAM_CONTROLLER, ROLES.TEACHER, ROLES.STUDENT, ROLES.PARENT), getStudentReportCard);
 
 export default router;
+

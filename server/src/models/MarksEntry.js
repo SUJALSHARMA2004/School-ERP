@@ -26,3 +26,4 @@ const defaultSchema = {
 
 export const MarksEntry = registerModel('MarksEntry', null, defaultSchema);
 export default MarksEntry;
+

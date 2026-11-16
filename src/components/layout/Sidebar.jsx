@@ -23,7 +23,9 @@ import {
   Building2,
   FileText,
   DoorOpen,
-  ChevronDown
+  ChevronDown,
+  UserPlus,
+  DollarSign
 } from 'lucide-react';
 
 const ALL_ROLES = [
@@ -69,6 +71,7 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
       title: 'ACADEMIC & STUDENTS',
       roles: ['super_admin', 'school_owner', 'principal', 'vice_principal', 'teacher', 'admin_staff', 'admission_officer'],
       items: [
+        { name: 'Admissions Pipeline', path: '/admissions', icon: UserPlus },
         { name: 'Student 360° Directory', path: '/students', icon: GraduationCap },
         { name: 'Teacher & Staff Directory', path: '/teachers', icon: Users },
         { name: 'Attendance System', path: '/attendance', icon: CalendarCheck },
@@ -82,6 +85,7 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
       roles: ['super_admin', 'school_owner', 'accountant', 'hr_manager', 'inventory_manager', 'transport_manager'],
       items: [
         { name: 'Fee Collection & Dues', path: '/fees', icon: CreditCard },
+        { name: 'Operating Expenses', path: '/finance/expenses', icon: DollarSign },
         { name: 'HR & Staff Payroll', path: '/payroll', icon: Briefcase },
         { name: 'Fleet & Transport', path: '/transport', icon: Bus },
         { name: 'Library Circulation', path: '/library', icon: Library },

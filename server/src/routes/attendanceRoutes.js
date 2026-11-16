@@ -27,3 +27,4 @@ router.get('/staff', authorize(ROLES.SUPER_ADMIN, ROLES.PRINCIPAL, ROLES.VICE_PR
 router.post('/staff/check-in', authorize(ROLES.SUPER_ADMIN, ROLES.HR_MANAGER, ROLES.RECEPTIONIST, ROLES.TEACHER), markStaffCheckIn);
 
 export default router;
+

@@ -334,3 +334,4 @@ export const ReportCardGenerator = () => {
 };
 
 export default ReportCardGenerator;
+

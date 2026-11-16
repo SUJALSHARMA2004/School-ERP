@@ -22,6 +22,12 @@ import ExamList from '../pages/examination/ExamList';
 import MarksEntry from '../pages/examination/MarksEntry';
 import ReportCardGenerator from '../pages/examination/ReportCardGenerator';
 
+// Phase 4 Views
+import AdmissionsPipeline from '../pages/admissions/AdmissionsPipeline';
+import FeeCollection from '../pages/fees/FeeCollection';
+import ExpensesAndAccounts from '../pages/finance/ExpensesAndAccounts';
+import PayrollManagement from '../pages/hr/PayrollManagement';
+
 import ModulePlaceholder from '../pages/common/ModulePlaceholder';
 import {
   GraduationCap,
@@ -112,24 +118,13 @@ export const AppRoutes = () => {
         <Route path="examinations/marks-entry" element={<MarksEntry />} />
         <Route path="examinations/report-card" element={<ReportCardGenerator />} />
 
-        {/* Upcoming Phases Modules */}
-        <Route
-          path="fees"
-          element={
-            <ModulePlaceholder
-              title="Fee Invoicing, Online Payments & Accounts Ledger"
-              department="ACCOUNTS & FINANCE"
-              description="Class fee structures, quarterly tuition billing, UPI & Razorpay gateway settlement, automated PDF receipts"
-              icon={CreditCard}
-              features={[
-                { name: 'Quarterly Invoicing & Concessions', desc: 'Sibling discounts, scholarships, admission charges, transport and lab fees.' },
-                { name: 'Payment Gateway Integration', desc: 'Instant UPI, QR, Credit/Debit card settlement with automated digital receipts.' },
-                { name: 'Fee Defaulters & Balance Ledgers', desc: 'Overdue fee reminders, penalty waivers, daily cash book, and monthly balances.' }
-              ]}
-            />
-          }
-        />
+        {/* Phase 4: Admissions, Fees & Finance, HR & Payroll */}
+        <Route path="admissions" element={<AdmissionsPipeline />} />
+        <Route path="fees" element={<FeeCollection />} />
+        <Route path="finance/expenses" element={<ExpensesAndAccounts />} />
+        <Route path="payroll" element={<PayrollManagement />} />
 
+        {/* Upcoming Phases Modules */}
         <Route
           path="timetable"
           element={
@@ -159,23 +154,6 @@ export const AppRoutes = () => {
                 { name: 'Digital Homework & Assignments', desc: 'Submission deadlines, PDF file uploads, teacher grading & feedback.' },
                 { name: 'Subject Notes & Video Repository', desc: 'Chapter-wise CBSE syllabus materials, presentations, and recorded lessons.' },
                 { name: 'Online Practice Quizzes', desc: 'Automated MCQ assessments with immediate score calculation and review.' }
-              ]}
-            />
-          }
-        />
-
-        <Route
-          path="payroll"
-          element={
-            <ModulePlaceholder
-              title="HR, Leaves & Statutory Payroll Engine"
-              department="HUMAN RESOURCES"
-              description="Monthly staff payroll calculation, basic, HRA, DA, PF/ESI/TDS deductions, and downloadable PDF payslips"
-              icon={Briefcase}
-              features={[
-                { name: 'Automated Payroll Generator', desc: 'Calculates gross salary, provident fund (PF), ESI, and tax deductions.' },
-                { name: 'Leave Management & Balances', desc: 'Casual, medical, maternity, and duty leave approvals with balance counters.' },
-                { name: 'PDF Payslip Generation', desc: 'Institutional monthly salary slip with official breakdown and digital signature.' }
               ]}
             />
           }

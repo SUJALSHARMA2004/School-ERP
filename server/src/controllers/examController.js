@@ -395,3 +395,4 @@ export const getStudentReportCard = async (req, res, next) => {
     next(error);
   }
 };
+

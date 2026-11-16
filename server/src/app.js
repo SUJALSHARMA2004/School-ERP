@@ -13,6 +13,9 @@ import teacherRoutes from './routes/teacherRoutes.js';
 import portalRoutes from './routes/portalRoutes.js';
 import attendanceRoutes from './routes/attendanceRoutes.js';
 import examRoutes from './routes/examRoutes.js';
+import admissionRoutes from './routes/admissionRoutes.js';
+import financeRoutes from './routes/financeRoutes.js';
+import hrPayrollRoutes from './routes/hrPayrollRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -77,7 +80,7 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Mount Routes
+// Mount Core Service Routes
 app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/superadmin', superAdminRoutes);
 app.use('/api/students', studentRoutes);
@@ -85,6 +88,9 @@ app.use('/api/teachers', teacherRoutes);
 app.use('/api/portal', portalRoutes);
 app.use('/api/attendance', attendanceRoutes);
 app.use('/api/examinations', examRoutes);
+app.use('/api/admissions', admissionRoutes);
+app.use('/api/finance', financeRoutes);
+app.use('/api/hr', hrPayrollRoutes);
 
 // Error handling
 app.use(notFound);

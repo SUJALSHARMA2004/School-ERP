@@ -38,3 +38,4 @@ const defaultSchema = {
 
 export const ReportCard = registerModel('ReportCard', null, defaultSchema);
 export default ReportCard;
+

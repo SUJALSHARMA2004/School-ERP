@@ -104,12 +104,12 @@
       "isActive": true,
       "isLocked": false,
       "failedLoginAttempts": 0,
-      "lastLoginAt": "2026-11-02T08:08:54.532Z",
+      "lastLoginAt": "2026-11-16T06:18:35.676Z",
       "resetPasswordToken": null,
       "resetPasswordExpire": null,
       "_id": "68e4a42c67ea7501430a1cfe",
       "createdAt": "2026-11-02T07:42:23.605Z",
-      "updatedAt": "2026-11-02T08:08:54.532Z"
+      "updatedAt": "2026-11-16T06:18:35.676Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -299,6 +299,111 @@
       "_id": "8d8a881f1658d6da262bcf3b",
       "createdAt": "2026-11-02T07:59:10.475Z",
       "updatedAt": "2026-11-02T07:59:10.475Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Kabir",
+      "lastName": "Malhotra",
+      "email": "kabir.adm-2026-0103@schoolerp.in",
+      "phone": "+91 98222 11000",
+      "passwordHash": "$2a$10$pwm1yg3UYyvoN741TCN9GutDGa/NMbrrNjNj4DwOGyprZGblnu8Iq",
+      "role": "student",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "af4d1f400a45aae2d6c047f1",
+      "createdAt": "2026-11-16T06:10:19.374Z",
+      "updatedAt": "2026-11-16T06:10:19.374Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Sanjay",
+      "lastName": "Malhotra",
+      "email": "sanjay.malhotra@example.com",
+      "phone": "+91 98222 11000",
+      "passwordHash": "$2a$10$.K9MOqzL/j9Nzyn5C.BeReW/j.Tf7VJoVybZ.Sydimq2I63UH7MA6",
+      "role": "parent",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "989817593b1a911dd735d701",
+      "createdAt": "2026-11-16T06:10:19.438Z",
+      "updatedAt": "2026-11-16T06:10:19.438Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Kabir",
+      "lastName": "Malhotra",
+      "email": "kabir.adm-2026-0104@schoolerp.in",
+      "phone": "+91 98222 11000",
+      "passwordHash": "$2a$10$zvgnvWmOPN8qQBYzcRZu1uXoehrlespEtKWX..mlaUY4XMaltApYK",
+      "role": "student",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "61607332902a22ab1e4dfc05",
+      "createdAt": "2026-11-16T06:17:26.388Z",
+      "updatedAt": "2026-11-16T06:17:26.388Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Ananya",
+      "lastName": "Verma",
+      "email": "ananya.adm-2026-0105@schoolerp.in",
+      "phone": "+91 98111 22334",
+      "passwordHash": "$2a$10$0uUiit3POuBn5AGQntkDXe0iszjbdCaIGlw8xZeom3mB5F.BuhmLe",
+      "role": "student",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "a26e9d8af7f98a591f27cbe0",
+      "createdAt": "2026-11-16T06:18:35.274Z",
+      "updatedAt": "2026-11-16T06:18:35.274Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Meenakshi",
+      "lastName": "Iyer",
+      "email": "meenakshi.iyer@schoolerp.in",
+      "phone": "+91 98777 88990",
+      "passwordHash": "$2a$10$vOCG1gHZK5cI.DPgYdafb.Sd89ArnvB0xe10s7Alt9lMSleApf7hu",
+      "role": "teacher",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "53b8e9029fc361a38c5e2974",
+      "createdAt": "2026-11-16T06:18:35.345Z",
+      "updatedAt": "2026-11-16T06:18:35.345Z"
     }
   ],
   "classs": [
@@ -460,6 +565,118 @@
       "_id": "bdee4d3be4b91abd5e96e382",
       "createdAt": "2026-11-02T07:59:10.336Z",
       "updatedAt": "2026-11-02T07:59:10.336Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "userId": "af4d1f400a45aae2d6c047f1",
+      "admissionNumber": "ADM-2026-0103",
+      "rollNumber": "3",
+      "currentClassId": null,
+      "currentSectionId": null,
+      "currentAcademicYearId": null,
+      "firstName": "Kabir",
+      "middleName": "",
+      "lastName": "Malhotra",
+      "dob": "2011-03-10",
+      "gender": "Male",
+      "bloodGroup": "B+",
+      "category": "General",
+      "religion": "Hindu",
+      "nationality": "Indian",
+      "motherTongue": "Hindi",
+      "aadharNumber": "XXXX-XXXX-1234",
+      "address": {
+        "residential": "Flat 402, Royal Enclave, New Delhi",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "pincode": "110025"
+      },
+      "emergencyContact": {
+        "contactPerson": "Sanjay Malhotra",
+        "relationship": "Parent",
+        "phone": "+91 98222 11000"
+      },
+      "admissionDate": "2026-11-16",
+      "status": "active",
+      "profilePhoto": "/assets/avatars/student1.jpg",
+      "_id": "1aab57597e46d7eb410a9342",
+      "createdAt": "2026-11-16T06:10:19.375Z",
+      "updatedAt": "2026-11-16T06:10:19.375Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "userId": "61607332902a22ab1e4dfc05",
+      "admissionNumber": "ADM-2026-0104",
+      "rollNumber": "4",
+      "currentClassId": null,
+      "currentSectionId": null,
+      "currentAcademicYearId": null,
+      "firstName": "Kabir",
+      "middleName": "",
+      "lastName": "Malhotra",
+      "dob": "2011-03-10",
+      "gender": "Male",
+      "bloodGroup": "B+",
+      "category": "General",
+      "religion": "Hindu",
+      "nationality": "Indian",
+      "motherTongue": "Hindi",
+      "aadharNumber": "XXXX-XXXX-1234",
+      "address": {
+        "residential": "Flat 402, Royal Enclave, New Delhi",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "pincode": "110025"
+      },
+      "emergencyContact": {
+        "contactPerson": "Sanjay Malhotra",
+        "relationship": "Parent",
+        "phone": "+91 98222 11000"
+      },
+      "admissionDate": "2026-11-16",
+      "status": "active",
+      "profilePhoto": "/assets/avatars/student1.jpg",
+      "_id": "888cd8e09990cefe843d0d4b",
+      "createdAt": "2026-11-16T06:17:26.389Z",
+      "updatedAt": "2026-11-16T06:17:26.389Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "userId": "a26e9d8af7f98a591f27cbe0",
+      "admissionNumber": "ADM-2026-0105",
+      "rollNumber": "5",
+      "currentAcademicYearId": null,
+      "firstName": "Ananya",
+      "middleName": "",
+      "lastName": "Verma",
+      "dob": "2011-08-20",
+      "gender": "Female",
+      "bloodGroup": "O+",
+      "category": "General",
+      "religion": "Hindu",
+      "nationality": "Indian",
+      "motherTongue": "Hindi",
+      "aadharNumber": "XXXX-XXXX-1234",
+      "address": {
+        "residential": "Flat 402, Royal Enclave, New Delhi",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "pincode": "110025"
+      },
+      "emergencyContact": {
+        "contactPerson": "Deepak Verma",
+        "relationship": "Father",
+        "phone": "+91 98111 22334"
+      },
+      "admissionDate": "2026-11-16",
+      "status": "active",
+      "profilePhoto": "/assets/avatars/student1.jpg",
+      "_id": "180bb23ab76364e8d8166374",
+      "createdAt": "2026-11-16T06:18:35.275Z",
+      "updatedAt": "2026-11-16T06:18:35.275Z"
     }
   ],
   "employees": [
@@ -540,6 +757,45 @@
       "_id": "baa67f1b1ca7bd3acfb8bbd3",
       "createdAt": "2026-11-02T07:59:10.476Z",
       "updatedAt": "2026-11-02T07:59:10.476Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "userId": "53b8e9029fc361a38c5e2974",
+      "employeeCode": "EMP-T-103",
+      "designation": "PGT Physics",
+      "department": "Science",
+      "joiningDate": "2026-11-16",
+      "qualification": "M.Sc. Physics, B.Ed.",
+      "experienceYears": 7,
+      "specialization": "Quantum & Classical Mechanics",
+      "employmentType": "Full-Time",
+      "employmentStatus": "Active",
+      "assignedSubjects": [],
+      "assignedClasses": [],
+      "emergencyContact": {
+        "contactPerson": "Sunita Verma",
+        "relationship": "Spouse",
+        "phone": "+91 98111 22334"
+      },
+      "bankDetails": {
+        "bankName": "State Bank of India",
+        "accountNumber": "XXXXXX5678",
+        "ifscCode": "SBIN0001234",
+        "panNumber": "ABCDE1234F"
+      },
+      "salaryStructure": {
+        "basicSalary": 48000,
+        "hra": 19200,
+        "da": 9600,
+        "allowances": 3000,
+        "pfDeduction": 5760,
+        "tdsDeduction": 2000,
+        "netSalary": 71040
+      },
+      "_id": "acd3a858a0404a54887990f2",
+      "createdAt": "2026-11-16T06:18:35.345Z",
+      "updatedAt": "2026-11-16T06:18:35.345Z"
     }
   ],
   "feeinvoices": [
@@ -571,7 +827,7 @@
         }
       ],
       "totalAmount": 24500,
-      "paidAmount": 24500,
+      "paidAmount": 44500,
       "balanceAmount": 0,
       "dueDate": "2026-04-15",
       "lateFineApplied": 0,
@@ -579,7 +835,7 @@
       "paymentHistory": [],
       "_id": "38fb5486c23e8c7ac3650f6e",
       "createdAt": "2026-11-02T07:42:23.609Z",
-      "updatedAt": "2026-11-02T07:42:23.609Z"
+      "updatedAt": "2026-11-16T06:17:26.396Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -618,6 +874,70 @@
       "_id": "c7f80005658ce1e7b84d902d",
       "createdAt": "2026-11-02T07:42:23.609Z",
       "updatedAt": "2026-11-02T07:42:23.609Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "studentId": "1aab57597e46d7eb410a9342",
+      "academicYearId": null,
+      "invoiceNumber": "INV-2026-ADM-0103",
+      "billingCycle": "Admission & Term 1 Invoicing",
+      "lineItems": [
+        {
+          "feeHeadName": "One-Time Admission & Registration Fee",
+          "originalAmount": 15000,
+          "discountAmount": 0,
+          "payableAmount": 15000
+        },
+        {
+          "feeHeadName": "Tuition Fee (Quarter 1)",
+          "originalAmount": 18000,
+          "discountAmount": 0,
+          "payableAmount": 18000
+        }
+      ],
+      "totalAmount": 33000,
+      "paidAmount": 0,
+      "balanceAmount": 33000,
+      "dueDate": "2026-12-01",
+      "lateFineApplied": 0,
+      "status": "Unpaid",
+      "paymentHistory": [],
+      "_id": "3dfba8952ccee2a098c05cab",
+      "createdAt": "2026-11-16T06:10:19.439Z",
+      "updatedAt": "2026-11-16T06:10:19.439Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "studentId": "888cd8e09990cefe843d0d4b",
+      "academicYearId": null,
+      "invoiceNumber": "INV-2026-ADM-0104",
+      "billingCycle": "Admission & Term 1 Invoicing",
+      "lineItems": [
+        {
+          "feeHeadName": "One-Time Admission & Registration Fee",
+          "originalAmount": 15000,
+          "discountAmount": 0,
+          "payableAmount": 15000
+        },
+        {
+          "feeHeadName": "Tuition Fee (Quarter 1)",
+          "originalAmount": 18000,
+          "discountAmount": 0,
+          "payableAmount": 18000
+        }
+      ],
+      "totalAmount": 33000,
+      "paidAmount": 0,
+      "balanceAmount": 33000,
+      "dueDate": "2026-12-01",
+      "lateFineApplied": 0,
+      "status": "Unpaid",
+      "paymentHistory": [],
+      "_id": "eaea646c341ae08056cea219",
+      "createdAt": "2026-11-16T06:17:26.389Z",
+      "updatedAt": "2026-11-16T06:17:26.389Z"
     }
   ],
   "notices": [
@@ -682,6 +1002,21 @@
       "_id": "cd7c7f2e627a2d153a9787ba",
       "createdAt": "2026-11-02T08:08:54.552Z",
       "updatedAt": "2026-11-02T08:08:54.552Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "academicYearId": null,
+      "examName": "Annual Board Examination 2027",
+      "examType": "Annual",
+      "startDate": "2027-02-15",
+      "endDate": "2027-03-05",
+      "gradingSystem": "CBSE_CCE",
+      "isPublished": false,
+      "status": "active",
+      "_id": "80f6afa57bbea72a36d11ed6",
+      "createdAt": "2026-11-16T06:18:35.693Z",
+      "updatedAt": "2026-11-16T06:18:35.693Z"
     }
   ],
   "auditlogs": [
@@ -760,6 +1095,82 @@
       "_id": "efc2505c463d4931416bde83",
       "createdAt": "2026-11-02T08:08:54.536Z",
       "updatedAt": "2026-11-02T08:08:54.536Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-16T06:10:19.106Z",
+      "_id": "25630bd8b9e591b3261b5aca",
+      "createdAt": "2026-11-16T06:10:19.295Z",
+      "updatedAt": "2026-11-16T06:10:19.295Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-16T06:17:26.132Z",
+      "_id": "603a76740945a313adec7942",
+      "createdAt": "2026-11-16T06:17:26.309Z",
+      "updatedAt": "2026-11-16T06:17:26.309Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-16T06:18:35.053Z",
+      "_id": "d07718e4f8b07053ebc4ae77",
+      "createdAt": "2026-11-16T06:18:35.199Z",
+      "updatedAt": "2026-11-16T06:18:35.199Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-16T06:18:35.560Z",
+      "_id": "0f434d30ca34e3f02b60488f",
+      "createdAt": "2026-11-16T06:18:35.678Z",
+      "updatedAt": "2026-11-16T06:18:35.678Z"
     }
   ],
   "attendances": [
@@ -799,6 +1210,43 @@
       "_id": "a4b2b73a8d3337075bc7448b",
       "createdAt": "2026-11-02T08:08:54.551Z",
       "updatedAt": "2026-11-02T08:08:54.551Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "academicYearId": null,
+      "type": "student",
+      "targetId": "65b3c76deeedb7a1ea758560",
+      "date": "2026-11-16",
+      "status": "Present",
+      "checkInTime": null,
+      "checkOutTime": null,
+      "periodWise": [],
+      "remarks": "Arrived promptly at 07:55 AM",
+      "markedBy": "68e4a42c67ea7501430a1cfe",
+      "_id": "6f4e553b26ead786fd83ade3",
+      "createdAt": "2026-11-16T06:18:35.687Z",
+      "updatedAt": "2026-11-16T06:18:35.687Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": null,
+      "academicYearId": null,
+      "type": "staff",
+      "targetId": "ae2c3d846e9e79d4c75461de",
+      "classId": null,
+      "sectionId": null,
+      "date": "2026-11-16",
+      "status": "Present",
+      "checkInTime": "08:15 AM",
+      "checkOutTime": null,
+      "periodWise": [],
+      "remarks": "",
+      "markedBy": null,
+      "lateMinutes": 0,
+      "_id": "3523ac4ca175e0188bde3f84",
+      "createdAt": "2026-11-16T06:18:35.691Z",
+      "updatedAt": "2026-11-16T06:18:35.691Z"
     }
   ],
   "parents": [
@@ -806,7 +1254,8 @@
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
       "userId": "4dce247914c0fe3e0678465f",
       "studentIds": [
-        "bdee4d3be4b91abd5e96e382"
+        "bdee4d3be4b91abd5e96e382",
+        "180bb23ab76364e8d8166374"
       ],
       "fatherName": "Deepak Verma",
       "fatherPhone": "+91 98111 22334",
@@ -824,7 +1273,33 @@
       "status": "active",
       "_id": "f08aa975c161fa866606ef81",
       "createdAt": "2026-11-02T07:59:10.405Z",
-      "updatedAt": "2026-11-02T07:59:10.405Z"
+      "updatedAt": "2026-11-16T06:18:35.275Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "989817593b1a911dd735d701",
+      "studentIds": [
+        "1aab57597e46d7eb410a9342",
+        "888cd8e09990cefe843d0d4b"
+      ],
+      "fatherName": "Sanjay Malhotra",
+      "fatherPhone": "+91 98222 11000",
+      "fatherEmail": "sanjay.malhotra@example.com",
+      "fatherOccupation": "Chartered Accountant",
+      "motherName": "Sunita Sharma",
+      "motherPhone": "+91 98444 55668",
+      "motherEmail": "sunita.sharma@gmail.com",
+      "motherOccupation": "Professor",
+      "guardianName": "",
+      "guardianPhone": "",
+      "guardianRelation": "",
+      "residentialAddress": "Institutional Campus Quarters / Local Residence",
+      "permanentAddress": "Flat 402, Royal Enclave, Sector 14, New Delhi",
+      "annualIncome": "18,00,000",
+      "status": "active",
+      "_id": "5aa7fc79fbc68308fe518323",
+      "createdAt": "2026-11-16T06:10:19.439Z",
+      "updatedAt": "2026-11-16T06:17:26.389Z"
     }
   ],
   "studentdocuments": [],
@@ -854,6 +1329,30 @@
       "_id": "4fe09e623a42502ee910acb9",
       "createdAt": "2026-11-02T07:59:10.485Z",
       "updatedAt": "2026-11-02T07:59:10.485Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "classId": null,
+      "className": "Class 10",
+      "sectionId": null,
+      "sectionName": "A",
+      "subjectId": null,
+      "subjectName": "Mathematics Standard",
+      "teacherId": null,
+      "teacherName": "Vikramaditya Singhania",
+      "title": "Trigonometric Identities Problem Set",
+      "description": "Prove standard trigonometric identities 1 to 5 and solve practice problem 10.",
+      "assignedDate": "2026-11-16",
+      "dueDate": "2026-11-19",
+      "attachmentUrls": [
+        "/uploads/homework/math_exercise_4.pdf"
+      ],
+      "maxMarks": 20,
+      "status": "active",
+      "_id": "9205d6f825f247e9373e427b",
+      "createdAt": "2026-11-16T06:18:35.352Z",
+      "updatedAt": "2026-11-16T06:18:35.352Z"
     }
   ],
   "homeworksubmissions": [],
@@ -878,6 +1377,26 @@
       "_id": "208bc2282b1a961b8eff29eb",
       "createdAt": "2026-11-02T08:08:54.554Z",
       "updatedAt": "2026-11-02T08:08:54.554Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "examId": "80f6afa57bbea72a36d11ed6",
+      "className": "Class 10",
+      "subjectId": null,
+      "subjectName": "Science Standard",
+      "subjectCode": "SCI-086",
+      "examDate": "2027-02-18",
+      "startTime": "09:00",
+      "endTime": "12:00",
+      "maxMarksTheory": 80,
+      "maxMarksPractical": 0,
+      "maxMarksInternal": 20,
+      "passMarksTheory": 27,
+      "passMarksPractical": 0,
+      "roomAllocation": "Hall A",
+      "_id": "3c85519793425b5552b371e5",
+      "createdAt": "2026-11-16T06:18:35.694Z",
+      "updatedAt": "2026-11-16T06:18:35.694Z"
     }
   ],
   "marksentrys": [
@@ -906,6 +1425,32 @@
       "_id": "88338e329d6487fb122c46a2",
       "createdAt": "2026-11-02T08:08:54.556Z",
       "updatedAt": "2026-11-02T08:08:54.556Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "examId": "80f6afa57bbea72a36d11ed6",
+      "examSubjectId": null,
+      "studentId": "65b3c76deeedb7a1ea758560",
+      "studentName": "Aarav Sharma",
+      "rollNumber": "101",
+      "subjectName": "Science Standard",
+      "theoryMarks": 76,
+      "practicalMarks": 0,
+      "internalMarks": 18,
+      "totalMarks": 94,
+      "maxTotalMarks": 100,
+      "percentage": 94,
+      "grade": "A1",
+      "gradePoint": 10,
+      "remarks": "Excellent practical concept grasp",
+      "isAbsent": false,
+      "enteredBy": "68e4a42c67ea7501430a1cfe",
+      "enteredByName": "Vikramaditya Singhania",
+      "isLocked": false,
+      "lockedAt": null,
+      "_id": "05997de7d650cc672895332d",
+      "createdAt": "2026-11-16T06:18:35.696Z",
+      "updatedAt": "2026-11-16T06:18:35.696Z"
     }
   ],
   "reportcards": [
@@ -913,7 +1458,7 @@
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
       "academicYearId": null,
       "academicYearName": "2026-2027",
-      "examId": "cd7c7f2e627a2d153a9787ba",
+      "examId": "80f6afa57bbea72a36d11ed6",
       "examName": "Annual Board Examination 2027",
       "studentId": "65b3c76deeedb7a1ea758560",
       "studentName": "Aarav Sharma",
@@ -993,10 +1538,264 @@
       "principalRemarks": "Promoted with high honors. Commendable dedication.",
       "qrVerificationCode": "DPIS:CBSE:RC:2026:ADM-2026-001:A1:92.4%",
       "isPublished": true,
-      "generatedDate": "2026-11-02T08:08:54.557Z",
+      "generatedDate": "2026-11-16T06:18:35.698Z",
       "_id": "372ecf8cfd671aa257711867",
       "createdAt": "2026-11-02T08:08:54.557Z",
-      "updatedAt": "2026-11-02T08:08:54.557Z"
+      "updatedAt": "2026-11-16T06:18:35.698Z"
+    }
+  ],
+  "admissioninquirys": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "inquiryNumber": "INQ-2026-0101",
+      "parentName": "Sanjay Malhotra",
+      "email": "sanjay.malhotra@example.com",
+      "phone": "+91 98222 11000",
+      "studentName": "Kabir Malhotra",
+      "dob": "2011-03-10",
+      "gender": "Male",
+      "applyingForClass": "Class 10",
+      "previousSchool": "Modern Vidya Mandir",
+      "source": "Website Enquiry",
+      "status": "Admitted",
+      "entranceTestScore": 92,
+      "interviewRemarks": "Demonstrated superior proficiency in science and logical reasoning.",
+      "rejectionReason": "",
+      "notes": "Requested science stream with computer elective • Converted to official admission #ADM-2026-0103",
+      "inquiryDate": "2026-11-16T06:10:19.148Z",
+      "_id": "0bb8902be1859fbe3e1417d8",
+      "createdAt": "2026-11-16T06:10:19.303Z",
+      "updatedAt": "2026-11-16T06:10:19.440Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "inquiryNumber": "INQ-2026-0102",
+      "parentName": "Sanjay Malhotra",
+      "email": "sanjay.malhotra@example.com",
+      "phone": "+91 98222 11000",
+      "studentName": "Kabir Malhotra",
+      "dob": "2011-03-10",
+      "gender": "Male",
+      "applyingForClass": "Class 10",
+      "previousSchool": "Modern Vidya Mandir",
+      "source": "Website Enquiry",
+      "status": "Admitted",
+      "entranceTestScore": 92,
+      "interviewRemarks": "Demonstrated superior proficiency in science and logical reasoning.",
+      "rejectionReason": "",
+      "notes": "Requested science stream with computer elective • Converted to official admission #ADM-2026-0104",
+      "inquiryDate": "2026-11-16T06:17:26.171Z",
+      "_id": "ce356315299690968a0e329d",
+      "createdAt": "2026-11-16T06:17:26.317Z",
+      "updatedAt": "2026-11-16T06:17:26.390Z"
+    }
+  ],
+  "feestructures": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "academicYearId": null,
+      "className": "Class 10",
+      "feeHeads": [
+        {
+          "headName": "Tuition Fee (Quarterly)",
+          "amount": 18000,
+          "frequency": "Quarterly"
+        },
+        {
+          "headName": "Development Fund",
+          "amount": 3500,
+          "frequency": "Quarterly"
+        },
+        {
+          "headName": "Lab & Library Charges",
+          "amount": 3000,
+          "frequency": "Quarterly"
+        }
+      ],
+      "totalAnnualFee": 24500,
+      "dueCycleDays": 15,
+      "lateFinePerDay": 50,
+      "status": "active",
+      "_id": "025f459ebf8627c4d0214b79",
+      "createdAt": "2026-11-16T06:10:19.443Z",
+      "updatedAt": "2026-11-16T06:10:19.443Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "academicYearId": null,
+      "className": "Class 10",
+      "feeHeads": [
+        {
+          "headName": "Tuition Fee (Quarterly)",
+          "amount": 18000,
+          "frequency": "Quarterly"
+        },
+        {
+          "headName": "Development Fund",
+          "amount": 3500,
+          "frequency": "Quarterly"
+        },
+        {
+          "headName": "Lab & Library Charges",
+          "amount": 3000,
+          "frequency": "Quarterly"
+        }
+      ],
+      "totalAnnualFee": 24500,
+      "dueCycleDays": 15,
+      "lateFinePerDay": 50,
+      "status": "active",
+      "_id": "50b7d3dc79d2bdec0010a191",
+      "createdAt": "2026-11-16T06:17:26.393Z",
+      "updatedAt": "2026-11-16T06:17:26.393Z"
+    }
+  ],
+  "paymenttransactions": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "feeInvoiceId": "38fb5486c23e8c7ac3650f6e",
+      "invoiceNumber": "INV-2026-Q1-001",
+      "studentName": "Enrolled Student",
+      "admissionNumber": "ADM-2026-001",
+      "transactionNumber": "TXN-2026-000001",
+      "amountPaid": 10000,
+      "paymentDate": "2026-11-16T06:10:19.445Z",
+      "paymentMode": "UPI",
+      "transactionReference": "UPI/382910391/HDFC",
+      "receiptNumber": "RCP-2026-01001",
+      "cashierId": "68e4a42c67ea7501430a1cfe",
+      "cashierName": "Vikramaditya Singhania",
+      "status": "Success",
+      "remarks": "Counter payment collected via QR",
+      "_id": "a2711d91ebd4b1a37fa61c1b",
+      "createdAt": "2026-11-16T06:10:19.445Z",
+      "updatedAt": "2026-11-16T06:10:19.445Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "feeInvoiceId": "38fb5486c23e8c7ac3650f6e",
+      "invoiceNumber": "INV-2026-Q1-001",
+      "studentName": "Enrolled Student",
+      "admissionNumber": "ADM-2026-001",
+      "transactionNumber": "TXN-2026-000002",
+      "amountPaid": 10000,
+      "paymentDate": "2026-11-16T06:17:26.396Z",
+      "paymentMode": "UPI",
+      "transactionReference": "UPI/382910391/HDFC",
+      "receiptNumber": "RCP-2026-01002",
+      "cashierId": "68e4a42c67ea7501430a1cfe",
+      "cashierName": "Vikramaditya Singhania",
+      "status": "Success",
+      "remarks": "Counter payment collected via QR",
+      "_id": "bb02c49cb9b14c45bf8c8a7b",
+      "createdAt": "2026-11-16T06:17:26.396Z",
+      "updatedAt": "2026-11-16T06:17:26.396Z"
+    }
+  ],
+  "schoolexpenses": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "category": "Campus Utilities",
+      "title": "High-Speed Fiber Broadband Bill",
+      "amount": 32000,
+      "expenseDate": "2026-11-16",
+      "vendorName": "Airtel Enterprise",
+      "paymentMode": "Net Banking",
+      "approvedBy": "68e4a42c67ea7501430a1cfe",
+      "approvedByName": "Vikramaditya Singhania",
+      "status": "Approved",
+      "_id": "ae7b22d824789566e922a223",
+      "createdAt": "2026-11-16T06:10:19.484Z",
+      "updatedAt": "2026-11-16T06:10:19.484Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "category": "Campus Utilities",
+      "title": "High-Speed Fiber Broadband Bill",
+      "amount": 32000,
+      "expenseDate": "2026-11-16",
+      "vendorName": "Airtel Enterprise",
+      "paymentMode": "Net Banking",
+      "approvedBy": "68e4a42c67ea7501430a1cfe",
+      "approvedByName": "Vikramaditya Singhania",
+      "status": "Approved",
+      "_id": "c9d8a026e60f348e23462648",
+      "createdAt": "2026-11-16T06:17:26.432Z",
+      "updatedAt": "2026-11-16T06:17:26.432Z"
+    }
+  ],
+  "payrollrecords": [
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "employeeId": "ae2c3d846e9e79d4c75461de",
+      "employeeName": "Rajesh Kulkarni",
+      "employeeCode": "EMP-T-042",
+      "designation": "Senior PGT Mathematics",
+      "department": "Academics",
+      "month": "October",
+      "year": 2026,
+      "workingDays": 26,
+      "paidDays": 26,
+      "basicSalary": 45000,
+      "hra": 18000,
+      "da": 9000,
+      "allowances": 3000,
+      "grossSalary": 75000,
+      "pfDeduction": 5400,
+      "esiDeduction": 563,
+      "tdsDeduction": 2500,
+      "otherDeductions": 0,
+      "totalDeductions": 8463,
+      "netSalary": 66537,
+      "paymentStatus": "Paid",
+      "paymentDate": "2026-11-16T06:17:26.434Z",
+      "paymentMode": "Direct Bank NEFT (SBI CMS)",
+      "transactionReference": "NEFT/CMS/09846434/SBI",
+      "payslipNumber": "PAY-2026-OCT-EMP-T-042",
+      "_id": "1d2f1db7eeece9173556b30a",
+      "createdAt": "2026-11-16T06:10:19.485Z",
+      "updatedAt": "2026-11-16T06:17:26.434Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "employeeId": "baa67f1b1ca7bd3acfb8bbd3",
+      "employeeName": "Meenakshi Iyer",
+      "employeeCode": "EMP-T-102",
+      "designation": "PGT Physics",
+      "department": "Science",
+      "month": "October",
+      "year": 2026,
+      "workingDays": 26,
+      "paidDays": 26,
+      "basicSalary": 48000,
+      "hra": 19200,
+      "da": 9600,
+      "allowances": 3000,
+      "grossSalary": 79800,
+      "pfDeduction": 5760,
+      "esiDeduction": 599,
+      "tdsDeduction": 2500,
+      "otherDeductions": 0,
+      "totalDeductions": 8859,
+      "netSalary": 70941,
+      "paymentStatus": "Paid",
+      "paymentDate": "2026-11-16T06:17:26.434Z",
+      "paymentMode": "Direct Bank NEFT (SBI CMS)",
+      "transactionReference": "NEFT/CMS/09846434/SBI",
+      "payslipNumber": "PAY-2026-OCT-EMP-T-102",
+      "_id": "2fff187f6913f01ad2e7f0cf",
+      "createdAt": "2026-11-16T06:10:19.486Z",
+      "updatedAt": "2026-11-16T06:17:26.434Z"
     }
   ]
 }
