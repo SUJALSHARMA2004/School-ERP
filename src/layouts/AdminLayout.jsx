@@ -7,16 +7,26 @@ export const AdminLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex h-screen bg-slate-50 dark:bg-slate-950 overflow-hidden font-sans">
-      {/* Sidebar Navigation */}
+    <div className="flex h-screen w-screen bg-slate-950 text-slate-100 overflow-hidden font-sans">
+      {/* Left Sidebar (20% on desktop, slide-over on mobile) */}
       <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
 
-      {/* Main Container */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      {/* Mobile Backdrop Overlay */}
+      {sidebarOpen && (
+        <div
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden transition-opacity"
+        />
+      )}
+
+      {/* Right Main Content Area (~80% on desktop, full width on mobile) */}
+      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden bg-slate-950">
+        {/* Top Header with Breadcrumbs, Search, Notifications */}
         <Header onMenuClick={() => setSidebarOpen(true)} />
 
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-          <div className="max-w-7xl mx-auto">
+        {/* Dynamic Page Workspace where pages change */}
+        <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6 bg-slate-950">
+          <div className="w-full mx-auto pb-12 transition-all duration-200">
             <Outlet />
           </div>
         </main>
@@ -26,4 +36,3 @@ export const AdminLayout = () => {
 };
 
 export default AdminLayout;
-

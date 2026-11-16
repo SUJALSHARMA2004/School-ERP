@@ -942,3 +942,4 @@ export const FeeCollection = () => {
 };
 
 export default FeeCollection;
+

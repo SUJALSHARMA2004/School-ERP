@@ -28,6 +28,11 @@ import FeeCollection from '../pages/fees/FeeCollection';
 import ExpensesAndAccounts from '../pages/finance/ExpensesAndAccounts';
 import PayrollManagement from '../pages/hr/PayrollManagement';
 
+// Phase 5 Views
+import TimetableScheduler from '../pages/academics/TimetableScheduler';
+import DigitalLMS from '../pages/lms/DigitalLMS';
+import CircularsAndNotices from '../pages/communication/CircularsAndNotices';
+
 import ModulePlaceholder from '../pages/common/ModulePlaceholder';
 import {
   GraduationCap,
@@ -124,41 +129,12 @@ export const AppRoutes = () => {
         <Route path="finance/expenses" element={<ExpensesAndAccounts />} />
         <Route path="payroll" element={<PayrollManagement />} />
 
+        {/* Phase 5: Timetable, Digital LMS, Circulars */}
+        <Route path="timetable" element={<TimetableScheduler />} />
+        <Route path="lms" element={<DigitalLMS />} />
+        <Route path="notices" element={<CircularsAndNotices />} />
+
         {/* Upcoming Phases Modules */}
-        <Route
-          path="timetable"
-          element={
-            <ModulePlaceholder
-              title="Clash-Free Academic Timetable & Scheduling"
-              department="ACADEMICS"
-              description="Class-wise and teacher-wise schedule management, room allocations, break intervals, and substitute staffing"
-              icon={CalendarCheck}
-              features={[
-                { name: 'Class Timetable Matrix', desc: '6-period daily schedule with subject allocations and teacher mapping.' },
-                { name: 'Teacher Availability & Clashes', desc: 'Automatic detection of duplicate teacher assignments across rooms.' },
-                { name: 'Substitute Teacher Allocation', desc: 'Instant substitute assignment when faculty is on approved leave.' }
-              ]}
-            />
-          }
-        />
-
-        <Route
-          path="lms"
-          element={
-            <ModulePlaceholder
-              title="Digital Classroom LMS & Homework Submissions"
-              department="DIGITAL LEARNING"
-              description="Homework assignment, study material notes, chapter-wise learning media, and online practice quizzes"
-              icon={BookOpen}
-              features={[
-                { name: 'Digital Homework & Assignments', desc: 'Submission deadlines, PDF file uploads, teacher grading & feedback.' },
-                { name: 'Subject Notes & Video Repository', desc: 'Chapter-wise CBSE syllabus materials, presentations, and recorded lessons.' },
-                { name: 'Online Practice Quizzes', desc: 'Automated MCQ assessments with immediate score calculation and review.' }
-              ]}
-            />
-          }
-        />
-
         <Route
           path="transport"
           element={
