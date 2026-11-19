@@ -18,6 +18,7 @@ import financeRoutes from './routes/financeRoutes.js';
 import hrPayrollRoutes from './routes/hrPayrollRoutes.js';
 import academicLmsRoutes from './routes/academicLmsRoutes.js';
 import operationsRoutes from './routes/operationsRoutes.js';
+import aiAnalyticsRoutes from './routes/aiAnalyticsRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -95,6 +96,9 @@ app.use('/api/finance', financeRoutes);
 app.use('/api/hr', hrPayrollRoutes);
 app.use('/api/academics', academicLmsRoutes);
 app.use('/api/operations', operationsRoutes);
+app.use('/api/ai', aiAnalyticsRoutes);
+app.use('/api/analytics', aiAnalyticsRoutes);
+app.use('/api/counseling', aiAnalyticsRoutes);
 
 // Error handling
 app.use(notFound);

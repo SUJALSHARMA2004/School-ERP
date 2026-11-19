@@ -27,3 +27,4 @@ const defaultSchema = {
 
 export const MedicalRecord = registerModel('MedicalRecord', null, defaultSchema);
 export default MedicalRecord;
+

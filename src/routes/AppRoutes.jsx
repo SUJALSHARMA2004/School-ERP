@@ -41,6 +41,11 @@ import HostelManagement from '../pages/operations/HostelManagement';
 import MedicalInfirmary from '../pages/operations/MedicalInfirmary';
 import VisitorGatePass from '../pages/operations/VisitorGatePass';
 
+// Phase 7 Views
+import AiAcademicAssistant from '../pages/ai/AiAcademicAssistant';
+import InstitutionalAnalytics from '../pages/analytics/InstitutionalAnalytics';
+import StudentCounseling from '../pages/counseling/StudentCounseling';
+
 import ModulePlaceholder from '../pages/common/ModulePlaceholder';
 import {
   GraduationCap,
@@ -66,13 +71,13 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center text-white text-sm font-semibold">
-        <div className="flex items-center space-x-2">
-          <svg className="animate-spin h-5 w-5 text-brand-500" fill="none" viewBox="0 0 24 24">
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center text-slate-700 text-sm font-semibold">
+        <div className="flex items-center space-x-2 bg-white px-5 py-3 rounded-2xl shadow-sm border border-slate-200">
+          <svg className="animate-spin h-5 w-5 text-brand-600" fill="none" viewBox="0 0 24 24">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
-          <span>Authenticating Session Context...</span>
+          <span className="text-slate-800 font-bold">Authenticating Session Context...</span>
         </div>
       </div>
     );
@@ -150,57 +155,10 @@ export const AppRoutes = () => {
         <Route path="medical" element={<MedicalInfirmary />} />
         <Route path="visitors" element={<VisitorGatePass />} />
 
-        {/* Phase 7 / Upcoming Modules */}
-        <Route
-          path="counseling"
-          element={
-            <ModulePlaceholder
-              title="Confidential Student Counseling & Wellbeing"
-              department="COUNSELING DEPT"
-              description="Confidential counseling appointment bookings, behavioral observations, and secure follow-up logs"
-              icon={Smile}
-              features={[
-                { name: 'Counseling Appointment Scheduling', desc: 'Student and teacher referral booking with confidential time slots.' },
-                { name: 'Restricted Progress Notes', desc: 'Private counselor logs protected by strict role-based access control.' },
-                { name: 'Wellbeing & Mental Health Programs', desc: 'Workshops, career guidance, and anti-bullying awareness records.' }
-              ]}
-            />
-          }
-        />
-
-        <Route
-          path="ai-assistant"
-          element={
-            <ModulePlaceholder
-              title="AI Academic & Administrative Intelligence"
-              department="AI COGNITIVE ENGINE"
-              description="AI Student Performance Assistant, Report Card Remarks Generator, Question Paper Creator & Circular Drafter"
-              icon={Sparkles}
-              features={[
-                { name: 'AI Report Card Remark Generator', desc: 'Generates constructive, personalized CBSE student remarks based on marks.' },
-                { name: 'AI Question Paper Generator', desc: 'Creates balanced CBSE test papers with bloom taxonomy and answer keys.' },
-                { name: 'AI Academic Deficit Diagnostic', desc: 'Analyzes student test weaknesses and generates remedial study recommendations.' }
-              ]}
-            />
-          }
-        />
-
-        <Route
-          path="analytics"
-          element={
-            <ModulePlaceholder
-              title="Institutional Analytics & CBSE Compliance Reports"
-              department="EXECUTIVE BOARD"
-              description="Class-wise performance analytics, attendance trends, financial health, and exportable PDF/Excel reports"
-              icon={BarChart3}
-              features={[
-                { name: 'Academic Performance Analytics', desc: 'Subject averages, top-quartile students, and pass percentage charts.' },
-                { name: 'Fee Collection & Dues Telemetry', desc: 'Monthly cash-flow projection and aging of accounts receivable.' },
-                { name: 'Institutional Compliance Exports', desc: 'Automated generation of CBSE OASIS, LOC, and government reports.' }
-              ]}
-            />
-          }
-        />
+        {/* Phase 7: AI Cognitive Engine, Analytics & Wellbeing */}
+        <Route path="counseling" element={<StudentCounseling />} />
+        <Route path="ai-assistant" element={<AiAcademicAssistant />} />
+        <Route path="analytics" element={<InstitutionalAnalytics />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/dashboard" replace />} />

@@ -4,7 +4,13 @@ const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('school_erp_theme') || 'light';
+    // Default to light institutional theme
+    const stored = localStorage.getItem('school_erp_theme');
+    if (stored === 'dark') {
+      localStorage.setItem('school_erp_theme', 'light');
+      return 'light';
+    }
+    return stored || 'light';
   });
 
   useEffect(() => {

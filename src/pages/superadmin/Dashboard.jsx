@@ -142,19 +142,19 @@ export const Dashboard = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner: School Welcome & Quick Controls */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between p-6 rounded-3xl bg-gradient-to-r from-slate-900 via-brand-950 to-indigo-950 text-white shadow-xl border border-slate-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between p-6 rounded-3xl bg-gradient-to-r from-brand-700 via-indigo-700 to-brand-800 text-white shadow-lg shadow-brand-700/15 border border-brand-600/60">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="px-2.5 py-0.5 rounded-full text-2xs font-bold uppercase tracking-wider bg-brand-500/20 text-brand-300 border border-brand-500/30">
-              CBSE Affiliation # 2026/10293
+            <span className="px-2.5 py-0.5 rounded-full text-2xs font-bold uppercase tracking-wider bg-white/20 text-white border border-white/30">
+              MP / CBSE Affiliation # 2026/10293
             </span>
-            <span className="text-2xs text-slate-400">Academic Year 2026-27</span>
+            <span className="text-2xs text-brand-100">Academic Year 2026-27</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold mt-1 tracking-tight">
-            Master Console & Institution Command Center
+          <h1 className="text-xl sm:text-2xl font-extrabold mt-1 tracking-tight">
+            Career Convent High School Garhi
           </h1>
-          <p className="text-xs text-slate-300 mt-0.5">
-            Real-time digital oversight for Delhi Public International School (Multi-Campus Operations)
+          <p className="text-xs text-brand-100 mt-0.5 font-medium">
+            Master Console & Institutional Command Center (Multi-Campus Operations)
           </p>
         </div>
 
@@ -165,7 +165,7 @@ export const Dashboard = () => {
             icon={Database}
             loading={backupTriggered}
             onClick={handleTriggerBackup}
-            className="text-xs bg-slate-800/80 text-white border-slate-700 hover:bg-slate-700"
+            className="text-xs bg-white/15 text-white border-white/30 hover:bg-white/25 shadow-xs"
           >
             Trigger DB Backup
           </Button>
@@ -174,7 +174,7 @@ export const Dashboard = () => {
             variant="primary"
             icon={Activity}
             onClick={fetchDashboard}
-            className="text-xs"
+            className="text-xs bg-white text-brand-800 hover:bg-slate-50 font-bold shadow-sm"
           >
             Refresh Telemetry
           </Button>

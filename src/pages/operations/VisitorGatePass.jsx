@@ -338,3 +338,4 @@ export const VisitorGatePass = () => {
 };
 
 export default VisitorGatePass;
+

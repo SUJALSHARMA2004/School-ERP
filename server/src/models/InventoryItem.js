@@ -17,3 +17,4 @@ const defaultSchema = {
 
 export const InventoryItem = registerModel('InventoryItem', null, defaultSchema);
 export default InventoryItem;
+

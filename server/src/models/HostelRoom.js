@@ -22,3 +22,4 @@ const defaultSchema = {
 
 export const HostelRoom = registerModel('HostelRoom', null, defaultSchema);
 export default HostelRoom;
+

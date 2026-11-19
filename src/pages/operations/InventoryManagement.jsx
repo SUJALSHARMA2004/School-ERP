@@ -363,3 +363,4 @@ export const InventoryManagement = () => {
 };
 
 export default InventoryManagement;
+

@@ -29,3 +29,4 @@ const defaultSchema = {
 
 export const TransportRoute = registerModel('TransportRoute', null, defaultSchema);
 export default TransportRoute;
+

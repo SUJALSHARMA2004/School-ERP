@@ -104,12 +104,12 @@
       "isActive": true,
       "isLocked": false,
       "failedLoginAttempts": 0,
-      "lastLoginAt": "2026-11-16T06:39:07.029Z",
+      "lastLoginAt": "2026-11-19T06:51:47.193Z",
       "resetPasswordToken": null,
       "resetPasswordExpire": null,
       "_id": "68e4a42c67ea7501430a1cfe",
       "createdAt": "2026-11-02T07:42:23.605Z",
-      "updatedAt": "2026-11-16T06:39:07.029Z"
+      "updatedAt": "2026-11-19T06:51:47.193Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -1871,6 +1871,25 @@
       "_id": "2d32bb0d8aa5c41fe2fdc3fa",
       "createdAt": "2026-11-16T06:39:07.032Z",
       "updatedAt": "2026-11-16T06:39:07.032Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-19T06:51:47.030Z",
+      "_id": "9c8d847fbc532669660a3679",
+      "createdAt": "2026-11-19T06:51:47.198Z",
+      "updatedAt": "2026-11-19T06:51:47.198Z"
     }
   ],
   "attendances": [

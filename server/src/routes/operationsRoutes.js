@@ -48,3 +48,4 @@ router.post('/visitors/issue', issueVisitorPass);
 router.post('/visitors/checkout', checkoutVisitor);
 
 export default router;
+

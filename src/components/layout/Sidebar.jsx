@@ -29,7 +29,9 @@ import {
   LogOut,
   ChevronRight,
   ClipboardList,
-  CheckCircle2
+  CheckCircle2,
+  X,
+  School
 } from 'lucide-react';
 
 const ALL_ROLES = [
@@ -61,7 +63,7 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // All 21 Modules and ERP sections visible on the left 20%
+  // All Institutional Modules and ERP sections displayed on the left 20%
   const navSections = [
     {
       title: 'MASTER COMMAND',
@@ -135,58 +137,69 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
 
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-40 w-72 lg:w-[260px] xl:w-[280px] lg:flex-shrink-0 bg-slate-900/98 text-slate-200 border-r border-slate-800 flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 ${
+      className={`fixed inset-y-0 left-0 z-40 w-72 lg:w-[260px] xl:w-[280px] lg:min-w-[250px] lg:flex-shrink-0 bg-white text-slate-700 border-r border-slate-200/90 flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 shadow-sm ${
         isOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
       }`}
     >
-      {/* Brand Header */}
-      <div className="p-4 border-b border-slate-800/80 bg-slate-950/60 flex items-center space-x-3">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-600 to-purple-600 flex items-center justify-center text-white font-black text-base shadow-lg shadow-brand-500/30 flex-shrink-0 ring-2 ring-white/10">
-          CC
-        </div>
-        <div className="flex-1 min-w-0">
-          <h2 className="text-xs font-bold text-white truncate tracking-tight">
-            {user?.schoolName || 'Career Convent High School Garhi'}
-          </h2>
-          <div className="flex items-center space-x-1.5 mt-0.5">
-            <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span className="text-3xs uppercase tracking-wider text-slate-400 font-semibold truncate">
-              Affiliation # 2026/10293
-            </span>
+      {/* Brand & School Crest Header */}
+      <div className="p-3.5 border-b border-slate-200/80 bg-slate-50/70 flex items-center justify-between">
+        <div className="flex items-center space-x-2.5 min-w-0">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-700 via-indigo-600 to-brand-800 flex items-center justify-center text-white font-black text-sm shadow-md shadow-brand-700/20 flex-shrink-0 ring-2 ring-white">
+            CC
+          </div>
+          <div className="flex-1 min-w-0">
+            <h2 className="text-xs font-bold text-slate-900 truncate tracking-tight">
+              {user?.schoolName || 'Career Convent High School'}
+            </h2>
+            <div className="flex items-center space-x-1.5 mt-0.5">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span className="text-3xs uppercase tracking-wider text-slate-500 font-semibold truncate">
+                Garhi • MP # 2026/10293
+              </span>
+            </div>
           </div>
         </div>
+
+        {/* Mobile Close Button */}
+        <button
+          onClick={() => setIsOpen(false)}
+          className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60"
+          aria-label="Close menu"
+        >
+          <X className="w-4 h-4" />
+        </button>
       </div>
 
       {/* Campus Branch Switcher */}
-      <div className="px-3.5 py-2 bg-slate-950/40 border-b border-slate-800/80">
-        <div className="flex items-center justify-between text-3xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
-          <span>Campus Branch</span>
-          <span className="text-emerald-400">Online</span>
+      <div className="px-3.5 py-2 bg-slate-50/50 border-b border-slate-100">
+        <div className="flex items-center justify-between text-3xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+          <span>Active Branch</span>
+          <span className="text-emerald-600 font-semibold">Online</span>
         </div>
         <select
-          value={activeBranch || ''}
+          value={activeBranch || 'main'}
           onChange={(e) => switchBranch(e.target.value)}
-          className="w-full text-2xs font-medium bg-slate-900 border border-slate-700/80 rounded-lg px-2 py-1.5 text-slate-200 focus:outline-none focus:border-brand-500"
+          className="w-full text-2xs font-semibold bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:border-brand-600 shadow-2xs"
         >
           <option value="main">Main Campus (Garhi)</option>
           <option value="gurugram">City Branch Campus</option>
         </select>
       </div>
 
-      {/* Role Persona Switcher (Allows testing all 21 roles) */}
-      <div className="px-3.5 py-2 bg-brand-950/30 border-b border-slate-800/80">
+      {/* 21-Role Simulation Switcher */}
+      <div className="px-3.5 py-2 bg-brand-50/40 border-b border-slate-100">
         <div className="flex items-center justify-between mb-1">
-          <span className="text-3xs uppercase tracking-wider text-brand-300 font-bold">
+          <span className="text-3xs uppercase tracking-wider text-brand-800 font-bold">
             Simulate Persona (21 Roles)
           </span>
-          <span className="text-3xs bg-brand-500/20 text-brand-300 px-1 py-0.2 rounded font-mono font-semibold">
+          <span className="text-3xs bg-brand-100 text-brand-800 px-1.5 py-0.2 rounded font-mono font-bold">
             {user?.role}
           </span>
         </div>
         <select
           value={user?.role || 'super_admin'}
           onChange={handleRoleChange}
-          className="w-full text-2xs bg-slate-900 text-brand-200 border border-brand-500/30 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-brand-500 font-medium"
+          className="w-full text-2xs bg-white text-slate-800 border border-brand-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-brand-600 font-semibold shadow-2xs"
         >
           {ALL_ROLES.map((r) => (
             <option key={r.key} value={r.key}>
@@ -196,11 +209,11 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
         </select>
       </div>
 
-      {/* Navigation Scroll with All Options */}
-      <div className="flex-1 overflow-y-auto px-2.5 py-3 space-y-5 scrollbar-thin">
+      {/* Navigation Scroll: Displays All ERP Options Cleanly */}
+      <div className="flex-1 overflow-y-auto px-2.5 py-3 space-y-4 scrollbar-thin">
         {navSections.map((section, idx) => (
           <div key={idx} className="space-y-0.5">
-            <h3 className="px-2.5 text-3xs font-bold uppercase tracking-wider text-slate-400/90 mb-1">
+            <h3 className="px-2.5 text-3xs font-extrabold uppercase tracking-wider text-slate-400 mb-1">
               {section.title}
             </h3>
             {section.items.map((item) => {
@@ -214,8 +227,8 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
                   onClick={() => setIsOpen(false)}
                   className={`flex items-center justify-between px-2.5 py-2 text-xs font-medium rounded-xl transition-all duration-150 group ${
                     isActive
-                      ? 'bg-gradient-to-r from-brand-600 to-indigo-600 text-white shadow-md shadow-brand-500/20 font-semibold'
-                      : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                      ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/25 font-semibold'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                   }`}
                 >
                   <div className="flex items-center min-w-0">
@@ -223,7 +236,7 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
                       className={`w-4 h-4 mr-2.5 flex-shrink-0 transition-colors ${
                         isActive
                           ? 'text-white'
-                          : 'text-slate-400 group-hover:text-slate-200'
+                          : 'text-slate-400 group-hover:text-brand-600'
                       }`}
                     />
                     <span className="truncate text-xs">{item.name}</span>
@@ -235,12 +248,12 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
                         isActive
                           ? 'bg-white/20 text-white'
                           : item.badge === 'New'
-                          ? 'bg-blue-500/20 text-blue-300'
+                          ? 'bg-blue-50 text-blue-700 border border-blue-200'
                           : item.badge === 'Live'
-                          ? 'bg-emerald-500/20 text-emerald-300'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                           : item.badge === 'AI'
-                          ? 'bg-purple-500/20 text-purple-300'
-                          : 'bg-slate-800 text-slate-400'
+                          ? 'bg-purple-50 text-purple-700 border border-purple-200'
+                          : 'bg-slate-100 text-slate-600'
                       }`}
                     >
                       {item.badge}
@@ -253,17 +266,17 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
         ))}
       </div>
 
-      {/* User Footer Profile & Quick Logout */}
-      <div className="p-3 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between">
+      {/* User Footer Profile & Quick Sign Out */}
+      <div className="p-3 border-t border-slate-200/90 bg-slate-50/80 flex items-center justify-between">
         <div className="flex items-center space-x-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-full bg-brand-600/30 text-brand-300 border border-brand-500/40 flex items-center justify-center font-bold text-xs flex-shrink-0">
+          <div className="w-8 h-8 rounded-full bg-brand-100 text-brand-700 border border-brand-200 flex items-center justify-center font-bold text-xs flex-shrink-0 shadow-2xs">
             {user?.firstName?.[0] || 'U'}
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-white truncate">
+            <p className="text-xs font-bold text-slate-800 truncate">
               {user?.firstName} {user?.lastName}
             </p>
-            <p className="text-3xs text-slate-400 truncate capitalize font-mono">
+            <p className="text-3xs text-slate-500 truncate capitalize font-mono">
               {user?.roleLabel || user?.role}
             </p>
           </div>
@@ -271,8 +284,8 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
 
         <button
           onClick={handleLogout}
-          title="Sign Out"
-          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+          title="Sign Out of ERP"
+          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
         >
           <LogOut className="w-4 h-4" />
         </button>

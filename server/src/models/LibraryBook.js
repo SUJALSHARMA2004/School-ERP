@@ -19,3 +19,4 @@ const defaultSchema = {
 
 export const LibraryBook = registerModel('LibraryBook', null, defaultSchema);
 export default LibraryBook;
+

@@ -22,3 +22,4 @@ const defaultSchema = {
 
 export const VisitorPass = registerModel('VisitorPass', null, defaultSchema);
 export default VisitorPass;
+
