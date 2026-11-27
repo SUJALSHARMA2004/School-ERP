@@ -350,7 +350,7 @@ export const LibraryManagement = () => {
               className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-teal-500"
             >
               <option value={7}>7 Days (1 Week)</option>
-              <option value={14}>14 Days (Standard CBSE Lending)</option>
+              <option value={14}>14 Days (Standard School Lending)</option>
               <option value={21}>21 Days (3 Weeks)</option>
               <option value={30}>30 Days (Monthly Faculty Issue)</option>
             </select>

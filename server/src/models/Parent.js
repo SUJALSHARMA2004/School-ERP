@@ -15,8 +15,8 @@ const defaultSchema = {
   guardianName: '',
   guardianPhone: '',
   guardianRelation: '',
-  residentialAddress: 'Flat 402, Royal Enclave, Sector 14, New Delhi',
-  permanentAddress: 'Flat 402, Royal Enclave, Sector 14, New Delhi',
+  residentialAddress: 'Ward No. 4, Near Bus Stand, Garhi, Madhya Pradesh',
+  permanentAddress: 'Ward No. 4, Near Bus Stand, Garhi, Madhya Pradesh',
   annualIncome: '18,00,000',
   status: 'active'
 };

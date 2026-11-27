@@ -53,7 +53,7 @@ export const StudentCounseling = () => {
           counselorName: 'Dr. Sunita Rao (School Psychologist)',
           date: '2026-11-18',
           category: 'Academic Stress & Career Guidance',
-          confidentialNotes: 'Discussion on balancing CBSE board preparation with science olympiad. Student guided on time-blocking techniques.',
+          confidentialNotes: 'Discussion on balancing MP Board exam preparation with science quiz competitions. Student guided on time-blocking techniques.',
           status: 'Completed',
           followUpDate: '2026-12-05'
         },

@@ -188,18 +188,25 @@ export const AdmissionsPipeline = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner / Breadcrumb */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-blue-900/60 via-slate-900 to-indigo-900/40 p-6 rounded-2xl border border-blue-800/40 shadow-xl">
-        <div>
-          <div className="flex items-center space-x-2 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-1">
-            <GraduationCap className="w-4 h-4" />
-            <span>Admissions & Student Intake</span>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm">
+        <div className="flex items-center space-x-3.5">
+          <img
+            src="/assets/school-logo.png"
+            alt="School Crest"
+            className="w-14 h-14 object-contain rounded-2xl bg-white p-1 border border-slate-200 shadow-xs flex-shrink-0"
+          />
+          <div>
+            <div className="flex items-center space-x-2 text-brand-700 text-xs font-bold uppercase tracking-wider mb-0.5">
+              <GraduationCap className="w-4 h-4 text-brand-600" />
+              <span>MP Board (MPBSE) Admissions</span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              Admissions Pipeline & Student Intake
+            </h1>
+            <p className="text-xs text-slate-500 mt-0.5 font-medium">
+              Career Convent High School Garhi • Track inquiries, entrance evaluations, and auto-enroll admitted applicants.
+            </p>
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">
-            Admissions Pipeline & Conversion
-          </h1>
-          <p className="text-sm text-slate-300 mt-1">
-            Track student inquiries, evaluate entrance test scores, and convert approved leads into enrolled students.
-          </p>
         </div>
 
         <div className="flex items-center gap-3">
@@ -207,10 +214,30 @@ export const AdmissionsPipeline = () => {
             variant="primary"
             icon={UserPlus}
             onClick={() => setShowNewModal(true)}
-            className="shadow-lg shadow-blue-500/20"
+            className="shadow-sm font-bold text-xs"
           >
             Register New Enquiry
           </Button>
+        </div>
+      </div>
+
+      {/* Visual Campus Life Banner */}
+      <div className="relative rounded-3xl overflow-hidden shadow-sm border border-slate-200 group h-48">
+        <img
+          src="/assets/students-circle.jpg"
+          alt="Happy Students at Career Convent High School Garhi"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent flex flex-col justify-end p-5 text-white">
+          <span className="text-3xs font-extrabold uppercase tracking-wider bg-brand-600 text-white px-2.5 py-0.5 rounded-full w-max">
+            Admissions Open 2026-27
+          </span>
+          <h3 className="text-base font-extrabold mt-1">
+            Welcome New Students to Career Convent High School Garhi
+          </h3>
+          <p className="text-2xs text-slate-300">
+            High-standard education, modern curriculum under MP Board, state-of-the-art facilities, and sports grounds.
+          </p>
         </div>
       </div>
 
@@ -624,7 +651,7 @@ export const AdmissionsPipeline = () => {
               type="text"
               value={newForm.previousSchool}
               onChange={(e) => setNewForm({ ...newForm, previousSchool: e.target.value })}
-              placeholder="e.g. Modern Vidya Mandir, Delhi"
+              placeholder="e.g. Govt Middle School, Garhi"
               className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
             />
           </div>

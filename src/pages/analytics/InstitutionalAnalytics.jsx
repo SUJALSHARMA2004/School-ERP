@@ -52,7 +52,7 @@ export const InstitutionalAnalytics = () => {
       setData({
         schoolName: 'Career Convent High School Garhi',
         affiliationNumber: '2026/10293',
-        board: 'CBSE',
+        board: 'MP Board (MPBSE)',
         academicSession: '2026-2027',
         complianceScore: '99.4%',
         oasisStatus: 'LOC Form Compliant & Submitted',
@@ -93,7 +93,7 @@ export const InstitutionalAnalytics = () => {
           buildingSafetyCertificate: 'Verified PWD',
           cleanDrinkingWaterRO: 'Certified Lab Tested (TDS 120)',
           barrierFreeRamp: 'Available on all ground floor blocks',
-          compositeScienceLab: 'Fully Equipped CBSE Norms',
+          compositeScienceLab: 'Fully Equipped MPBSE Norms',
           computerLabCount: '3 Labs (120 Terminals, High-speed fiber)'
         }
       });
@@ -121,21 +121,23 @@ export const InstitutionalAnalytics = () => {
       {/* Top Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
         <div className="flex items-center space-x-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-700 via-indigo-600 to-brand-800 text-white flex items-center justify-center shadow-md shadow-brand-700/20">
-            <BarChart3 className="w-6 h-6" />
-          </div>
+          <img
+            src="/assets/school-logo.png"
+            alt="Career Convent Logo"
+            className="w-12 h-12 object-contain rounded-2xl bg-white p-1 border border-slate-200 shadow-xs flex-shrink-0"
+          />
           <div>
             <div className="flex items-center space-x-2">
               <span className="px-2.5 py-0.5 rounded-full text-3xs font-extrabold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200">
                 Institutional Telemetry
               </span>
-              <span className="text-2xs text-slate-400 font-medium">CBSE OASIS Standard</span>
+              <span className="text-2xs text-slate-500 font-semibold">MP Board & Shiksha Portal Standard</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5 tracking-tight">
-              CBSE OASIS Institutional Compliance & Performance Analytics
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5 tracking-tight">
+              MP Board (MPBSE) Institutional Compliance & Analytics
             </h1>
             <p className="text-xs text-slate-500 mt-0.5">
-              Real-time educational metrics, pass percentage trends, staff ratios, and mandatory government board compliance.
+              Career Convent High School Garhi • Educational metrics, pass percentage trends, staff ratios, and state board compliance.
             </p>
           </div>
         </div>
@@ -146,7 +148,7 @@ export const InstitutionalAnalytics = () => {
             variant="secondary"
             icon={Printer}
             onClick={() => window.print()}
-            className="text-xs"
+            className="text-xs font-bold"
           >
             Export Compliance Report
           </Button>
@@ -164,7 +166,7 @@ export const InstitutionalAnalytics = () => {
             {metrics?.teacherPupilRatio || '1 : 15.05'}
           </div>
           <span className="text-2xs text-emerald-600 font-semibold mt-1 block">
-            Exceeds CBSE Norm (1:30 Max)
+            Exceeds MP Board Norm (1:35 Max)
           </span>
         </div>
 
@@ -196,14 +198,14 @@ export const InstitutionalAnalytics = () => {
 
         <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
-            <span>OASIS Mandate Status</span>
+            <span>MPBSE Recognition Status</span>
             <ShieldCheck className="w-4 h-4 text-purple-600" />
           </div>
           <div className="mt-2 text-2xl font-bold text-slate-900">
             100% Valid
           </div>
           <span className="text-2xs text-purple-700 font-semibold mt-1 block">
-            All Affiliation Norms Met
+            Shiksha Portal Compliant
           </span>
         </div>
       </div>
@@ -217,7 +219,7 @@ export const InstitutionalAnalytics = () => {
               <h3 className="text-sm font-bold text-slate-900">
                 Class-wise Summative Assessment Average (%)
               </h3>
-              <p className="text-xs text-slate-400">Class 6 through Class 12 Performance & Pass Rates</p>
+              <p className="text-xs text-slate-400">Class 6 through Class 10 Performance & Pass Rates</p>
             </div>
             <Badge variant="primary" size="xs">
               Academic Term 2026-27
@@ -253,7 +255,7 @@ export const InstitutionalAnalytics = () => {
             <h3 className="text-sm font-bold text-slate-900">
               Social Category Demographics
             </h3>
-            <p className="text-xs text-slate-400">CBSE Mandated Reservation Telemetry</p>
+            <p className="text-xs text-slate-400">MP Board / Shiksha Portal Reservation Telemetry</p>
           </div>
 
           <div className="h-56 mt-2">

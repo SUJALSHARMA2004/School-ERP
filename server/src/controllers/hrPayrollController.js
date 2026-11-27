@@ -156,9 +156,9 @@ export const getEmployeePayslip = async (req, res, next) => {
           panNumber: 'ABCDE1234F'
         },
         institution: {
-          name: 'Delhi Public International School',
-          address: 'Sector 14, Institutional Area, New Delhi - 110001',
-          tanNumber: 'DELP01293F',
+          name: 'Career Convent High School Garhi',
+          address: 'Garhi, Madhya Pradesh',
+          tanNumber: 'MPGAR01293F',
           seal: 'OFFICIAL HR & ACCOUNTS SEAL'
         }
       }

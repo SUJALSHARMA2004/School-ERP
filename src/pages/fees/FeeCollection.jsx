@@ -755,7 +755,7 @@ export const FeeCollection = () => {
       <Modal
         isOpen={showReceiptModal}
         onClose={() => setShowReceiptModal(false)}
-        title="Official CBSE School Fee Receipt"
+        title="Official MP Board School Fee Receipt"
         maxWidth="max-w-2xl"
       >
         {receiptLoading || !activeReceiptData ? (
@@ -770,14 +770,19 @@ export const FeeCollection = () => {
             <div id="printable-receipt" className="p-6 bg-white text-slate-900 rounded-xl shadow-lg border border-slate-300 font-sans space-y-4">
               {/* Receipt Header */}
               <div className="text-center border-b-2 border-slate-900 pb-3">
+                <img
+                  src="/assets/school-logo.png"
+                  alt="Career Convent Logo"
+                  className="w-14 h-14 mx-auto object-contain mb-1.5"
+                />
                 <h2 className="text-xl font-black uppercase tracking-tight text-slate-900">
-                  {activeReceiptData.institution?.name || 'Delhi Public International School'}
+                  {activeReceiptData.institution?.name || 'Career Convent High School Garhi'}
                 </h2>
                 <p className="text-xs text-slate-600 font-medium">
-                  {activeReceiptData.institution?.address || 'Sector 14, Institutional Area, New Delhi - 110001'}
+                  {activeReceiptData.institution?.address || 'Garhi, Madhya Pradesh'}
                 </p>
-                <div className="flex justify-center items-center space-x-3 text-2xs font-bold text-slate-700 mt-1 uppercase tracking-wider">
-                  <span>Affiliation: {activeReceiptData.institution?.affiliationNumber || 'CBSE/AFF/2026/10293'}</span>
+                <div className="flex justify-center items-center space-x-3 text-2xs font-bold text-brand-800 mt-1 uppercase tracking-wider">
+                  <span>MPBSE Affiliation: 2026/10293</span>
                   <span>•</span>
                   <span>Official Fee Receipt</span>
                 </div>

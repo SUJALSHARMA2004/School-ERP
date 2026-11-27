@@ -241,11 +241,13 @@ export const StudentDashboard = () => {
       >
         <div className="p-5 rounded-2xl bg-gradient-to-tr from-slate-900 to-indigo-950 text-white border border-slate-800 shadow-xl space-y-4 text-center">
           <div>
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 mx-auto flex items-center justify-center font-bold text-lg mb-2 shadow-lg shadow-brand-500/30">
-              DP
-            </div>
-            <h3 className="text-sm font-bold uppercase tracking-wider">{digitalIdCard.schoolName}</h3>
-            <p className="text-2xs text-brand-300 font-mono">Affiliation: {digitalIdCard.affiliationNumber}</p>
+            <img
+              src="/assets/school-logo.png"
+              alt="Career Convent Logo"
+              className="w-14 h-14 mx-auto object-contain rounded-xl bg-white p-1 mb-2 shadow-sm"
+            />
+            <h3 className="text-sm font-bold uppercase tracking-wider">{digitalIdCard.schoolName || 'Career Convent High School Garhi'}</h3>
+            <p className="text-2xs text-brand-300 font-mono">MPBSE Affiliation: {digitalIdCard.affiliationNumber || '2026/10293'}</p>
           </div>
 
           <div className="w-24 h-24 mx-auto rounded-2xl bg-white/10 p-1 border-2 border-brand-500/40">

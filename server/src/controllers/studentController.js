@@ -102,10 +102,10 @@ export const getStudent360 = async (req, res, next) => {
 
     // Academic Timeline simulation
     const timeline = [
-      { date: student.admissionDate || '2026-04-01', title: 'Formal Admission Enrollment', desc: `Admitted into ${classData?.className || 'Class 10'}-${sectionData?.sectionName || 'A'} under CBSE Board` },
+      { date: student.admissionDate || '2026-04-01', title: 'Formal Admission Enrollment', desc: `Admitted into ${classData?.className || 'Class 10'}-${sectionData?.sectionName || 'A'} under MP Board (MPBSE)` },
       { date: '2026-05-10', title: 'Periodic Assessment 1 (PA1)', desc: 'Scored 94.2% aggregate with A1 grades in Mathematics & Science' },
-      { date: '2026-08-15', title: 'Independence Day Co-Curricular', desc: 'Awarded 1st place in National Science Quiz' },
-      { date: '2026-09-28', title: 'Half-Yearly Examination 2026', desc: 'CBSE CCE Result published with 92.8% aggregate (Rank 2 in Section)' }
+      { date: '2026-08-15', title: 'Independence Day Co-Curricular', desc: 'Awarded 1st place in District Science Quiz' },
+      { date: '2026-09-28', title: 'Half-Yearly Examination 2026', desc: 'MP Board Format Result published with 92.8% aggregate (Rank 2 in Section)' }
     ];
 
     res.json({

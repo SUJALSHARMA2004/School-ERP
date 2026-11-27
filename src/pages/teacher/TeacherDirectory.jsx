@@ -94,18 +94,25 @@ export const TeacherDirectory = () => {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <div>
-          <div className="flex items-center space-x-2">
-            <Badge variant="primary" size="xs">Faculty & Human Resources</Badge>
-            <span className="text-2xs text-slate-400">Total Faculty: {teachers.length}</span>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+        <div className="flex items-center space-x-3.5">
+          <img
+            src="/assets/school-logo.png"
+            alt="School Crest"
+            className="w-12 h-12 object-contain rounded-2xl bg-white p-1 border border-slate-200 shadow-xs flex-shrink-0"
+          />
+          <div>
+            <div className="flex items-center space-x-2">
+              <Badge variant="primary" size="xs">MP Board Faculty</Badge>
+              <span className="text-2xs text-slate-500 font-semibold">Total Faculty: {teachers.length} Active</span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-1 tracking-tight">
+              Teacher & Faculty Directory
+            </h1>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Career Convent High School Garhi • Secondary & Higher Secondary Teaching Staff
+            </p>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1 tracking-tight">
-            Teacher & Staff Workload Management
-          </h1>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Manage academic appointments, qualification credentials, subject assignments, and daily teaching periods
-          </p>
         </div>
 
         <div className="flex items-center space-x-2.5">
@@ -114,10 +121,30 @@ export const TeacherDirectory = () => {
             variant="primary"
             icon={Plus}
             onClick={() => setShowAddModal(true)}
-            className="text-xs"
+            className="text-xs font-bold"
           >
             Add Faculty Member
           </Button>
+        </div>
+      </div>
+
+      {/* Real Faculty Team Banner */}
+      <div className="relative rounded-3xl overflow-hidden shadow-sm border border-slate-200 group h-56">
+        <img
+          src="/assets/faculty-stage.jpg"
+          alt="Career Convent High School Garhi Faculty Team"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent flex flex-col justify-end p-6 text-white">
+          <span className="text-3xs font-extrabold uppercase tracking-wider bg-brand-600 text-white px-2.5 py-0.5 rounded-full w-max">
+            Our Esteemed Faculty
+          </span>
+          <h3 className="text-base sm:text-lg font-black mt-1">
+            Faculty & Management of Career Convent High School Garhi
+          </h3>
+          <p className="text-2xs text-slate-200 mt-0.5">
+            Committed to pedagogical excellence, moral leadership, and comprehensive MP Board curriculum delivery.
+          </p>
         </div>
       </div>
 

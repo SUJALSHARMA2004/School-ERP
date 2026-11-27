@@ -21,10 +21,10 @@ const defaultSchema = {
   motherTongue: 'Hindi',
   aadharNumber: 'XXXX-XXXX-1234',
   address: {
-    residential: 'Flat 402, Royal Enclave, New Delhi',
-    city: 'New Delhi',
-    state: 'Delhi',
-    pincode: '110025'
+    residential: 'Ward No. 4, Near Bus Stand, Garhi',
+    city: 'Garhi',
+    state: 'Madhya Pradesh',
+    pincode: '471001'
   },
   emergencyContact: {
     contactPerson: 'Rajesh Sharma',

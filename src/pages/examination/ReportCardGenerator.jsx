@@ -70,7 +70,7 @@ export const ReportCardGenerator = () => {
       });
       if (res.data.success) {
         setReportCard(res.data.data);
-        alert('Official CBSE CCE Report Card regenerated with updated subject marks.');
+        alert('Official MP Board (MPBSE) Report Card regenerated with updated subject marks.');
       }
     } catch (err) {
       alert(`Error generating report card: ${err.message}`);
@@ -97,18 +97,25 @@ export const ReportCardGenerator = () => {
           </button>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <div>
-            <div className="flex items-center space-x-2">
-              <Badge variant="primary" size="xs">CBSE Report Card Generator</Badge>
-              <span className="text-2xs text-slate-400">Continuous & Comprehensive Evaluation (CCE)</span>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+          <div className="flex items-center space-x-3.5">
+            <img
+              src="/assets/school-logo.png"
+              alt="School Logo"
+              className="w-12 h-12 object-contain rounded-2xl bg-white p-1 border border-slate-200 shadow-xs flex-shrink-0"
+            />
+            <div>
+              <div className="flex items-center space-x-2">
+                <Badge variant="primary" size="xs">MP Board Marksheet Engine</Badge>
+                <span className="text-2xs text-slate-500 font-semibold">Madhya Pradesh Board of Secondary Education</span>
+              </div>
+              <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-1 tracking-tight">
+                Official MP Board Report Card & Marksheet
+              </h1>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Printable academic transcript with scholastic marks, co-curricular evaluation, and QR verification
+              </p>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1 tracking-tight">
-              Official CBSE Report Card & Marksheet
-            </h1>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Printable academic transcript with scholastic marks, co-scholastic grading, and QR verification
-            </p>
           </div>
 
           <div className="flex items-center space-x-2.5">
@@ -148,7 +155,7 @@ export const ReportCardGenerator = () => {
         </div>
       </div>
 
-      {/* Printable High-Fidelity Official CBSE Report Card Sheet */}
+      {/* Printable High-Fidelity Official MP Board (MPBSE) Report Card Sheet */}
       {loading ? (
         <LoadingSkeleton lines={12} />
       ) : !reportCard ? (
@@ -156,31 +163,40 @@ export const ReportCardGenerator = () => {
           No report card record generated for this student.
         </div>
       ) : (
-        <div className="max-w-4xl mx-auto bg-white text-slate-900 p-8 sm:p-12 rounded-3xl border-2 border-slate-300 shadow-xl print:border-none print:shadow-none print:p-0 print:max-w-none font-sans">
+        <div className="max-w-4xl mx-auto bg-white text-slate-900 p-8 sm:p-12 rounded-3xl border-2 border-slate-300 shadow-xl print:border-none print:shadow-none print:p-0 print:max-w-none font-sans relative overflow-hidden">
+          {/* Official School Watermark in Center of Marksheet */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0" aria-hidden="true">
+            <img
+              src="/assets/school-logo.png"
+              alt=""
+              className="w-96 h-96 object-contain opacity-[0.045] filter grayscale contrast-125 select-none"
+            />
+          </div>
+
+          <div className="relative z-10">
           {/* Header Section */}
           <div className="text-center pb-6 border-b-2 border-slate-800 space-y-1">
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-indigo-900 text-white flex items-center justify-center font-extrabold text-2xl shadow-md mb-2">
-              DP
-            </div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 uppercase">
-              Delhi Public International School
+            <img
+              src="/assets/school-logo.png"
+              alt="Career Convent High School Garhi"
+              className="w-20 h-20 mx-auto object-contain mb-2"
+            />
+            <h2 className="text-2xl font-black tracking-tight text-slate-900 uppercase">
+              Career Convent High School, Garhi
             </h2>
             <p className="text-xs font-semibold text-slate-600">
-              Sector 14, Institutional Area, New Delhi - 110001
+              Garhi, Madhya Pradesh • Affiliated to MP Board of Secondary Education (MPBSE), Bhopal
             </p>
-            <p className="text-2xs font-semibold uppercase tracking-wider text-indigo-700">
-              Affiliated to Central Board of Secondary Education (CBSE), New Delhi
-            </p>
-            <div className="flex items-center justify-center space-x-3 text-2xs font-mono font-medium text-slate-600 pt-1">
-              <span>Affiliation No: 2026/10293</span>
+            <div className="flex items-center justify-center space-x-3 text-2xs font-mono font-bold text-brand-800 pt-1">
+              <span>MPBSE School Code: 2026/10293</span>
               <span>•</span>
-              <span>School Code: DPIS-DEL-01</span>
+              <span>Dise Code: 2309010293</span>
               <span>•</span>
-              <span>Session: 2026 - 2027</span>
+              <span>Academic Session: 2026 - 2027</span>
             </div>
             <div className="pt-2">
-              <span className="inline-block bg-slate-900 text-white text-xs font-extrabold px-6 py-1 rounded-full uppercase tracking-widest">
-                Continuous & Comprehensive Evaluation (CCE) Report Card
+              <span className="inline-block bg-brand-800 text-white text-xs font-black px-6 py-1 rounded-full uppercase tracking-widest shadow-xs">
+                MP Board Annual Examination Marks Statement / Marksheet
               </span>
             </div>
           </div>
@@ -208,7 +224,7 @@ export const ReportCardGenerator = () => {
           {/* Part 1: Scholastic Performance Table */}
           <div className="py-6 space-y-2">
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-              Part 1: Scholastic Performance (CBSE 9-Point Scale)
+              Part 1: Scholastic Performance (MP Board Examination Pattern)
             </h4>
 
             <table className="w-full text-xs text-left border-collapse border border-slate-300">
@@ -216,9 +232,9 @@ export const ReportCardGenerator = () => {
                 <tr className="bg-slate-100 text-slate-800 text-2xs uppercase tracking-wider font-bold">
                   <th className="border border-slate-300 py-2.5 px-3">Subject Name</th>
                   <th className="border border-slate-300 py-2.5 px-3 text-center">Theory (80)</th>
-                  <th className="border border-slate-300 py-2.5 px-3 text-center">Internal (20)</th>
+                  <th className="border border-slate-300 py-2.5 px-3 text-center">Internal / Project (20)</th>
                   <th className="border border-slate-300 py-2.5 px-3 text-center">Total (100)</th>
-                  <th className="border border-slate-300 py-2.5 px-3 text-center">CBSE Grade</th>
+                  <th className="border border-slate-300 py-2.5 px-3 text-center">Grade</th>
                   <th className="border border-slate-300 py-2.5 px-3 text-center">Grade Point</th>
                 </tr>
               </thead>
@@ -296,7 +312,7 @@ export const ReportCardGenerator = () => {
           <div className="py-4 border-t border-b border-slate-300 space-y-3 text-xs">
             <div className="flex items-center justify-between text-2xs font-semibold text-slate-700">
               <span>Attendance: <strong>{reportCard.attendanceRecord?.presentDays || 113}</strong> present out of <strong>{reportCard.attendanceRecord?.totalWorkingDays || 120}</strong> working days (<strong>{reportCard.attendanceRecord?.percentage || 94.2}%</strong>)</span>
-              <span className="text-emerald-700 font-bold">Compliant with CBSE 75% Mandate</span>
+              <span className="text-emerald-700 font-bold">Compliant with MP Board 75% Mandate</span>
             </div>
             <div>
               <span className="text-2xs font-bold uppercase tracking-wider text-slate-500 block">Class Teacher Remarks:</span>
@@ -326,6 +342,7 @@ export const ReportCardGenerator = () => {
               <div className="h-12 border-b border-slate-400"></div>
               <p className="mt-2 font-bold text-slate-800">Principal Signature</p>
             </div>
+          </div>
           </div>
         </div>
       )}

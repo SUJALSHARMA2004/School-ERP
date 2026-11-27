@@ -71,10 +71,10 @@ export const AiAcademicAssistant = () => {
       console.warn('Backend call failed, loading resilient template:', err.message);
       // Resilient fallback template
       setGeneratedPaper({
-        paperId: `QP-CBSE-${Date.now().toString().slice(-6)}`,
+        paperId: `QP-MPBSE-${Date.now().toString().slice(-6)}`,
         institution: 'Career Convent High School Garhi',
-        affiliation: 'MP / CBSE Affiliation # 2026/10293',
-        board: 'CBSE',
+        affiliation: 'MP Board (MPBSE) Affiliation # 2026/10293',
+        board: 'MP Board',
         subject: qpForm.subject,
         classLevel: qpForm.classLevel,
         totalMarks: Number(qpForm.totalMarks),
@@ -130,7 +130,7 @@ export const AiAcademicAssistant = () => {
         attendanceRate: Number(remarksForm.attendanceRate),
         pedagogicalOptions: [
           {
-            style: 'CBSE CCE Formal & Holistic',
+            style: 'MP Board (MPBSE) Formal & Holistic',
             tone: 'Balanced & Academic',
             remark: `${remarksForm.studentName} has demonstrated exceptional academic maturity in ${remarksForm.className}, securing an outstanding ${remarksForm.overallGrade} grade (${remarksForm.percentage}%). Aarav exhibits strong conceptual mastery in ${remarksForm.strengths}. Daily attendance of ${remarksForm.attendanceRate}% reflects exemplary institutional commitment. To reach the highest tier of scholastic excellence, focused attention on ${remarksForm.growthAreas} is recommended.`
           },
@@ -199,21 +199,23 @@ export const AiAcademicAssistant = () => {
       {/* Top Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
         <div className="flex items-center space-x-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-600 via-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-md shadow-brand-600/20">
-            <Sparkles className="w-6 h-6" />
-          </div>
+          <img
+            src="/assets/school-logo.png"
+            alt="Career Convent Logo"
+            className="w-12 h-12 object-contain rounded-2xl bg-white p-1 border border-slate-200 shadow-xs flex-shrink-0"
+          />
           <div>
             <div className="flex items-center space-x-2">
               <span className="px-2.5 py-0.5 rounded-full text-3xs font-extrabold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200">
                 Cognitive Engine
               </span>
-              <span className="text-2xs text-slate-400 font-medium">CBSE Aligned AI Tools</span>
+              <span className="text-2xs text-slate-500 font-semibold">MP Board (MPBSE) Aligned AI Tools</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5 tracking-tight">
               AI Academic & Administrative Intelligence
             </h1>
             <p className="text-xs text-slate-500 mt-0.5">
-              Empowering teachers with instant CBSE question papers, diagnostic remarks, and personalized student growth plans.
+              Empowering teachers with instant MP Board question papers, diagnostic remarks, and personalized student growth plans.
             </p>
           </div>
         </div>
@@ -237,7 +239,7 @@ export const AiAcademicAssistant = () => {
           }`}
         >
           <BookOpen className="w-4 h-4" />
-          <span>CBSE Question Paper Generator</span>
+          <span>MP Board Question Paper Generator</span>
         </button>
 
         <button
@@ -273,7 +275,7 @@ export const AiAcademicAssistant = () => {
             <h2 className="text-sm font-bold text-slate-900 pb-2 border-b border-slate-100 flex items-center justify-between">
               <span>Test Blueprint Controls</span>
               <span className="text-3xs bg-brand-50 text-brand-700 border border-brand-200 px-2 py-0.5 rounded-full font-bold">
-                CBSE CCE
+                MP Board (MPBSE)
               </span>
             </h2>
 
@@ -360,7 +362,7 @@ export const AiAcademicAssistant = () => {
               className="w-full py-2.5 text-xs font-bold shadow-md shadow-brand-600/20"
             >
               <Sparkles className="w-3.5 h-3.5 mr-1.5" />
-              Generate CBSE Question Paper
+              Generate MP Board Question Paper
             </Button>
           </div>
 
@@ -473,7 +475,7 @@ export const AiAcademicAssistant = () => {
                 <BookOpen className="w-12 h-12 text-slate-300 mb-3" />
                 <h4 className="text-sm font-bold text-slate-700">No Paper Generated Yet</h4>
                 <p className="text-xs text-slate-400 max-w-sm mt-1">
-                  Configure your exam parameters on the left and click 'Generate CBSE Question Paper' to create a complete curriculum-compliant test with blueprint.
+                  Configure your exam parameters on the left and click 'Generate MP Board Question Paper' to create a complete curriculum-compliant test with blueprint.
                 </p>
               </div>
             )}

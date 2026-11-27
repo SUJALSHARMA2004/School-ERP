@@ -15,8 +15,8 @@ import {
   AlertCircle
 } from 'lucide-react';
 
-// CBSE 9-Point Grade Calculator helper
-const calculateCbseGrade = (pct) => {
+// MP Board (MPBSE) Grading Scale Helper
+const calculateMpBoardGrade = (pct) => {
   const p = Math.round(pct);
   if (p >= 91) return { grade: 'A1', point: 10.0, color: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60' };
   if (p >= 81) return { grade: 'A2', point: 9.0, color: 'text-teal-600 bg-teal-50 dark:bg-teal-950/60' };
@@ -85,7 +85,7 @@ export const MarksEntry = () => {
         const internal = field === 'internalMarks' ? Math.min(20, val) : item.internalMarks;
         const total = theory + practical + internal;
         const pct = (total / 100) * 100;
-        const gradeInfo = calculateCbseGrade(pct);
+        const gradeInfo = calculateMpBoardGrade(pct);
 
         return {
           ...item,
@@ -152,18 +152,25 @@ export const MarksEntry = () => {
       </div>
 
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <div>
-          <div className="flex items-center space-x-2">
-            <Badge variant="primary" size="xs">Teacher Gradebook</Badge>
-            <span className="text-2xs text-slate-400">CBSE CCE 9-Point Scale</span>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+        <div className="flex items-center space-x-3.5">
+          <img
+            src="/assets/school-logo.png"
+            alt="School Crest"
+            className="w-12 h-12 object-contain rounded-2xl bg-white p-1 border border-slate-200 shadow-xs flex-shrink-0"
+          />
+          <div>
+            <div className="flex items-center space-x-2">
+              <Badge variant="primary" size="xs">Teacher Gradebook</Badge>
+              <span className="text-2xs text-slate-500 font-semibold">MP Board Grading Scale</span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-1 tracking-tight">
+              Marks Entry & Automatic Grade Computation
+            </h1>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Career Convent High School Garhi • Theory (80) + Internal Assessment (20) with instant total, percentage, and MP Board grade
+            </p>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1 tracking-tight">
-            Marks Entry & Automatic Grade Computation
-          </h1>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Theory (80) + Internal Assessment (20) with instant total, percentage, and CBSE grade calculation
-          </p>
         </div>
 
         <div className="flex items-center space-x-2.5">
@@ -243,7 +250,7 @@ export const MarksEntry = () => {
                 <th className="py-3.5 px-4">Internal (20)</th>
                 <th className="py-3.5 px-4">Total (100)</th>
                 <th className="py-3.5 px-4">Percentage</th>
-                <th className="py-3.5 px-4">CBSE Grade</th>
+                <th className="py-3.5 px-4">MPBSE Grade</th>
                 <th className="py-3.5 px-4">Teacher Remark</th>
               </tr>
             </thead>
@@ -262,7 +269,7 @@ export const MarksEntry = () => {
                 </tr>
               ) : (
                 sheet.map((item) => {
-                  const gradeInfo = calculateCbseGrade(item.percentage);
+                  const gradeInfo = calculateMpBoardGrade(item.percentage);
 
                   return (
                     <tr key={item.studentId} className="hover:bg-slate-50/50 dark:hover:bg-slate-850/30 transition-colors">

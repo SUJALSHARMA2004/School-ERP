@@ -101,7 +101,7 @@ export const AppRoutes = () => {
     <Routes>
       <Route
         path="/login"
-        element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Login />}
+        element={<Login />}
       />
 
       <Route
@@ -131,7 +131,7 @@ export const AppRoutes = () => {
         <Route path="attendance" element={<StudentAttendance />} />
         <Route path="attendance/staff" element={<StaffAttendance />} />
 
-        {/* Phase 3: Examinations & CBSE CCE Report Cards */}
+        {/* Phase 3: Examinations & MP Board (MPBSE) Report Cards */}
         <Route path="examinations" element={<ExamList />} />
         <Route path="examinations/marks-entry" element={<MarksEntry />} />
         <Route path="examinations/report-card" element={<ReportCardGenerator />} />

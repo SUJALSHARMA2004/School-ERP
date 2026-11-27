@@ -430,14 +430,19 @@ export const PayrollManagement = () => {
             <div id="printable-payslip" className="p-6 bg-white text-slate-900 rounded-xl shadow-lg border border-slate-300 font-sans space-y-4">
               {/* Header */}
               <div className="text-center border-b-2 border-slate-900 pb-3">
+                <img
+                  src="/assets/school-logo.png"
+                  alt="Career Convent Logo"
+                  className="w-14 h-14 mx-auto object-contain mb-1.5"
+                />
                 <h2 className="text-xl font-black uppercase tracking-tight text-slate-900">
-                  {selectedPayslipData.institution?.name || 'Delhi Public International School'}
+                  {selectedPayslipData.institution?.name || 'Career Convent High School Garhi'}
                 </h2>
                 <p className="text-xs text-slate-600 font-medium">
-                  {selectedPayslipData.institution?.address || 'Sector 14, Institutional Area, New Delhi - 110001'}
+                  {selectedPayslipData.institution?.address || 'Garhi, Madhya Pradesh • MP Board Recognized'}
                 </p>
-                <div className="inline-block mt-1 px-3 py-0.5 bg-slate-900 text-white rounded text-2xs font-bold uppercase tracking-wider">
-                  Payslip for {selectedPayslipData.payslip?.month} {selectedPayslipData.payslip?.year}
+                <div className="inline-block mt-1 px-3 py-0.5 bg-brand-800 text-white rounded text-2xs font-bold uppercase tracking-wider">
+                  Staff Payslip for {selectedPayslipData.payslip?.month} {selectedPayslipData.payslip?.year}
                 </div>
               </div>
 

@@ -3,7 +3,7 @@ import Student from '../models/Student.js';
 import AuditLog from '../models/AuditLog.js';
 
 /**
- * 1. AI CBSE Question Paper Generator
+ * 1. AI MP Board Question Paper Generator
  */
 export const generateQuestionPaper = async (req, res) => {
   try {
@@ -14,16 +14,16 @@ export const generateQuestionPaper = async (req, res) => {
       durationMinutes = 180,
       difficulty = 'Standard',
       chapters = ['Real Numbers', 'Polynomials', 'Quadratic Equations', 'Arithmetic Progressions', 'Triangles', 'Trigonometry', 'Statistics'],
-      board = 'CBSE'
+      board = 'MP Board'
     } = req.body;
 
-    const paperId = `QP-CBSE-${Date.now().toString().slice(-6)}`;
+    const paperId = `QP-MPBSE-${Date.now().toString().slice(-6)}`;
 
-    // Generate balanced CBSE blueprint
+    // Generate balanced MP Board blueprint
     const paper = {
       paperId,
       institution: 'Career Convent High School Garhi',
-      affiliation: 'MP / CBSE Affiliation # 2026/10293',
+      affiliation: 'MP Board (MPBSE) Affiliation # 2026/10293',
       board,
       subject,
       classLevel,
@@ -163,7 +163,7 @@ export const generateQuestionPaper = async (req, res) => {
 
     res.json({
       success: true,
-      message: 'AI CBSE Question Paper and Blueprint generated successfully.',
+      message: 'AI MP Board Question Paper and Blueprint generated successfully.',
       data: paper
     });
   } catch (error) {
@@ -194,7 +194,7 @@ export const generateReportCardRemarks = async (req, res) => {
       attendanceRate: Number(attendanceRate),
       pedagogicalOptions: [
         {
-          style: 'CBSE CCE Formal & Holistic',
+          style: 'MP Board Formal & Holistic',
           tone: 'Balanced & Academic',
           remark: `${studentName} has demonstrated exceptional academic maturity in ${className}, securing an outstanding ${overallGrade} grade (${percentage}%). Aarav exhibits strong conceptual mastery in ${strengths}. Daily attendance of ${attendanceRate}% reflects exemplary institutional commitment. To reach the highest tier of scholastic excellence, focused attention on ${growthAreas} is recommended.`
         },
@@ -272,17 +272,17 @@ export const diagnoseDeficit = async (req, res) => {
 };
 
 /**
- * 4. CBSE OASIS & Institutional Analytics Telemetry
+ * 4. MP Board & Institutional Analytics Telemetry
  */
 export const getOasisAnalytics = async (req, res) => {
   try {
     const oasisData = {
       schoolName: 'Career Convent High School Garhi',
       affiliationNumber: '2026/10293',
-      board: 'CBSE',
+      board: 'MP Board',
       academicSession: '2026-2027',
       complianceScore: '99.4%',
-      oasisStatus: 'LOC Form Compliant & Submitted',
+      oasisStatus: 'MPBSE High School Portal Verified',
       metrics: {
         totalEnrollment: 1024,
         boys: 532,
@@ -320,14 +320,14 @@ export const getOasisAnalytics = async (req, res) => {
         buildingSafetyCertificate: 'Verified PWD',
         cleanDrinkingWaterRO: 'Certified Lab Tested (TDS 120)',
         barrierFreeRamp: 'Available on all ground floor blocks',
-        compositeScienceLab: 'Fully Equipped CBSE Norms',
+        compositeScienceLab: 'Fully Equipped MPBSE Norms',
         computerLabCount: '3 Labs (120 Terminals, High-speed fiber)'
       }
     };
 
     res.json({
       success: true,
-      message: 'CBSE OASIS Institutional Analytics retrieved successfully.',
+      message: 'MP Board Institutional Analytics retrieved successfully.',
       data: oasisData
     });
   } catch (error) {
@@ -347,7 +347,7 @@ let counselingSessionsStore = [
     counselorName: 'Dr. Sunita Rao (School Psychologist)',
     date: '2026-11-18',
     category: 'Academic Stress & Career Guidance',
-    confidentialNotes: 'Discussion on balancing CBSE board preparation with science olympiad. Student guided on time-blocking techniques.',
+    confidentialNotes: 'Discussion on balancing MP Board exam preparation with science quiz competitions. Student guided on time-blocking techniques.',
     status: 'Completed',
     followUpDate: '2026-12-05'
   },

@@ -51,6 +51,7 @@ export const ROLE_LABELS = {
 };
 
 export const BOARDS = {
+  MPBSE: 'MP Board (MPBSE)',
   CBSE: 'CBSE',
   ICSE: 'ICSE',
   STATE_BOARD: 'State Board',
@@ -128,4 +129,7 @@ export const getCbseGrade = (percentage) => {
   const found = CBSE_GRADING_SCALE.find(g => p >= g.minMarks && p <= g.maxMarks);
   return found || CBSE_GRADING_SCALE[CBSE_GRADING_SCALE.length - 1];
 };
+
+export const MPBSE_GRADING_SCALE = CBSE_GRADING_SCALE;
+export const getMpBoardGrade = getCbseGrade;
 

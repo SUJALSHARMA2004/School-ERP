@@ -50,7 +50,7 @@ export const TimetableScheduler = () => {
 
   const [subForm, setSubForm] = useState({
     substituteTeacherName: 'Sunita Rao',
-    remarks: 'Faculty attending CBSE curriculum workshop'
+    remarks: 'Faculty attending MP Board training workshop'
   });
 
   const fetchTimetable = async () => {

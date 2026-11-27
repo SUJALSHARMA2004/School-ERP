@@ -236,7 +236,7 @@ export const StudentProfile360 = () => {
             <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
               <p className="text-2xs font-semibold text-slate-400 uppercase tracking-wider">Residential Address</p>
               <p className="text-xs font-medium text-slate-700 dark:text-slate-300 mt-1">
-                {student.address?.residential || 'Flat 402, Royal Enclave, Sector 14, New Delhi - 110001'}
+                {student.address?.residential || 'Ward No. 4, Near Bus Stand, Garhi, Madhya Pradesh - 471001'}
               </p>
             </div>
           </div>
@@ -385,7 +385,7 @@ export const StudentProfile360 = () => {
               <h4 className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
                 {academicHistory.attendancePercentage || 94}%
               </h4>
-              <p className="text-2xs text-slate-400 mt-0.5">Above mandatory CBSE 75% requirement</p>
+              <p className="text-2xs text-slate-400 mt-0.5">Above mandatory MP Board 75% requirement</p>
             </div>
             <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
               <p className="text-2xs font-semibold text-slate-400 uppercase tracking-wider">Present Days</p>
@@ -397,7 +397,7 @@ export const StudentProfile360 = () => {
             <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
               <p className="text-2xs font-semibold text-slate-400 uppercase tracking-wider">Aggregate Performance</p>
               <h4 className="text-2xl font-bold text-brand-600 dark:text-brand-400 mt-1">
-                92.8% (Grade A1)
+                92.8% (First Division with Distinction)
               </h4>
               <p className="text-2xs text-slate-400 mt-0.5">Class Rank: #2 in Section A</p>
             </div>
@@ -406,7 +406,7 @@ export const StudentProfile360 = () => {
           {/* Examination Results History */}
           <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white pb-3 border-b border-slate-100 dark:border-slate-800">
-              CBSE CCE Examination Performance History
+              MP Board Examination Performance History (MPBSE)
             </h3>
 
             <div className="space-y-3">

@@ -258,10 +258,10 @@ export const getFeeReceipt = async (req, res, next) => {
           rollNumber: '101'
         },
         institution: {
-          name: 'Delhi Public International School',
-          affiliationNumber: 'CBSE/AFF/2026/10293',
-          address: 'Sector 14, Institutional Area, New Delhi - 110001',
-          phone: '+91 11 4982 0000',
+          name: 'Career Convent High School Garhi',
+          affiliationNumber: 'MPBSE/AFF/2026/10293',
+          address: 'Main Campus, Garhi, Dist. Chhatarpur, Madhya Pradesh - 471001',
+          phone: '+91 7682 245000',
           seal: 'OFFICIAL ACCOUNTS SEAL'
         }
       }

@@ -234,7 +234,7 @@ export const saveMarksEntry = async (req, res, next) => {
 
     res.json({
       success: true,
-      message: `Successfully calculated and recorded CBSE marks for ${savedRecords.length} students.`,
+      message: `Successfully calculated and recorded marks for ${savedRecords.length} students.`,
       count: savedRecords.length,
       data: savedRecords
     });
@@ -277,7 +277,7 @@ export const generateStudentReportCard = async (req, res, next) => {
     const overallGradeInfo = getCbseGrade(overallPct);
 
     // QR Verification Code
-    const qrCode = `DPIS:CBSE:RC:2026:${student.admissionNumber}:${overallGradeInfo.grade}:${overallPct}%`;
+    const qrCode = `CCHS:MPBSE:RC:2026:${student.admissionNumber}:${overallGradeInfo.grade}:${overallPct}%`;
 
     let reportCard = await ReportCard.findOne({
       schoolId: req.schoolId,
@@ -326,7 +326,7 @@ export const generateStudentReportCard = async (req, res, next) => {
 
     res.json({
       success: true,
-      message: 'Official CBSE CCE Report Card generated successfully.',
+      message: 'Official MP Board Report Card generated successfully.',
       data: reportCard
     });
   } catch (error) {
@@ -383,7 +383,7 @@ export const getStudentReportCard = async (req, res, next) => {
         },
         teacherRemarks: 'Exemplary problem-solving skill and active classroom leadership.',
         principalRemarks: 'Commendable discipline and high academic rank.',
-        qrVerificationCode: `DPIS:CBSE:RC:2026:${student.admissionNumber}:A1:92.4%`
+        qrVerificationCode: `CCHS:MPBSE:RC:2026:${student.admissionNumber}:A1:92.4%`
       });
     }
 

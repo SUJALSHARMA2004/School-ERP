@@ -140,18 +140,25 @@ export const DigitalLMS = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-emerald-950/70 via-slate-900 to-indigo-950/50 p-6 rounded-2xl border border-emerald-800/40 shadow-xl">
-        <div>
-          <div className="flex items-center space-x-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-1">
-            <BookOpen className="w-4 h-4" />
-            <span>Digital Learning Management System</span>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm">
+        <div className="flex items-center space-x-3.5">
+          <img
+            src="/assets/school-logo.png"
+            alt="School Logo"
+            className="w-12 h-12 object-contain rounded-2xl bg-white p-1 border border-slate-200 shadow-xs flex-shrink-0"
+          />
+          <div>
+            <div className="flex items-center space-x-2 text-brand-700 text-xs font-bold uppercase tracking-wider mb-0.5">
+              <BookOpen className="w-4 h-4" />
+              <span>MP Board (MPBSE) Digital LMS</span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              Digital Homework, Submissions & Study Vault
+            </h1>
+            <p className="text-xs text-slate-500 mt-0.5 font-medium">
+              Career Convent High School Garhi • Online homework assignments, student submissions, evaluation rubrics, and MP Board syllabus resources.
+            </p>
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">
-            Digital Homework, Submissions & Study Vault
-          </h1>
-          <p className="text-sm text-slate-300 mt-1">
-            Online homework assignment, student solution submissions, teacher evaluation with rubrics, and CBSE syllabus study notes.
-          </p>
         </div>
 
         <div className="flex items-center gap-3">
@@ -160,7 +167,7 @@ export const DigitalLMS = () => {
             icon={PlusCircle}
             onClick={() => setShowCreateModal(true)}
             size="sm"
-            className="bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-600/30"
+            className="shadow-sm font-bold text-xs"
           >
             Assign New Homework
           </Button>
@@ -206,7 +213,7 @@ export const DigitalLMS = () => {
           }`}
         >
           <FileText className="w-4 h-4" />
-          <span>CBSE Syllabus Study Materials & NCERT Vault</span>
+          <span>MP Board Syllabus Study Materials & State Textbooks</span>
         </button>
       </div>
 
@@ -321,7 +328,7 @@ export const DigitalLMS = () => {
         </div>
       )}
 
-      {/* CBSE Study Materials Tab */}
+      {/* MP Board Study Materials Tab */}
       {activeTab === 'notes' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
@@ -338,11 +345,11 @@ export const DigitalLMS = () => {
                 <span className="text-2xs text-slate-400 font-mono">{note.pages}</span>
               </div>
               <h4 className="text-sm font-bold text-white line-clamp-2">{note.title}</h4>
-              <p className="text-xs text-slate-400">Verified CBSE curriculum revision material prepared by Senior PGT Faculty.</p>
+              <p className="text-xs text-slate-400">Verified MP Board (MPBSE) / NCERT curriculum revision material prepared by Senior Faculty.</p>
               <div className="pt-3 border-t border-slate-800 flex justify-between items-center text-xs">
                 <span className="text-2xs text-slate-500">{note.downloads} Student Downloads</span>
                 <button
-                  onClick={() => alert(`Downloading verified CBSE NCERT syllabus material: ${note.title}`)}
+                  onClick={() => alert(`Downloading verified MP Board (MPBSE) syllabus material: ${note.title}`)}
                   className="px-2.5 py-1 rounded-lg bg-purple-600/20 text-purple-300 hover:bg-purple-600 hover:text-white transition-colors flex items-center space-x-1 text-2xs font-semibold"
                 >
                   <Download className="w-3 h-3" />

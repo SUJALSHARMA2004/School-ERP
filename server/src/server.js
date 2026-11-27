@@ -1,12 +1,19 @@
 import dotenv from 'dotenv';
 import http from 'http';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import app from './app.js';
 import { connectDB } from './config/db.js';
 import { seedDatabase } from './seeders/seed.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Load environment variables from server/.env or root .env
+dotenv.config({ path: path.join(__dirname, '../.env') });
 dotenv.config();
 
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 5002;
 
 const startServer = async () => {
   try {

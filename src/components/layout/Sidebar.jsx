@@ -82,7 +82,7 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
         { name: 'Student Attendance', path: '/attendance', icon: CalendarCheck, badge: 'Live' },
         { name: 'Staff Daily Attendance', path: '/attendance/staff', icon: CheckCircle2 },
         { name: 'Examinations List', path: '/examinations', icon: Award },
-        { name: 'CBSE Marks Entry', path: '/examinations/marks-entry', icon: ClipboardList, badge: '9-Pt' },
+        { name: 'MP Board Marks Entry', path: '/examinations/marks-entry', icon: ClipboardList, badge: 'MPBSE' },
         { name: 'Report Card Generator', path: '/examinations/report-card', icon: FileText },
         { name: 'Class Timetable', path: '/timetable', icon: Calendar, badge: 'Matrix' },
         { name: 'Digital LMS & Homework', path: '/lms', icon: BookOpen },
@@ -113,7 +113,7 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
       title: 'AI & ANALYTICS',
       items: [
         { name: 'AI Academic Assistant', path: '/ai-assistant', icon: Sparkles, badge: 'AI' },
-        { name: 'CBSE OASIS Analytics', path: '/analytics', icon: BarChart3 },
+        { name: 'MP Board Shiksha Portal', path: '/analytics', icon: BarChart3 },
       ]
     },
     {
@@ -141,20 +141,22 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
         isOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
       }`}
     >
-      {/* Brand & School Crest Header */}
+      {/* Brand & Official School Crest Header */}
       <div className="p-3.5 border-b border-slate-200/80 bg-slate-50/70 flex items-center justify-between">
         <div className="flex items-center space-x-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-700 via-indigo-600 to-brand-800 flex items-center justify-center text-white font-black text-sm shadow-md shadow-brand-700/20 flex-shrink-0 ring-2 ring-white">
-            CC
-          </div>
+          <img
+            src="/assets/school-logo.png"
+            alt="Career Convent High School Logo"
+            className="w-10 h-10 object-contain rounded-xl bg-white shadow-xs p-0.5 border border-slate-200 flex-shrink-0"
+          />
           <div className="flex-1 min-w-0">
             <h2 className="text-xs font-bold text-slate-900 truncate tracking-tight">
               {user?.schoolName || 'Career Convent High School'}
             </h2>
             <div className="flex items-center space-x-1.5 mt-0.5">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              <span className="text-3xs uppercase tracking-wider text-slate-500 font-semibold truncate">
-                Garhi • MP # 2026/10293
+              <span className="text-3xs uppercase tracking-wider text-slate-500 font-bold truncate">
+                Garhi • MP Board (MPBSE)
               </span>
             </div>
           </div>

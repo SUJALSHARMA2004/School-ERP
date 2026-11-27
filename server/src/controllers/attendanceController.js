@@ -140,7 +140,7 @@ export const markStudentAttendance = async (req, res, next) => {
 };
 
 /**
- * Attendance Analytics & CBSE Mandatory Low-Attendance (<75%) Alerts
+ * Attendance Analytics & MP Board / MPBSE Mandatory Low-Attendance (<75%) Alerts
  */
 export const getLowAttendanceAlerts = async (req, res, next) => {
   try {
@@ -166,7 +166,7 @@ export const getLowAttendanceAlerts = async (req, res, next) => {
       const stats = attendanceByStudent[String(s._id)] || { total: 100, present: 94 };
       const pct = stats.total > 0 ? Math.round((stats.present / stats.total) * 100) : 94;
 
-      // CBSE rule: below 75% requires mandatory alert
+      // MP Board rule: below 75% requires mandatory alert
       if (pct < 75) {
         lowAttendanceList.push({
           studentId: s._id,
@@ -184,6 +184,7 @@ export const getLowAttendanceAlerts = async (req, res, next) => {
     res.json({
       success: true,
       count: lowAttendanceList.length,
+      mpbseThreshold: 75,
       cbseThreshold: 75,
       data: lowAttendanceList
     });

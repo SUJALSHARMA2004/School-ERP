@@ -145,18 +145,25 @@ export const ParentDashboard = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner with Multi-Child Switcher */}
-      <div className="p-6 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-slate-800 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center space-x-2">
-            <Badge variant="primary" size="xs">Parent & Guardian 360°</Badge>
-            <span className="text-2xs text-slate-400">Delhi Public International School</span>
+      <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-center space-x-3.5">
+          <img
+            src="/assets/school-logo.png"
+            alt="Career Convent Logo"
+            className="w-12 h-12 object-contain rounded-2xl bg-white p-1 border border-slate-200 shadow-xs flex-shrink-0"
+          />
+          <div>
+            <div className="flex items-center space-x-2">
+              <Badge variant="primary" size="xs">Parent & Guardian Portal</Badge>
+              <span className="text-2xs text-slate-500 font-semibold">Career Convent High School Garhi</span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-1 tracking-tight">
+              Welcome, {parent.fatherName || 'Parent / Guardian'}
+            </h1>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Career Convent High School Garhi • Real-time academic tracking, attendance, and online fee payments
+            </p>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold mt-1 tracking-tight">
-            Welcome, {parent.fatherName || 'Parent / Guardian'}
-          </h1>
-          <p className="text-xs text-slate-300 mt-0.5">
-            Monitor real-time academic growth, daily attendance registers, fee payments, and school circulars
-          </p>
         </div>
 
         {/* Multi-Child Selector Buttons */}
@@ -200,7 +207,7 @@ export const ParentDashboard = () => {
           </div>
 
           <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-            <p className="text-2xs font-semibold text-slate-400 uppercase tracking-wider">CBSE CCE Standing</p>
+            <p className="text-2xs font-semibold text-slate-400 uppercase tracking-wider">MP Board Standing</p>
             <h4 className="text-xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">
               {activeChild.rank || '2nd in Class'}
             </h4>

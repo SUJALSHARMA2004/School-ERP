@@ -143,19 +143,26 @@ export const Dashboard = () => {
     <div className="space-y-6">
       {/* Top Banner: School Welcome & Quick Controls */}
       <div className="flex flex-col md:flex-row md:items-center justify-between p-6 rounded-3xl bg-gradient-to-r from-brand-700 via-indigo-700 to-brand-800 text-white shadow-lg shadow-brand-700/15 border border-brand-600/60">
-        <div>
-          <div className="flex items-center space-x-2">
-            <span className="px-2.5 py-0.5 rounded-full text-2xs font-bold uppercase tracking-wider bg-white/20 text-white border border-white/30">
-              MP / CBSE Affiliation # 2026/10293
-            </span>
-            <span className="text-2xs text-brand-100">Academic Year 2026-27</span>
+        <div className="flex items-center space-x-4">
+          <img
+            src="/assets/school-logo.png"
+            alt="Career Convent High School Garhi Logo"
+            className="w-16 h-16 sm:w-20 sm:h-20 object-contain rounded-2xl bg-white p-1.5 shadow-md flex-shrink-0"
+          />
+          <div>
+            <div className="flex items-center space-x-2">
+              <span className="px-2.5 py-0.5 rounded-full text-2xs font-extrabold uppercase tracking-wider bg-white/20 text-white border border-white/30">
+                MP Board (MPBSE) Recognized
+              </span>
+              <span className="text-2xs text-brand-100 font-semibold">Session 2026-27</span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black mt-1 tracking-tight">
+              Career Convent High School Garhi
+            </h1>
+            <p className="text-xs text-brand-100 mt-0.5 font-medium">
+              Institutional Command Center • High School Education (MP Board)
+            </p>
           </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold mt-1 tracking-tight">
-            Career Convent High School Garhi
-          </h1>
-          <p className="text-xs text-brand-100 mt-0.5 font-medium">
-            Master Console & Institutional Command Center (Multi-Campus Operations)
-          </p>
         </div>
 
         <div className="mt-4 md:mt-0 flex items-center space-x-2.5">
@@ -245,25 +252,72 @@ export const Dashboard = () => {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-2xs font-semibold text-slate-400 uppercase tracking-wider">Active Examination</p>
-            <h4 className="text-xl font-bold text-slate-900 dark:text-white mt-0.5">Mid-Term 2026</h4>
-            <p className="text-2xs text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">CBSE CCE Format</p>
+            <h4 className="text-xl font-bold text-slate-900 mt-0.5">Half-Yearly 2026</h4>
+            <p className="text-2xs text-emerald-600 font-medium mt-0.5">MP Board Format (MPBSE)</p>
           </div>
-          <div className="p-2.5 rounded-xl bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400">
+          <div className="p-2.5 rounded-xl bg-purple-50 text-purple-600">
             <Award className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-2xs font-semibold text-slate-400 uppercase tracking-wider">Security & Audit</p>
-            <h4 className="text-xl font-bold text-slate-900 dark:text-white mt-0.5">100% Compliant</h4>
-            <p className="text-2xs text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">RBAC & Data Encrypted</p>
+            <h4 className="text-xl font-bold text-slate-900 mt-0.5">100% Compliant</h4>
+            <p className="text-2xs text-emerald-600 font-medium mt-0.5">RBAC & Data Encrypted</p>
           </div>
-          <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400">
+          <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600">
             <ShieldAlert className="w-5 h-5" />
+          </div>
+        </div>
+      </div>
+
+      {/* Campus Life & Institutional Visuals Showcase */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="relative rounded-3xl overflow-hidden shadow-sm border border-slate-200 group h-52">
+          <img
+            src="/assets/faculty-stage.jpg"
+            alt="Career Convent High School Faculty & Staff Stage"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent flex flex-col justify-end p-5 text-white">
+            <div className="flex items-center space-x-2">
+              <span className="text-3xs font-extrabold uppercase tracking-wider bg-brand-600 text-white px-2.5 py-0.5 rounded-full">
+                Republic Day 2026
+              </span>
+              <span className="text-3xs text-slate-200 font-medium">Main Stage Celebration</span>
+            </div>
+            <h3 className="text-base font-extrabold mt-1">
+              Faculty & Management Team — Career Convent High School Garhi
+            </h3>
+            <p className="text-2xs text-slate-300">
+              Honouring institutional excellence and commitment to MP Board secondary education.
+            </p>
+          </div>
+        </div>
+
+        <div className="relative rounded-3xl overflow-hidden shadow-sm border border-slate-200 group h-52">
+          <img
+            src="/assets/students-circle.jpg"
+            alt="Students Circle on Campus Lawn"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent flex flex-col justify-end p-5 text-white">
+            <div className="flex items-center space-x-2">
+              <span className="text-3xs font-extrabold uppercase tracking-wider bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">
+                Vibrant Campus
+              </span>
+              <span className="text-3xs text-slate-200 font-medium">Garhi Campus Grounds</span>
+            </div>
+            <h3 className="text-base font-extrabold mt-1">
+              Enthusiastic Student Life & Co-Curricular Learning
+            </h3>
+            <p className="text-2xs text-slate-300">
+              Fostering creativity, unity, and holistic development in school uniform.
+            </p>
           </div>
         </div>
       </div>
@@ -385,7 +439,7 @@ export const Dashboard = () => {
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Campus Branches Telemetry
               </h3>
-              <p className="text-xs text-slate-400">Isolated multi-tenant branches under DPIS Trust</p>
+              <p className="text-xs text-slate-400">Institutional campus branches under Career Convent Educational Trust</p>
             </div>
             <Badge variant="primary" size="sm">
               Multi-Branch Active
@@ -446,7 +500,7 @@ export const Dashboard = () => {
             {[
               { key: 'admissions', label: 'Admissions CRM' },
               { key: 'attendance', label: 'Attendance (QR/Bio)' },
-              { key: 'examinations', label: 'Exams & CBSE CCE' },
+              { key: 'examinations', label: 'Exams & MP Board' },
               { key: 'fees', label: 'Fees & Invoicing' },
               { key: 'lms', label: 'LMS & Digital Homework' },
               { key: 'transport', label: 'Fleet & GPS Bus' },

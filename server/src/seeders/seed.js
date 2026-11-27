@@ -27,23 +27,23 @@ export const seedDatabase = async () => {
     let school = await School.findOne({});
     if (!school) {
       school = await School.create({
-        name: 'Delhi Public International School',
-        code: 'DPIS-MAIN',
-        board: BOARDS.CBSE,
-        affiliationNumber: 'CBSE/AFF/2026/10293',
-        logoUrl: '/assets/school-logo.svg',
+        name: 'Career Convent High School Garhi',
+        code: 'CCHS-GARHI',
+        board: BOARDS.MPBSE,
+        affiliationNumber: '2026/10293',
+        logoUrl: '/assets/school-logo.png',
         sealUrl: '/assets/school-seal.png',
         address: {
-          street: 'Sector 14, Institutional Area',
-          city: 'New Delhi',
-          state: 'Delhi',
-          pincode: '110001',
+          street: 'Main Road, Garhi',
+          city: 'Garhi',
+          state: 'Madhya Pradesh',
+          pincode: '471515',
           country: 'India'
         },
         contact: {
-          phone: '+91 11 4982 0000',
-          email: 'info@delhipublic.edu.in',
-          website: 'https://delhipublic.edu.in'
+          phone: '+91 99000 11223',
+          email: 'careerconventgarhi@gmail.com',
+          website: 'https://careerconventgarhi.in'
         },
         currency: 'INR',
         currencySymbol: '₹',
@@ -77,25 +77,25 @@ export const seedDatabase = async () => {
     if (!mainBranch) {
       mainBranch = await Branch.create({
         schoolId: school._id,
-        branchName: 'Main Campus (Sector 14)',
-        branchCode: 'DPIS-DEL-01',
-        address: 'Sector 14, Institutional Area, New Delhi',
-        phone: '+91 11 4982 0001',
-        email: 'main@delhipublic.edu.in',
+        branchName: 'Main Campus (Garhi)',
+        branchCode: 'CCHS-GARHI-01',
+        address: 'Main Campus, Garhi, Madhya Pradesh',
+        phone: '+91 7682 245001',
+        email: 'info@careerconvent.edu.in',
         isMainBranch: true,
         status: 'active'
       });
     }
 
-    let southBranch = await Branch.findOne({ branchCode: 'DPIS-GUR-02' });
+    let southBranch = await Branch.findOne({ branchCode: 'CCHS-GARHI-02' });
     if (!southBranch) {
       southBranch = await Branch.create({
         schoolId: school._id,
-        branchName: 'South City Campus (Gurugram)',
-        branchCode: 'DPIS-GUR-02',
-        address: 'South City II, Golf Course Ext., Gurugram, Haryana',
-        phone: '+91 124 4982 0002',
-        email: 'gurugram@delhipublic.edu.in',
+        branchName: 'Garhi City Wing',
+        branchCode: 'CCHS-GARHI-02',
+        address: 'Near Old Bus Stand, Garhi, Madhya Pradesh',
+        phone: '+91 7682 245002',
+        email: 'wing@careerconvent.edu.in',
         isMainBranch: false,
         status: 'active'
       });
@@ -320,8 +320,8 @@ export const seedDatabase = async () => {
       {
         schoolId: school._id,
         branchId: mainBranch._id,
-        title: 'CBSE Board Examination Registration 2026-27',
-        content: 'Registration for Class 10 & 12 Board Examinations has commenced. Please verify LOC details.',
+        title: 'MP Board High School Examination Registration 2026-27',
+        content: 'Registration for Class 10 MPBSE High School Board Examinations has commenced on Shiksha Portal. Please verify student details.',
         targetAudience: 'All',
         priority: 'Urgent',
         publishDate: new Date().toISOString()
@@ -330,7 +330,7 @@ export const seedDatabase = async () => {
         schoolId: school._id,
         branchId: mainBranch._id,
         title: 'Inter-School Science & AI Exhibition',
-        content: 'DPIS invites student innovators for the National Science & Robotics Challenge next Friday.',
+        content: 'Career Convent High School Garhi invites student innovators for the District Science & Robotics Challenge next Friday.',
         targetAudience: 'Students',
         priority: 'High',
         publishDate: new Date().toISOString()
@@ -346,7 +346,7 @@ export const seedDatabase = async () => {
       action: 'INITIALIZE',
       module: 'SYSTEM',
       targetEntity: 'Enterprise ERP Setup',
-      description: 'System successfully provisioned with CBSE board curriculum and master admin profiles.'
+      description: 'System successfully provisioned with MP Board (MPBSE) curriculum and master admin profiles.'
     });
 
     console.log('[Seeder] Database seeding completed successfully.');

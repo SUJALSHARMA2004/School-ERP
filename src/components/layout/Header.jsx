@@ -34,7 +34,7 @@ export const Header = ({ onMenuClick }) => {
   };
 
   const notifications = [
-    { id: 1, title: 'CBSE LOC Verification Pending for Class 10-A', time: '10m ago', unread: true },
+    { id: 1, title: 'MP Board High School Form Verification Pending for Class 10-A', time: '10m ago', unread: true },
     { id: 2, title: 'Quarterly Tuition Fees: 42 invoices settled today', time: '1h ago', unread: true },
     { id: 3, title: 'Faculty Attendance: 96.5% daily check-in verified', time: '3h ago', unread: false }
   ];

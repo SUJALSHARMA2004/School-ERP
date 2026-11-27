@@ -220,8 +220,8 @@ export const getStudentDashboard = async (req, res, next) => {
 
     // Digital ID Card representation
     const digitalIdCard = {
-      schoolName: 'Delhi Public International School',
-      affiliationNumber: 'CBSE/AFF/2026/10293',
+      schoolName: 'Career Convent High School Garhi',
+      affiliationNumber: '2026/10293',
       studentName: `${student.firstName} ${student.lastName}`,
       admissionNumber: student.admissionNumber,
       rollNumber: student.rollNumber,
@@ -230,7 +230,7 @@ export const getStudentDashboard = async (req, res, next) => {
       dob: student.dob,
       bloodGroup: student.bloodGroup || 'B+',
       emergencyContact: student.emergencyContact?.phone || '+91 98765 43210',
-      qrCodeData: `DPIS-STU:${student.admissionNumber}:${student.firstName}`
+      qrCodeData: `CCHS-STU:${student.admissionNumber}:${student.firstName}`
     };
 
     res.json({

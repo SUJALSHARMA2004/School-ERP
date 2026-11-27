@@ -51,7 +51,7 @@ const runPhase7Test = async () => {
     if (!qpRes.success || !qpRes.data.paperId) {
       throw new Error('Failed to generate AI Question Paper');
     }
-    console.log(`✓ AI CBSE Question Paper generated: ${qpRes.data.paperId} (${qpRes.data.sections.length} sections, Total Marks: ${qpRes.data.totalMarks})`);
+    console.log(`✓ AI MP Board Question Paper generated: ${qpRes.data.paperId} (${qpRes.data.sections.length} sections, Total Marks: ${qpRes.data.totalMarks})`);
 
     // 3. Test AI Report Card Remarks Generator
     const remarksRes = await fetch(`${baseUrl}/api/ai/generate-remarks`, {
@@ -103,7 +103,7 @@ const runPhase7Test = async () => {
     if (!oasisRes.success || oasisRes.data.metrics.totalEnrollment !== 1024) {
       throw new Error('Failed to retrieve CBSE OASIS telemetry');
     }
-    console.log(`✓ CBSE OASIS Analytics retrieved: ${oasisRes.data.schoolName} (PTR: ${oasisRes.data.metrics.teacherPupilRatio}, Compliance: ${oasisRes.data.complianceScore})`);
+    console.log(`✓ MP Board Institutional Analytics retrieved: ${oasisRes.data.schoolName} (PTR: ${oasisRes.data.metrics.teacherPupilRatio}, Compliance: ${oasisRes.data.complianceScore})`);
 
     // 6. Test Confidential Counseling Logs & Booking
     const listCounseling = await fetch(`${baseUrl}/api/counseling/counseling-sessions`, {

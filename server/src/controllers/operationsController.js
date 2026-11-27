@@ -94,7 +94,7 @@ export const getLibraryBooks = async (req, res, next) => {
     if (books.length === 0) {
       const defaultBooks = [
         { title: 'Concepts of Physics (Vol 1 & 2)', author: 'Dr. H.C. Verma', isbn: '978-8177091878', category: 'Science & Physics', shelfRackNumber: 'Rack B-14', totalCopies: 15, availableCopies: 12, barcode: 'LIB-PHY-01042' },
-        { title: 'Mathematics for Class 10 (CBSE)', author: 'R.D. Sharma', isbn: '978-9391065421', category: 'Mathematics', shelfRackNumber: 'Rack A-08', totalCopies: 20, availableCopies: 18, barcode: 'LIB-MTH-02019' },
+        { title: 'Mathematics for Class 10 (MP Board / NCERT)', author: 'R.D. Sharma', isbn: '978-9391065421', category: 'Mathematics', shelfRackNumber: 'Rack A-08', totalCopies: 20, availableCopies: 18, barcode: 'LIB-MTH-02019' },
         { title: 'NCERT Exemplar Problems in Chemistry', author: 'NCERT Editorial Board', isbn: '978-8174509812', category: 'Chemistry', shelfRackNumber: 'Rack B-19', totalCopies: 12, availableCopies: 10, barcode: 'LIB-CHM-03011' },
         { title: 'India: The Ancient Past', author: 'R.S. Sharma', isbn: '978-0195687859', category: 'History & Social Science', shelfRackNumber: 'Rack C-02', totalCopies: 10, availableCopies: 8, barcode: 'LIB-HIS-04022' },
         { title: 'The Oxford Guide to English Grammar', author: 'John Eastwood', isbn: '978-0194313512', category: 'English Literature', shelfRackNumber: 'Rack D-05', totalCopies: 14, availableCopies: 11, barcode: 'LIB-ENG-05018' }

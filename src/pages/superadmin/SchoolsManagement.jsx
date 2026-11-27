@@ -37,11 +37,11 @@ export const SchoolsManagement = () => {
   });
 
   const [schoolForm, setSchoolForm] = useState({
-    name: '',
-    board: 'CBSE',
-    affiliationNumber: '',
-    address: { street: '', city: '', state: '', pincode: '', country: 'India' },
-    contact: { phone: '', email: '', website: '' }
+    name: 'Career Convent High School Garhi',
+    board: 'MPBSE',
+    affiliationNumber: '2026/10293',
+    address: { street: 'Garhi', city: 'Garhi', state: 'Madhya Pradesh', pincode: '471515', country: 'India' },
+    contact: { phone: '+91 99000 11223', email: 'careerconventgarhi@gmail.com', website: '' }
   });
 
   const fetchData = async () => {
@@ -57,9 +57,9 @@ export const SchoolsManagement = () => {
         if (schoolsRes.data.data.length > 0) {
           setActiveSchool(schoolsRes.data.data[0]);
           setSchoolForm({
-            name: schoolsRes.data.data[0].name,
-            board: schoolsRes.data.data[0].board || 'CBSE',
-            affiliationNumber: schoolsRes.data.data[0].affiliationNumber || '',
+            name: schoolsRes.data.data[0].name || 'Career Convent High School Garhi',
+            board: 'MPBSE',
+            affiliationNumber: schoolsRes.data.data[0].affiliationNumber || '2026/10293',
             address: schoolsRes.data.data[0].address || {},
             contact: schoolsRes.data.data[0].contact || {}
           });
@@ -131,18 +131,25 @@ export const SchoolsManagement = () => {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <div>
-          <div className="flex items-center space-x-2">
-            <Badge variant="primary" size="xs">Multi-School Architecture</Badge>
-            <span className="text-2xs text-slate-400">CBSE / ICSE / State Board</span>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+        <div className="flex items-center space-x-3.5">
+          <img
+            src="/assets/school-logo.png"
+            alt="School Crest"
+            className="w-12 h-12 object-contain rounded-2xl bg-white p-1 border border-slate-200 shadow-xs flex-shrink-0"
+          />
+          <div>
+            <div className="flex items-center space-x-2">
+              <Badge variant="primary" size="xs">MP Board Institution</Badge>
+              <span className="text-2xs text-slate-500 font-semibold">Madhya Pradesh Board of Secondary Education</span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-1 tracking-tight">
+              Institutional Settings & Campus Branches
+            </h1>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Career Convent High School Garhi • Profile, MP Board registration, and campus branches
+            </p>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1 tracking-tight">
-            Institutional Settings & Campus Branches
-          </h1>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Configure school profile, official board affiliation, and multi-campus branches
-          </p>
         </div>
 
         <div className="flex items-center space-x-2.5">
@@ -288,7 +295,7 @@ export const SchoolsManagement = () => {
                   <CheckCircle2 className="w-3 h-3 mr-1" />
                   Active Operational Campus
                 </span>
-                <span className="text-slate-400 font-medium">Class 6 - 12 (CBSE)</span>
+                <span className="text-slate-500 font-semibold">Class 1 - 10 (MP Board)</span>
               </div>
             </div>
           ))}
@@ -326,7 +333,7 @@ export const SchoolsManagement = () => {
                 required
                 value={branchForm.branchCode}
                 onChange={(e) => setBranchForm({ ...branchForm, branchCode: e.target.value.toUpperCase() })}
-                placeholder="DPIS-NOI-03"
+                placeholder="CCHS-GARHI-03"
                 className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500 font-mono"
               />
             </div>
@@ -365,7 +372,7 @@ export const SchoolsManagement = () => {
               type="email"
               value={branchForm.email}
               onChange={(e) => setBranchForm({ ...branchForm, email: e.target.value })}
-              placeholder="noida@delhipublic.edu.in"
+              placeholder="garhi@careerconvent.edu.in"
               className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
             />
           </div>
@@ -424,9 +431,8 @@ export const SchoolsManagement = () => {
                 onChange={(e) => setSchoolForm({ ...schoolForm, board: e.target.value })}
                 className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
               >
-                <option value="CBSE">CBSE (Central Board of Secondary Education)</option>
-                <option value="ICSE">ICSE (CISCE Board)</option>
-                <option value="State Board">State Board</option>
+                <option value="MPBSE">MP Board (Madhya Pradesh Board of Secondary Education)</option>
+                <option value="State Board">Other State Board</option>
                 <option value="IB">International Baccalaureate (IB)</option>
               </select>
             </div>

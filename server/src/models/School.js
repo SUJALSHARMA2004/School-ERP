@@ -2,27 +2,27 @@ import { registerModel } from '../config/db.js';
 import { BOARDS } from '../config/constants.js';
 
 const defaultSchema = {
-  name: 'Delhi Public International School',
-  code: 'DPIS-MAIN',
-  board: BOARDS.CBSE,
-  affiliationNumber: 'CBSE/AFF/2026/10293',
-  logoUrl: '/assets/school-logo.svg',
+  name: 'Career Convent High School Garhi',
+  code: 'CCHS-GARHI',
+  board: BOARDS.MPBSE,
+  affiliationNumber: '2026/10293',
+  logoUrl: '/assets/school-logo.png',
   sealUrl: '/assets/school-seal.png',
   address: {
-    street: 'Sector 14, Institutional Area',
-    city: 'New Delhi',
-    state: 'Delhi',
-    pincode: '110001',
+    street: 'Main Road, Garhi',
+    city: 'Garhi',
+    state: 'Madhya Pradesh',
+    pincode: '471515',
     country: 'India'
   },
   contact: {
-    phone: '+91 11 4982 0000',
-    email: 'info@delhipublic.edu.in',
-    website: 'https://delhipublic.edu.in'
+    phone: '+91 99000 11223',
+    email: 'careerconventgarhi@gmail.com',
+    website: 'https://careerconventgarhi.in'
   },
   currency: 'INR',
   currencySymbol: '₹',
-  academicYearStartMonth: 4, // April for CBSE/ICSE
+  academicYearStartMonth: 4, // April for MP Board
   settings: {
     allowOnlineFeePayment: true,
     sendWhatsappAlerts: true,

@@ -283,7 +283,7 @@ export const getDatabaseStats = async (req, res, next) => {
     res.json({
       success: true,
       data: {
-        engine: 'Enterprise Document Storage (CBSE / ICSE Compliant)',
+        engine: 'Enterprise Document Storage (MP Board / State Board Compliant)',
         status: 'Healthy',
         lastBackupAt: new Date(Date.now() - 3600000 * 4).toISOString(),
         collections: [

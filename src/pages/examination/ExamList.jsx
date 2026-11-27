@@ -115,18 +115,25 @@ export const ExamList = () => {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <div>
-          <div className="flex items-center space-x-2">
-            <Badge variant="primary" size="xs">Examination Controller</Badge>
-            <span className="text-2xs text-slate-400">CBSE CCE 9-Point Grading Matrix</span>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+        <div className="flex items-center space-x-3.5">
+          <img
+            src="/assets/school-logo.png"
+            alt="School Crest"
+            className="w-12 h-12 object-contain rounded-2xl bg-white p-1 border border-slate-200 shadow-xs flex-shrink-0"
+          />
+          <div>
+            <div className="flex items-center space-x-2">
+              <Badge variant="primary" size="xs">MP Board Examinations</Badge>
+              <span className="text-2xs text-slate-500 font-semibold">MPBSE Evaluation Pattern</span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-1 tracking-tight">
+              Examinations & Assessment Schedules
+            </h1>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Career Convent High School Garhi • Configure Trimasik, Ardhvarshik, Pre-Board, and Annual MP Board Examinations
+            </p>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1 tracking-tight">
-            Examinations & Assessment Schedules
-          </h1>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Configure Unit Tests, Half-Yearly and Annual CBSE Examinations, datesheets, and marks verification
-          </p>
         </div>
 
         <div className="flex items-center space-x-2.5">
@@ -239,7 +246,7 @@ export const ExamList = () => {
               required
               value={examForm.examName}
               onChange={(e) => setExamForm({ ...examForm, examName: e.target.value })}
-              placeholder="e.g. CBSE Half-Yearly Examination 2026-27"
+              placeholder="e.g. MP Board Half-Yearly Examination 2026-27"
               className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
             />
           </div>
@@ -254,10 +261,10 @@ export const ExamList = () => {
                 onChange={(e) => setExamForm({ ...examForm, examType: e.target.value })}
                 className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
               >
-                <option value="Unit_Test">Periodic Assessment / Unit Test</option>
-                <option value="Half_Yearly">Half-Yearly Examination (Term 1)</option>
-                <option value="Pre_Board">Pre-Board Examination</option>
-                <option value="Annual">Annual CBSE Board Exam</option>
+                <option value="Unit_Test">Trimasik / Unit Test (त्रैमासिक)</option>
+                <option value="Half_Yearly">Half-Yearly Examination (अर्धवार्षिक)</option>
+                <option value="Pre_Board">Pre-Board Examination (प्री-बोर्ड)</option>
+                <option value="Annual">Annual MP Board Exam (वार्षिक परीक्षा)</option>
               </select>
             </div>
             <div>
@@ -269,8 +276,8 @@ export const ExamList = () => {
                 onChange={(e) => setExamForm({ ...examForm, gradingSystem: e.target.value })}
                 className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
               >
-                <option value="CBSE_CCE">CBSE 9-Point Scale (A1 to E2)</option>
-                <option value="ICSE_Percent">ICSE Percentage & Marks</option>
+                <option value="MPBSE_Standard">MP Board Standard (A1 to E2 & Division)</option>
+                <option value="Percentage">Percentage & Division</option>
                 <option value="GPA_10">10-Point GPA Scale</option>
               </select>
             </div>

@@ -1,23 +1,23 @@
 {
   "schools": [
     {
-      "name": "Delhi Public International School",
-      "code": "DPIS-MAIN",
-      "board": "CBSE",
-      "affiliationNumber": "CBSE/AFF/2026/10293",
-      "logoUrl": "/assets/school-logo.svg",
+      "name": "Career Convent High School Garhi",
+      "code": "CCHS-MAIN",
+      "board": "MP Board (MPBSE)",
+      "affiliationNumber": "2026/10293",
+      "logoUrl": "/assets/school-logo.png",
       "sealUrl": "/assets/school-seal.png",
       "address": {
-        "street": "Sector 14, Institutional Area",
-        "city": "New Delhi",
-        "state": "Delhi",
-        "pincode": "110001",
+        "street": "Main Road, Garhi",
+        "city": "Garhi",
+        "state": "Madhya Pradesh",
+        "pincode": "471515",
         "country": "India"
       },
       "contact": {
-        "phone": "+91 11 4982 0000",
-        "email": "info@delhipublic.edu.in",
-        "website": "https://delhipublic.edu.in"
+        "phone": "+91 99000 11223",
+        "email": "careerconventgarhi@gmail.com",
+        "website": "https://careerconventgarhi.in"
       },
       "currency": "INR",
       "currencySymbol": "₹",
@@ -52,10 +52,10 @@
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
       "branchName": "Main Campus (Sector 14)",
-      "branchCode": "DPIS-DEL-01",
-      "address": "Sector 14, Institutional Area, New Delhi",
+      "branchCode": "CCHS-GARHI-01",
+      "address": "Main Campus, Garhi, Madhya Pradesh",
       "phone": "+91 11 4982 0001",
-      "email": "main@delhipublic.edu.in",
+      "email": "info@careerconvent.edu.in",
       "isMainBranch": true,
       "status": "active",
       "_id": "3b4fd394caa89b2aa0bd110f",
@@ -65,10 +65,10 @@
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
       "branchName": "South City Campus (Gurugram)",
-      "branchCode": "DPIS-GUR-02",
+      "branchCode": "CCHS-GARHI-02",
       "address": "South City II, Golf Course Ext., Gurugram, Haryana",
       "phone": "+91 124 4982 0002",
-      "email": "gurugram@delhipublic.edu.in",
+      "email": "wing@careerconvent.edu.in",
       "isMainBranch": false,
       "status": "active",
       "_id": "eaeb74e82b2a9f6cb32305e7",
@@ -104,12 +104,12 @@
       "isActive": true,
       "isLocked": false,
       "failedLoginAttempts": 0,
-      "lastLoginAt": "2026-11-19T06:51:47.193Z",
+      "lastLoginAt": "2026-11-27T05:51:05.387Z",
       "resetPasswordToken": null,
       "resetPasswordExpire": null,
       "_id": "68e4a42c67ea7501430a1cfe",
       "createdAt": "2026-11-02T07:42:23.605Z",
-      "updatedAt": "2026-11-19T06:51:47.193Z"
+      "updatedAt": "2026-11-27T05:51:05.387Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -167,12 +167,12 @@
       "isActive": true,
       "isLocked": false,
       "failedLoginAttempts": 0,
-      "lastLoginAt": null,
+      "lastLoginAt": "2026-11-27T05:50:35.728Z",
       "resetPasswordToken": null,
       "resetPasswordExpire": null,
       "_id": "54b917305f072e8e344a45d4",
       "createdAt": "2026-11-02T07:42:23.607Z",
-      "updatedAt": "2026-11-02T07:42:23.607Z"
+      "updatedAt": "2026-11-27T05:50:35.728Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -639,9 +639,9 @@
       "motherTongue": "Hindi",
       "aadharNumber": "XXXX-XXXX-1234",
       "address": {
-        "residential": "Flat 402, Royal Enclave, New Delhi",
-        "city": "New Delhi",
-        "state": "Delhi",
+        "residential": "Ward No. 4, Near Bus Stand, Garhi",
+        "city": "Garhi",
+        "state": "Madhya Pradesh",
         "pincode": "110025"
       },
       "emergencyContact": {
@@ -675,9 +675,9 @@
       "motherTongue": "Hindi",
       "aadharNumber": "XXXX-XXXX-1234",
       "address": {
-        "residential": "Flat 402, Royal Enclave, New Delhi",
-        "city": "New Delhi",
-        "state": "Delhi",
+        "residential": "Ward No. 4, Near Bus Stand, Garhi",
+        "city": "Garhi",
+        "state": "Madhya Pradesh",
         "pincode": "110025"
       },
       "emergencyContact": {
@@ -713,9 +713,9 @@
       "motherTongue": "Hindi",
       "aadharNumber": "XXXX-XXXX-1234",
       "address": {
-        "residential": "Flat 402, Royal Enclave, New Delhi",
-        "city": "New Delhi",
-        "state": "Delhi",
+        "residential": "Ward No. 4, Near Bus Stand, Garhi",
+        "city": "Garhi",
+        "state": "Madhya Pradesh",
         "pincode": "110025"
       },
       "emergencyContact": {
@@ -751,9 +751,9 @@
       "motherTongue": "Hindi",
       "aadharNumber": "XXXX-XXXX-1234",
       "address": {
-        "residential": "Flat 402, Royal Enclave, New Delhi",
-        "city": "New Delhi",
-        "state": "Delhi",
+        "residential": "Ward No. 4, Near Bus Stand, Garhi",
+        "city": "Garhi",
+        "state": "Madhya Pradesh",
         "pincode": "110025"
       },
       "emergencyContact": {
@@ -787,9 +787,9 @@
       "motherTongue": "Hindi",
       "aadharNumber": "XXXX-XXXX-1234",
       "address": {
-        "residential": "Flat 402, Royal Enclave, New Delhi",
-        "city": "New Delhi",
-        "state": "Delhi",
+        "residential": "Ward No. 4, Near Bus Stand, Garhi",
+        "city": "Garhi",
+        "state": "Madhya Pradesh",
         "pincode": "110025"
       },
       "emergencyContact": {
@@ -823,9 +823,9 @@
       "motherTongue": "Hindi",
       "aadharNumber": "XXXX-XXXX-1234",
       "address": {
-        "residential": "Flat 402, Royal Enclave, New Delhi",
-        "city": "New Delhi",
-        "state": "Delhi",
+        "residential": "Ward No. 4, Near Bus Stand, Garhi",
+        "city": "Garhi",
+        "state": "Madhya Pradesh",
         "pincode": "110025"
       },
       "emergencyContact": {
@@ -861,9 +861,9 @@
       "motherTongue": "Hindi",
       "aadharNumber": "XXXX-XXXX-1234",
       "address": {
-        "residential": "Flat 402, Royal Enclave, New Delhi",
-        "city": "New Delhi",
-        "state": "Delhi",
+        "residential": "Ward No. 4, Near Bus Stand, Garhi",
+        "city": "Garhi",
+        "state": "Madhya Pradesh",
         "pincode": "110025"
       },
       "emergencyContact": {
@@ -897,9 +897,9 @@
       "motherTongue": "Hindi",
       "aadharNumber": "XXXX-XXXX-1234",
       "address": {
-        "residential": "Flat 402, Royal Enclave, New Delhi",
-        "city": "New Delhi",
-        "state": "Delhi",
+        "residential": "Ward No. 4, Near Bus Stand, Garhi",
+        "city": "Garhi",
+        "state": "Madhya Pradesh",
         "pincode": "110025"
       },
       "emergencyContact": {
@@ -935,9 +935,9 @@
       "motherTongue": "Hindi",
       "aadharNumber": "XXXX-XXXX-1234",
       "address": {
-        "residential": "Flat 402, Royal Enclave, New Delhi",
-        "city": "New Delhi",
-        "state": "Delhi",
+        "residential": "Ward No. 4, Near Bus Stand, Garhi",
+        "city": "Garhi",
+        "state": "Madhya Pradesh",
         "pincode": "110025"
       },
       "emergencyContact": {
@@ -1360,7 +1360,7 @@
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
       "branchId": "3b4fd394caa89b2aa0bd110f",
-      "title": "CBSE Board Examination Registration 2026-27",
+      "title": "MP Board High School Examination Registration 2026-27",
       "content": "Registration for Class 10 & 12 Board Examinations has commenced. Please verify LOC details.",
       "targetAudience": "All",
       "priority": "Urgent",
@@ -1376,7 +1376,7 @@
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
       "branchId": "3b4fd394caa89b2aa0bd110f",
       "title": "Inter-School Science & AI Exhibition",
-      "content": "DPIS invites student innovators for the National Science & Robotics Challenge next Friday.",
+      "content": "Career Convent High School invites student innovators for the National Science & Robotics Challenge next Friday.",
       "targetAudience": "Students",
       "priority": "High",
       "publishDate": "2026-11-02T07:42:23.610Z",
@@ -1390,7 +1390,7 @@
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
       "branchId": "3b4fd394caa89b2aa0bd110f",
-      "title": "CBSE Pre-Board Examination Schedule & Revision Strategy",
+      "title": "MP Board Pre-Board Examination Schedule & Revision Strategy",
       "content": "Pre-board examinations for Class 10 & 12 commence from 10th December. Remedial doubt-clearing sessions are scheduled after 2:00 PM daily.",
       "targetAudience": "All",
       "priority": "High",
@@ -1405,7 +1405,7 @@
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
       "branchId": "3b4fd394caa89b2aa0bd110f",
-      "title": "CBSE Pre-Board Examination Schedule & Revision Strategy",
+      "title": "MP Board Pre-Board Examination Schedule & Revision Strategy",
       "content": "Pre-board examinations for Class 10 & 12 commence from 10th December. Remedial doubt-clearing sessions are scheduled after 2:00 PM daily.",
       "targetAudience": "All",
       "priority": "High",
@@ -1420,7 +1420,7 @@
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
       "branchId": "3b4fd394caa89b2aa0bd110f",
-      "title": "CBSE Pre-Board Examination Schedule & Revision Strategy",
+      "title": "MP Board Pre-Board Examination Schedule & Revision Strategy",
       "content": "Pre-board examinations for Class 10 & 12 commence from 10th December. Remedial doubt-clearing sessions are scheduled after 2:00 PM daily.",
       "targetAudience": "All",
       "priority": "High",
@@ -1520,7 +1520,7 @@
       "module": "SYSTEM",
       "targetEntity": "Enterprise ERP Setup",
       "entityId": null,
-      "description": "System successfully provisioned with CBSE board curriculum and master admin profiles.",
+      "description": "System successfully provisioned with MP Board curriculum and master admin profiles.",
       "oldValues": null,
       "newValues": null,
       "ipAddress": "127.0.0.1",
@@ -1890,6 +1890,139 @@
       "_id": "9c8d847fbc532669660a3679",
       "createdAt": "2026-11-19T06:51:47.198Z",
       "updatedAt": "2026-11-19T06:51:47.198Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+      "timestamp": "2026-11-19T06:54:48.619Z",
+      "_id": "294d073049a3e6f831af485e",
+      "createdAt": "2026-11-19T07:07:44.775Z",
+      "updatedAt": "2026-11-19T07:07:44.775Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-27T05:30:54.205Z",
+      "_id": "97eee7d696424da2ec5deb65",
+      "createdAt": "2026-11-27T05:30:54.401Z",
+      "updatedAt": "2026-11-27T05:30:54.401Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-27T05:46:42.190Z",
+      "_id": "da82f40200e6a6a062a8d54c",
+      "createdAt": "2026-11-27T05:46:42.362Z",
+      "updatedAt": "2026-11-27T05:46:42.362Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "node",
+      "timestamp": "2026-11-27T05:46:50.163Z",
+      "_id": "4f770d006d4ced7ae3b1f60a",
+      "createdAt": "2026-11-27T05:46:50.286Z",
+      "updatedAt": "2026-11-27T05:46:50.286Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "curl/8.7.1",
+      "timestamp": "2026-11-27T05:49:46.154Z",
+      "_id": "f404fd7887a95fe7cd10d05a",
+      "createdAt": "2026-11-27T05:50:25.216Z",
+      "updatedAt": "2026-11-27T05:50:25.216Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "54b917305f072e8e344a45d4",
+      "userName": "Rajesh Kulkarni",
+      "userRole": "teacher",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User teacher@schoolerp.in successfully logged in as teacher",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "curl/8.7.1",
+      "timestamp": "2026-11-27T05:49:46.154Z",
+      "_id": "51134b0219089319ed31e388",
+      "createdAt": "2026-11-27T05:50:35.730Z",
+      "updatedAt": "2026-11-27T05:50:35.730Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "curl/8.7.1",
+      "timestamp": "2026-11-27T05:49:46.154Z",
+      "_id": "5e2267d1d25b6b0ef3dde61c",
+      "createdAt": "2026-11-27T05:51:05.389Z",
+      "updatedAt": "2026-11-27T05:51:05.389Z"
     }
   ],
   "attendances": [
@@ -1989,7 +2122,7 @@
       "guardianPhone": "",
       "guardianRelation": "",
       "residentialAddress": "Tower 4, Green View Apartments, Gurugram",
-      "permanentAddress": "Flat 402, Royal Enclave, Sector 14, New Delhi",
+      "permanentAddress": "Ward No. 4, Near Bus Stand, Garhi, Madhya Pradesh",
       "annualIncome": "18,00,000",
       "status": "active",
       "_id": "f08aa975c161fa866606ef81",
@@ -2017,7 +2150,7 @@
       "guardianPhone": "",
       "guardianRelation": "",
       "residentialAddress": "Institutional Campus Quarters / Local Residence",
-      "permanentAddress": "Flat 402, Royal Enclave, Sector 14, New Delhi",
+      "permanentAddress": "Ward No. 4, Near Bus Stand, Garhi, Madhya Pradesh",
       "annualIncome": "18,00,000",
       "status": "active",
       "_id": "5aa7fc79fbc68308fe518323",
@@ -2550,7 +2683,7 @@
       },
       "teacherRemarks": "Shows exceptional analytical insight, creative expression, and exemplary peer teamwork.",
       "principalRemarks": "Promoted with high honors. Commendable dedication.",
-      "qrVerificationCode": "DPIS:CBSE:RC:2026:ADM-2026-001:A1:92.4%",
+      "qrVerificationCode": "CCHS:MPBSE:RC:2026:ADM-2026-001:A1:92.4%",
       "isPublished": true,
       "generatedDate": "2026-11-16T06:39:05.840Z",
       "_id": "372ecf8cfd671aa257711867",
@@ -3112,7 +3245,7 @@
       "_id": "032a1a877d860d0ce9177644",
       "createdAt": "2026-11-16T06:25:27.588Z",
       "updatedAt": "2026-11-16T06:39:06.662Z",
-      "remarks": "Faculty attending CBSE curriculum workshop"
+      "remarks": "Faculty attending MP Board training workshop"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -4078,6 +4211,43 @@
       "_id": "97171c128f72f736b958c38a",
       "createdAt": "2026-11-16T06:39:07.042Z",
       "updatedAt": "2026-11-16T06:39:07.042Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "routeName": "Route 8 - Dwarka & Janakpuri",
+      "vehicleNumber": "DL-01-EF-8819",
+      "vehicleModel": "Tata Starbus 42-Seater",
+      "seatingCapacity": 45,
+      "driverName": "Jagdish Chandra",
+      "driverPhone": "+91 98711 00223",
+      "driverLicenseNumber": "DL-042011009218",
+      "conductorName": "Suraj Pal",
+      "conductorPhone": "+91 98111 23457",
+      "gpsDeviceImei": "864201049281029",
+      "gpsStatus": "Live (Active Tracking)",
+      "speedLimitKmph": 45,
+      "stops": [
+        {
+          "stopName": "Dwarka Sector 10 Metro",
+          "morningPickupTime": "07:10",
+          "afternoonDropTime": "02:40",
+          "feePerMonth": 2400
+        },
+        {
+          "stopName": "Janakpuri District Centre",
+          "morningPickupTime": "07:35",
+          "afternoonDropTime": "03:00",
+          "feePerMonth": 2100
+        }
+      ],
+      "allocatedStudentsCount": 0,
+      "insuranceExpiryDate": "2027-04-30",
+      "fitnessExpiryDate": "2027-02-15",
+      "status": "active",
+      "_id": "1ac34d7fae43d00fb1ff3bfc",
+      "createdAt": "2026-11-27T05:46:50.296Z",
+      "updatedAt": "2026-11-27T05:46:50.296Z"
     }
   ],
   "librarybooks": [
@@ -4092,13 +4262,13 @@
       "category": "Science & Physics",
       "shelfRackNumber": "Rack B-14",
       "totalCopies": 15,
-      "availableCopies": 10,
+      "availableCopies": 9,
       "price": 450,
       "barcode": "LIB-PHY-01042",
       "status": "available",
       "_id": "90b9a644961c7551ad6e6162",
       "createdAt": "2026-11-16T06:33:48.355Z",
-      "updatedAt": "2026-11-16T06:39:07.049Z",
+      "updatedAt": "2026-11-27T05:46:50.305Z",
       "$inc": {
         "availableCopies": 1
       }
@@ -4106,7 +4276,7 @@
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
       "branchId": "3b4fd394caa89b2aa0bd110f",
-      "title": "Mathematics for Class 10 (CBSE)",
+      "title": "Mathematics for Class 10 (MP Board / NCERT)",
       "author": "R.D. Sharma",
       "isbn": "978-9391065421",
       "publisher": "Bharati Bhawan",
@@ -4220,6 +4390,26 @@
       "_id": "489acd45f2406b5d1b42ce43",
       "createdAt": "2026-11-16T06:39:07.045Z",
       "updatedAt": "2026-11-16T06:39:07.048Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "bookId": "90b9a644961c7551ad6e6162",
+      "bookTitle": "Concepts of Physics (Vol 1 & 2)",
+      "barcode": "LIB-PHY-01042",
+      "borrowerType": "Student",
+      "borrowerId": null,
+      "borrowerName": "Aarav Sharma",
+      "admissionOrEmployeeNumber": "ADM-2026-001",
+      "issueDate": "2026-11-27",
+      "dueDate": "2026-12-11",
+      "returnDate": "2026-11-27",
+      "fineAmount": 0,
+      "finePaid": false,
+      "status": "Returned",
+      "_id": "2e7d1b46f0b38ae116af3018",
+      "createdAt": "2026-11-27T05:46:50.300Z",
+      "updatedAt": "2026-11-27T05:46:50.304Z"
     }
   ],
   "inventoryitems": [
@@ -4341,6 +4531,23 @@
       "_id": "35ba4acabd1acd0242349a35",
       "createdAt": "2026-11-16T06:39:07.052Z",
       "updatedAt": "2026-11-16T06:39:07.052Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "itemCode": "INV-SCI-108",
+      "itemName": "Digital Vernier Calipers (0.01mm)",
+      "category": "Science Laboratory Gear",
+      "unitOfMeasure": "Piece",
+      "quantityInStock": 25,
+      "minSafetyThreshold": 8,
+      "unitPrice": 950,
+      "vendorName": "Apex Precision Instruments",
+      "storageLocation": "Central Science Store - Cupboard 3",
+      "status": "In_Stock",
+      "_id": "55c25d8a679239184657a809",
+      "createdAt": "2026-11-27T05:46:50.307Z",
+      "updatedAt": "2026-11-27T05:46:50.307Z"
     }
   ],
   "hostelrooms": [
@@ -4501,7 +4708,7 @@
       "roomType": "Double Sharing",
       "isAirConditioned": true,
       "totalBeds": 2,
-      "occupiedBeds": 1,
+      "occupiedBeds": 3,
       "feePerTerm": 45000,
       "wardenName": "Col. Virender Rathore (Retd.)",
       "wardenPhone": "+91 98333 44001",
@@ -4519,12 +4726,18 @@
           "admissionNumber": "ADM-2026-018",
           "bedNumber": "Bed 2",
           "checkInDate": "2026-07-01"
+        },
+        {
+          "studentName": "Kabir Malhotra",
+          "admissionNumber": "ADM-2026-0103",
+          "bedNumber": "Bed 3",
+          "checkInDate": "2026-11-27"
         }
       ],
-      "status": "Partially_Occupied",
+      "status": "Fully_Occupied",
       "_id": "3462771535b15d6044ae4d09",
       "createdAt": "2026-11-16T06:33:48.376Z",
-      "updatedAt": "2026-11-16T06:33:48.376Z"
+      "updatedAt": "2026-11-27T05:46:50.311Z"
     }
   ],
   "medicalrecords": [
@@ -4608,6 +4821,33 @@
       "_id": "a0db4ef5a251868cecaa0bc7",
       "createdAt": "2026-11-16T06:39:07.058Z",
       "updatedAt": "2026-11-16T06:39:07.058Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "studentId": null,
+      "studentName": "Ananya Verma",
+      "admissionNumber": "ADM-2026-0105",
+      "className": "Class 10-A",
+      "sectionName": "A",
+      "bloodGroup": "O+ Positive",
+      "knownAllergies": "None",
+      "chronicConditions": "Mild Exercise-Induced Asthma (Inhaler kept in medical box)",
+      "emergencyContactName": "Rajesh Sharma (Father)",
+      "emergencyContactPhone": "+91 98101 23456",
+      "visitDate": "2026-11-27T05:46:50.314Z",
+      "symptoms": "Mild sports abrasion on left knee during relay sprint",
+      "temperatureF": 98.6,
+      "bloodPressure": "118/78",
+      "pulseRate": 76,
+      "treatmentAdministered": "Betadine antiseptic dressing applied with sterile bandage.",
+      "nurseName": "Vikramaditya Singhania (Staff RN)",
+      "dischargedAt": "2026-11-27T06:46:50.178Z",
+      "parentNotified": true,
+      "status": "Resolved",
+      "_id": "90e18df1d43a2bcd3a37bdcd",
+      "createdAt": "2026-11-27T05:46:50.314Z",
+      "updatedAt": "2026-11-27T05:46:50.314Z"
     }
   ],
   "visitorpasss": [
@@ -4676,6 +4916,28 @@
       "_id": "9ba9d59e7815b02ecfa6896c",
       "createdAt": "2026-11-16T06:39:07.060Z",
       "updatedAt": "2026-11-16T06:39:07.062Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "passNumber": "GP-2026-1053",
+      "visitorName": "Devendra Joshi",
+      "visitorPhone": "+91 98200 44556",
+      "idProofType": "Aadhaar Card",
+      "idProofNumber": "XXXX-XXXX-9821",
+      "purposeOfVisit": "Admission Inquiry Consultation",
+      "personToMeet": "Admission Officer Mrs. Shalini Verma",
+      "departmentToVisit": "Administration / Academic Wing",
+      "studentToPickup": null,
+      "checkInTime": "2026-11-27T05:46:50.316Z",
+      "checkOutTime": "2026-11-27T05:46:50.318Z",
+      "gateNumber": "Main Gate 1",
+      "securityOfficerName": "Vikramaditya Singhania",
+      "qrCodeData": "GP-2026-1049:VERIFIED:MAIN_GATE",
+      "status": "Checked_Out",
+      "_id": "dbbcfcfe82c14267ee314617",
+      "createdAt": "2026-11-27T05:46:50.316Z",
+      "updatedAt": "2026-11-27T05:46:50.318Z"
     }
   ]
 }
