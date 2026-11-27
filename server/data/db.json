@@ -104,12 +104,12 @@
       "isActive": true,
       "isLocked": false,
       "failedLoginAttempts": 0,
-      "lastLoginAt": "2026-11-27T05:51:05.387Z",
+      "lastLoginAt": "2026-11-27T05:57:35.063Z",
       "resetPasswordToken": null,
       "resetPasswordExpire": null,
       "_id": "68e4a42c67ea7501430a1cfe",
       "createdAt": "2026-11-02T07:42:23.605Z",
-      "updatedAt": "2026-11-27T05:51:05.387Z"
+      "updatedAt": "2026-11-27T05:57:35.063Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -145,13 +145,13 @@
       "avatar": "",
       "isActive": true,
       "isLocked": false,
-      "failedLoginAttempts": 0,
+      "failedLoginAttempts": 2,
       "lastLoginAt": null,
       "resetPasswordToken": null,
       "resetPasswordExpire": null,
       "_id": "10d78f9a743d86c8478fba39",
       "createdAt": "2026-11-02T07:42:23.606Z",
-      "updatedAt": "2026-11-02T07:42:23.606Z"
+      "updatedAt": "2026-11-27T05:57:24.591Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -209,12 +209,12 @@
       "isActive": true,
       "isLocked": false,
       "failedLoginAttempts": 0,
-      "lastLoginAt": null,
+      "lastLoginAt": "2026-11-27T05:57:41.344Z",
       "resetPasswordToken": null,
       "resetPasswordExpire": null,
       "_id": "e3821bff90a77c0a404c0907",
       "createdAt": "2026-11-02T07:42:23.607Z",
-      "updatedAt": "2026-11-02T07:42:23.607Z"
+      "updatedAt": "2026-11-27T05:57:41.344Z"
     },
     {
       "schoolId": "e671f8a2c5e5b8821c27a6b1",
@@ -530,6 +530,27 @@
       "_id": "a0876b64d475b57a9bfd4462",
       "createdAt": "2026-11-16T06:39:06.261Z",
       "updatedAt": "2026-11-16T06:39:06.261Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "branchId": "3b4fd394caa89b2aa0bd110f",
+      "firstName": "Bus",
+      "lastName": "Officer",
+      "email": "demo.bus_driver@schoolerp.in",
+      "phone": "",
+      "passwordHash": "$2a$10$Lsclg481307Nbx2nRlLX1uy1Gl7zv8eYbZffrooo4IQ6Dq0282LgC",
+      "role": "bus_driver",
+      "permissionsOverride": [],
+      "avatar": "",
+      "isActive": true,
+      "isLocked": false,
+      "failedLoginAttempts": 0,
+      "lastLoginAt": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpire": null,
+      "_id": "de8579a985b064c54b044af7",
+      "createdAt": "2026-11-27T06:07:16.479Z",
+      "updatedAt": "2026-11-27T06:07:16.479Z"
     }
   ],
   "classs": [
@@ -2023,6 +2044,63 @@
       "_id": "5e2267d1d25b6b0ef3dde61c",
       "createdAt": "2026-11-27T05:51:05.389Z",
       "updatedAt": "2026-11-27T05:51:05.389Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+      "timestamp": "2026-11-27T05:49:46.154Z",
+      "_id": "41d4327bf23bb5b2eb9caf00",
+      "createdAt": "2026-11-27T05:57:26.547Z",
+      "updatedAt": "2026-11-27T05:57:26.547Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "68e4a42c67ea7501430a1cfe",
+      "userName": "Vikramaditya Singhania",
+      "userRole": "super_admin",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User superadmin@schoolerp.in successfully logged in as super_admin",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+      "timestamp": "2026-11-27T05:49:46.154Z",
+      "_id": "a901522b60c34c5bda753e5c",
+      "createdAt": "2026-11-27T05:57:35.064Z",
+      "updatedAt": "2026-11-27T05:57:35.064Z"
+    },
+    {
+      "schoolId": "e671f8a2c5e5b8821c27a6b1",
+      "userId": "e3821bff90a77c0a404c0907",
+      "userName": "Rajesh Sharma",
+      "userRole": "parent",
+      "action": "LOGIN",
+      "module": "AUTH",
+      "targetEntity": "/api/auth/login",
+      "entityId": null,
+      "description": "User parent@schoolerp.in successfully logged in as parent",
+      "oldValues": null,
+      "newValues": null,
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+      "timestamp": "2026-11-27T05:49:46.154Z",
+      "_id": "668e74403fe2999c63027a93",
+      "createdAt": "2026-11-27T05:57:41.346Z",
+      "updatedAt": "2026-11-27T05:57:41.346Z"
     }
   ],
   "attendances": [

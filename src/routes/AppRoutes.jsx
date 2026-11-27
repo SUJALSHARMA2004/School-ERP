@@ -1,6 +1,7 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { getRoleDefaultPath, ROUTE_PERMISSIONS } from '../utils/roles';
 import AdminLayout from '../layouts/AdminLayout';
 import Login from '../pages/auth/Login';
 import Dashboard from '../pages/superadmin/Dashboard';
@@ -66,7 +67,7 @@ import {
   BarChart3
 } from 'lucide-react';
 
-const ProtectedRoute = ({ children, allowedRoles }) => {
+const ProtectedRoute = ({ children }) => {
   const { user, loading, isAuthenticated } = useAuth();
 
   if (loading) {
@@ -87,15 +88,34 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
     return <Navigate to="/login" replace />;
   }
 
-  if (allowedRoles && !allowedRoles.includes(user.role) && user.role !== 'super_admin') {
-    return <Navigate to="/dashboard" replace />;
+  return children;
+};
+
+// Route-level RBAC Guard
+const RoleGuard = ({ children, allowedRoles }) => {
+  const { user } = useAuth();
+  if (!user) return children;
+
+  const userRole = user.role;
+  if (userRole === 'super_admin' || userRole === 'school_owner') {
+    return children;
+  }
+
+  if (allowedRoles && !allowedRoles.includes(userRole)) {
+    return <Navigate to={getRoleDefaultPath(userRole)} replace />;
   }
 
   return children;
 };
 
+// Dynamic index redirection based on authenticated persona
+const RoleDefaultRedirect = () => {
+  const { user } = useAuth();
+  return <Navigate to={getRoleDefaultPath(user?.role)} replace />;
+};
+
 export const AppRoutes = () => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
 
   return (
     <Routes>
@@ -112,35 +132,87 @@ export const AppRoutes = () => {
           </ProtectedRoute>
         }
       >
-        <Route index element={<Navigate to="/dashboard" replace />} />
-        <Route path="dashboard" element={<Dashboard />} />
-        <Route path="schools" element={<SchoolsManagement />} />
-        <Route path="audit-logs" element={<AuditLogs />} />
+        <Route index element={<RoleDefaultRedirect />} />
+        <Route path="dashboard" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/dashboard']}>
+            <Dashboard />
+          </RoleGuard>
+        } />
+        <Route path="schools" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/schools']}>
+            <SchoolsManagement />
+          </RoleGuard>
+        } />
+        <Route path="audit-logs" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/audit-logs']}>
+            <AuditLogs />
+          </RoleGuard>
+        } />
 
         {/* Phase 2: Live Modules */}
         <Route path="students" element={<StudentDirectory />} />
         <Route path="students/:id/360" element={<StudentProfile360 />} />
-        <Route path="teachers" element={<TeacherDirectory />} />
+        <Route path="teachers" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/teachers']}>
+            <TeacherDirectory />
+          </RoleGuard>
+        } />
 
-        {/* Phase 2: Dedicated Portals */}
-        <Route path="portal/parent" element={<ParentDashboard />} />
-        <Route path="portal/student" element={<StudentDashboard />} />
-        <Route path="portal/teacher" element={<TeacherDashboard />} />
+        {/* Dedicated Portals */}
+        <Route path="portal/parent" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/portal/parent']}>
+            <ParentDashboard />
+          </RoleGuard>
+        } />
+        <Route path="portal/student" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/portal/student']}>
+            <StudentDashboard />
+          </RoleGuard>
+        } />
+        <Route path="portal/teacher" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/portal/teacher']}>
+            <TeacherDashboard />
+          </RoleGuard>
+        } />
 
         {/* Phase 3: Attendance Engine */}
         <Route path="attendance" element={<StudentAttendance />} />
-        <Route path="attendance/staff" element={<StaffAttendance />} />
+        <Route path="attendance/staff" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/attendance/staff']}>
+            <StaffAttendance />
+          </RoleGuard>
+        } />
 
         {/* Phase 3: Examinations & MP Board (MPBSE) Report Cards */}
-        <Route path="examinations" element={<ExamList />} />
-        <Route path="examinations/marks-entry" element={<MarksEntry />} />
+        <Route path="examinations" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/examinations']}>
+            <ExamList />
+          </RoleGuard>
+        } />
+        <Route path="examinations/marks-entry" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/examinations/marks-entry']}>
+            <MarksEntry />
+          </RoleGuard>
+        } />
         <Route path="examinations/report-card" element={<ReportCardGenerator />} />
 
         {/* Phase 4: Admissions, Fees & Finance, HR & Payroll */}
-        <Route path="admissions" element={<AdmissionsPipeline />} />
+        <Route path="admissions" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/admissions']}>
+            <AdmissionsPipeline />
+          </RoleGuard>
+        } />
         <Route path="fees" element={<FeeCollection />} />
-        <Route path="finance/expenses" element={<ExpensesAndAccounts />} />
-        <Route path="payroll" element={<PayrollManagement />} />
+        <Route path="finance/expenses" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/finance/expenses']}>
+            <ExpensesAndAccounts />
+          </RoleGuard>
+        } />
+        <Route path="payroll" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/payroll']}>
+            <PayrollManagement />
+          </RoleGuard>
+        } />
 
         {/* Phase 5: Timetable, Digital LMS, Circulars */}
         <Route path="timetable" element={<TimetableScheduler />} />
@@ -150,18 +222,46 @@ export const AppRoutes = () => {
         {/* Phase 6: Campus Operations */}
         <Route path="transport" element={<TransportManagement />} />
         <Route path="library" element={<LibraryManagement />} />
-        <Route path="inventory" element={<InventoryManagement />} />
-        <Route path="hostel" element={<HostelManagement />} />
-        <Route path="medical" element={<MedicalInfirmary />} />
-        <Route path="visitors" element={<VisitorGatePass />} />
+        <Route path="inventory" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/inventory']}>
+            <InventoryManagement />
+          </RoleGuard>
+        } />
+        <Route path="hostel" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/hostel']}>
+            <HostelManagement />
+          </RoleGuard>
+        } />
+        <Route path="medical" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/medical']}>
+            <MedicalInfirmary />
+          </RoleGuard>
+        } />
+        <Route path="visitors" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/visitors']}>
+            <VisitorGatePass />
+          </RoleGuard>
+        } />
 
         {/* Phase 7: AI Cognitive Engine, Analytics & Wellbeing */}
-        <Route path="counseling" element={<StudentCounseling />} />
-        <Route path="ai-assistant" element={<AiAcademicAssistant />} />
-        <Route path="analytics" element={<InstitutionalAnalytics />} />
+        <Route path="counseling" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/counseling']}>
+            <StudentCounseling />
+          </RoleGuard>
+        } />
+        <Route path="ai-assistant" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/ai-assistant']}>
+            <AiAcademicAssistant />
+          </RoleGuard>
+        } />
+        <Route path="analytics" element={
+          <RoleGuard allowedRoles={ROUTE_PERMISSIONS['/analytics']}>
+            <InstitutionalAnalytics />
+          </RoleGuard>
+        } />
       </Route>
 
-      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      <Route path="*" element={<RoleDefaultRedirect />} />
     </Routes>
   );
 };

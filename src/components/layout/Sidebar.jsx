@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { getRoleDefaultPath } from '../../utils/roles';
 import {
   LayoutDashboard,
   GraduationCap,
@@ -63,71 +64,88 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // All Institutional Modules and ERP sections displayed on the left 20%
-  const navSections = [
+  const userRole = user?.role || 'super_admin';
+
+  // Role-Based Navigation Sections & Module Mapping
+  const rawNavSections = [
+    {
+      title: 'DEDICATED PORTALS',
+      items: [
+        { name: 'Student Portal', path: '/portal/student', icon: GraduationCap, badge: 'My Portal', roles: ['student', 'super_admin', 'school_owner', 'principal'] },
+        { name: 'Parent Portal', path: '/portal/parent', icon: Users, badge: 'Ward Care', roles: ['parent', 'super_admin', 'school_owner', 'principal'] },
+        { name: 'Teacher Portal', path: '/portal/teacher', icon: BookOpen, badge: 'My Classes', roles: ['teacher', 'super_admin', 'school_owner', 'principal', 'vice_principal'] },
+      ]
+    },
     {
       title: 'MASTER COMMAND',
       items: [
-        { name: 'Master Dashboard', path: '/dashboard', icon: LayoutDashboard },
-        { name: 'School & Branches', path: '/schools', icon: Building2 },
-        { name: 'Audit & Security Logs', path: '/audit-logs', icon: ShieldAlert },
+        { name: 'Master Dashboard', path: '/dashboard', icon: LayoutDashboard, roles: ['super_admin', 'school_owner', 'principal', 'vice_principal', 'admin_staff', 'accountant', 'hr_manager', 'it_admin'] },
+        { name: 'School & Branches', path: '/schools', icon: Building2, roles: ['super_admin', 'school_owner', 'it_admin'] },
+        { name: 'Audit & Security Logs', path: '/audit-logs', icon: ShieldAlert, roles: ['super_admin', 'it_admin'] },
       ]
     },
     {
       title: 'ACADEMIC & STUDENTS',
       items: [
-        { name: 'Admissions Pipeline', path: '/admissions', icon: UserPlus, badge: 'New' },
-        { name: 'Student 360° Directory', path: '/students', icon: GraduationCap },
-        { name: 'Teacher & Faculty Directory', path: '/teachers', icon: Users },
-        { name: 'Student Attendance', path: '/attendance', icon: CalendarCheck, badge: 'Live' },
-        { name: 'Staff Daily Attendance', path: '/attendance/staff', icon: CheckCircle2 },
-        { name: 'Examinations List', path: '/examinations', icon: Award },
-        { name: 'MP Board Marks Entry', path: '/examinations/marks-entry', icon: ClipboardList, badge: 'MPBSE' },
-        { name: 'Report Card Generator', path: '/examinations/report-card', icon: FileText },
-        { name: 'Class Timetable', path: '/timetable', icon: Calendar, badge: 'Matrix' },
-        { name: 'Digital LMS & Homework', path: '/lms', icon: BookOpen },
-        { name: 'Circulars & Notices', path: '/notices', icon: Bell, badge: 'Broadcast' },
+        { name: 'Admissions Pipeline', path: '/admissions', icon: UserPlus, badge: 'New', roles: ['super_admin', 'school_owner', 'principal', 'vice_principal', 'admission_officer', 'admin_staff', 'receptionist'] },
+        { name: 'Student 360° Directory', path: '/students', icon: GraduationCap, roles: ['super_admin', 'school_owner', 'principal', 'vice_principal', 'teacher', 'admin_staff', 'accountant', 'counselor', 'exam_controller', 'librarian', 'transport_manager', 'hostel_warden', 'school_nurse'] },
+        { name: 'Teacher & Faculty Directory', path: '/teachers', icon: Users, roles: ['super_admin', 'school_owner', 'principal', 'vice_principal', 'hr_manager', 'admin_staff'] },
+        { name: 'Student Attendance', path: '/attendance', icon: CalendarCheck, badge: 'Live', roles: ['super_admin', 'school_owner', 'principal', 'vice_principal', 'teacher', 'admin_staff'] },
+        { name: 'Staff Daily Attendance', path: '/attendance/staff', icon: CheckCircle2, roles: ['super_admin', 'school_owner', 'principal', 'vice_principal', 'hr_manager', 'admin_staff'] },
+        { name: 'Examinations List', path: '/examinations', icon: Award, roles: ['super_admin', 'school_owner', 'principal', 'vice_principal', 'exam_controller', 'teacher'] },
+        { name: 'MP Board Marks Entry', path: '/examinations/marks-entry', icon: ClipboardList, badge: 'MPBSE', roles: ['super_admin', 'school_owner', 'principal', 'vice_principal', 'exam_controller', 'teacher'] },
+        { name: 'Report Card Generator', path: '/examinations/report-card', icon: FileText, roles: ['super_admin', 'school_owner', 'principal', 'vice_principal', 'exam_controller', 'teacher', 'student', 'parent'] },
+        { name: 'Class Timetable', path: '/timetable', icon: Calendar, badge: 'Matrix', roles: ['super_admin', 'school_owner', 'principal', 'vice_principal', 'teacher', 'student', 'admin_staff'] },
+        { name: 'Digital LMS & Homework', path: '/lms', icon: BookOpen, roles: ['super_admin', 'school_owner', 'principal', 'vice_principal', 'teacher', 'student'] },
+        { name: 'Circulars & Notices', path: '/notices', icon: Bell, badge: 'Broadcast', roles: 'all' },
       ]
     },
     {
       title: 'FINANCE & OPERATIONS',
       items: [
-        { name: 'Fee Collection & Invoices', path: '/fees', icon: CreditCard, badge: 'UPI' },
-        { name: 'Operating Expenses', path: '/finance/expenses', icon: DollarSign },
-        { name: 'Staff Payroll & PF (12%)', path: '/payroll', icon: Briefcase, badge: 'EPF' },
-        { name: 'Fleet & Bus Transport', path: '/transport', icon: Bus },
-        { name: 'Library Barcode Catalog', path: '/library', icon: Library },
-        { name: 'Stock & Inventory', path: '/inventory', icon: Layers },
+        { name: 'Fee Collection & Dues', path: '/fees', icon: CreditCard, badge: 'UPI', roles: ['super_admin', 'school_owner', 'principal', 'accountant', 'parent', 'admin_staff', 'admission_officer'] },
+        { name: 'Operating Expenses', path: '/finance/expenses', icon: DollarSign, roles: ['super_admin', 'school_owner', 'principal', 'accountant'] },
+        { name: 'Staff Payroll & PF (12%)', path: '/payroll', icon: Briefcase, badge: 'EPF', roles: ['super_admin', 'school_owner', 'principal', 'hr_manager', 'accountant'] },
+        { name: 'Fleet & Bus Transport', path: '/transport', icon: Bus, roles: ['super_admin', 'school_owner', 'principal', 'transport_manager', 'bus_driver', 'parent', 'admin_staff'] },
+        { name: 'Library Barcode Catalog', path: '/library', icon: Library, roles: ['super_admin', 'school_owner', 'principal', 'librarian', 'teacher', 'student'] },
+        { name: 'Stock & Inventory', path: '/inventory', icon: Layers, roles: ['super_admin', 'school_owner', 'principal', 'inventory_manager', 'admin_staff'] },
       ]
     },
     {
       title: 'CAMPUS & WELLBEING',
       items: [
-        { name: 'Hostel Rooms & Mess', path: '/hostel', icon: Building },
-        { name: 'Medical & Infirmary', path: '/medical', icon: HeartPulse },
-        { name: 'Student Counseling', path: '/counseling', icon: Smile },
-        { name: 'Visitor Gate Pass', path: '/visitors', icon: DoorOpen },
+        { name: 'Hostel Rooms & Mess', path: '/hostel', icon: Building, roles: ['super_admin', 'school_owner', 'principal', 'hostel_warden', 'admin_staff'] },
+        { name: 'Medical & Infirmary', path: '/medical', icon: HeartPulse, roles: ['super_admin', 'school_owner', 'principal', 'school_nurse', 'hostel_warden'] },
+        { name: 'Student Counseling', path: '/counseling', icon: Smile, roles: ['super_admin', 'school_owner', 'principal', 'counselor'] },
+        { name: 'Visitor Gate Pass', path: '/visitors', icon: DoorOpen, roles: ['super_admin', 'school_owner', 'principal', 'receptionist', 'admin_staff'] },
       ]
     },
     {
       title: 'AI & ANALYTICS',
       items: [
-        { name: 'AI Academic Assistant', path: '/ai-assistant', icon: Sparkles, badge: 'AI' },
-        { name: 'MP Board Shiksha Portal', path: '/analytics', icon: BarChart3 },
-      ]
-    },
-    {
-      title: 'PORTALS',
-      items: [
-        { name: 'Student Portal', path: '/portal/student', icon: GraduationCap },
-        { name: 'Parent Portal', path: '/portal/parent', icon: Users },
-        { name: 'Teacher Portal', path: '/portal/teacher', icon: BookOpen },
+        { name: 'AI Academic Assistant', path: '/ai-assistant', icon: Sparkles, badge: 'AI', roles: ['super_admin', 'school_owner', 'principal', 'vice_principal', 'teacher', 'counselor', 'exam_controller'] },
+        { name: 'MP Board Shiksha Portal', path: '/analytics', icon: BarChart3, roles: ['super_admin', 'school_owner', 'principal', 'vice_principal', 'exam_controller'] },
       ]
     }
   ];
 
+  // Dynamically filter sections and items strictly according to authenticated user role
+  const navSections = rawNavSections
+    .map(section => ({
+      ...section,
+      items: section.items.filter(item => {
+        if (userRole === 'super_admin' || userRole === 'school_owner') return true;
+        if (!item.roles || item.roles === 'all') return true;
+        return item.roles.includes(userRole);
+      })
+    }))
+    .filter(section => section.items.length > 0);
+
   const handleRoleChange = (e) => {
-    switchRole(e.target.value);
+    const newRole = e.target.value;
+    switchRole(newRole);
+    const targetPath = getRoleDefaultPath(newRole);
+    navigate(targetPath);
   };
 
   const handleLogout = () => {

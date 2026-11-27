@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { getRoleDefaultPath } from '../../utils/roles';
 import {
   GraduationCap,
   Lock,
@@ -41,7 +42,7 @@ export const Login = () => {
       setLoading(false);
 
       if (res.success) {
-        navigate('/dashboard');
+        navigate(getRoleDefaultPath(res.user?.role));
       } else {
         setErrorMessage(res.message || 'Invalid institutional credentials. Please try again.');
       }
@@ -61,7 +62,7 @@ export const Login = () => {
       const res = await login(demoEmail, demoPassword);
       setLoading(false);
       if (res.success) {
-        navigate('/dashboard');
+        navigate(getRoleDefaultPath(res.user?.role));
       } else {
         setErrorMessage(res.message || 'Sign in error');
       }
@@ -223,10 +224,10 @@ export const Login = () => {
                 </div>
                 <button
                   type="button"
-                  onClick={() => navigate('/dashboard')}
+                  onClick={() => navigate(getRoleDefaultPath(user?.role))}
                   className="text-xs bg-brand-600 hover:bg-brand-700 text-white font-bold px-3 py-1.5 rounded-xl transition-all flex items-center space-x-1 shadow-xs"
                 >
-                  <span>Go to Dashboard</span>
+                  <span>Enter Workspace</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
