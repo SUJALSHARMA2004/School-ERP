@@ -80,20 +80,20 @@ export const StudentDashboard = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner: Student Welcome & ID Card Shortcut */}
-      <div className="p-6 rounded-3xl bg-gradient-to-r from-brand-950 via-slate-900 to-indigo-950 text-white border border-slate-800 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-6 rounded-3xl bg-white/95 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center space-x-4">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center font-extrabold text-2xl shadow-lg shadow-brand-500/20">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-2xl shadow-md">
             {student.firstName?.[0]}{student.lastName?.[0]}
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                 Welcome back, {student.firstName}!
               </h1>
-              <Badge variant="primary" size="xs">Class 10-A</Badge>
+              <Badge variant="primary" size="xs">{student.className || 'Class 10'}-{student.sectionName || 'A'}</Badge>
             </div>
-            <p className="text-xs text-slate-300 mt-0.5">
-              Admission #{student.admissionNumber} • Roll #{student.rollNumber} • Academic Session 2026-27
+            <p className="text-xs text-slate-500 mt-0.5 font-medium">
+              Career Convent High School Garhi • Admission #{student.admissionNumber} • Roll #{student.rollNumber}
             </p>
           </div>
         </div>
@@ -101,10 +101,10 @@ export const StudentDashboard = () => {
         <div className="flex items-center space-x-2.5">
           <Button
             size="sm"
-            variant="secondary"
+            variant="primary"
             icon={QrCode}
             onClick={() => setShowIdCardModal(true)}
-            className="text-xs bg-slate-800/80 text-white border-slate-700 hover:bg-slate-700"
+            className="text-xs shadow-sm"
           >
             Digital Student ID
           </Button>
@@ -239,49 +239,49 @@ export const StudentDashboard = () => {
         title="Institutional Digital Student ID Card"
         maxWidth="max-w-md"
       >
-        <div className="p-5 rounded-2xl bg-gradient-to-tr from-slate-900 to-indigo-950 text-white border border-slate-800 shadow-xl space-y-4 text-center">
+        <div className="p-5 rounded-2xl bg-gradient-to-br from-brand-50 via-white to-indigo-50 text-slate-900 border-2 border-brand-200 shadow-md space-y-4 text-center">
           <div>
             <img
               src="/assets/school-logo.png"
               alt="Career Convent Logo"
-              className="w-14 h-14 mx-auto object-contain rounded-xl bg-white p-1 mb-2 shadow-sm"
+              className="w-16 h-16 mx-auto object-contain rounded-xl bg-white p-1 mb-2 border border-slate-200 shadow-xs"
             />
-            <h3 className="text-sm font-bold uppercase tracking-wider">{digitalIdCard.schoolName || 'Career Convent High School Garhi'}</h3>
-            <p className="text-2xs text-brand-300 font-mono">MPBSE Affiliation: {digitalIdCard.affiliationNumber || '2026/10293'}</p>
+            <h3 className="text-sm font-black uppercase tracking-wider text-slate-900">{digitalIdCard.schoolName || 'Career Convent High School Garhi'}</h3>
+            <p className="text-2xs text-brand-700 font-mono font-bold">MPBSE Affiliation: {digitalIdCard.affiliationNumber || '2026/10293'}</p>
           </div>
 
-          <div className="w-24 h-24 mx-auto rounded-2xl bg-white/10 p-1 border-2 border-brand-500/40">
-            <div className="w-full h-full rounded-xl bg-slate-800 flex items-center justify-center font-bold text-2xl text-slate-300">
+          <div className="w-24 h-24 mx-auto rounded-2xl bg-brand-100 p-1 border-2 border-brand-300">
+            <div className="w-full h-full rounded-xl bg-white flex items-center justify-center font-black text-2xl text-brand-700">
               {student.firstName?.[0]}{student.lastName?.[0]}
             </div>
           </div>
 
           <div>
-            <h4 className="text-base font-extrabold text-white">{digitalIdCard.studentName}</h4>
-            <p className="text-xs text-brand-400 font-semibold">{digitalIdCard.className} • Section {digitalIdCard.sectionName}</p>
+            <h4 className="text-base font-black text-slate-900">{digitalIdCard.studentName}</h4>
+            <p className="text-xs text-brand-700 font-bold">{digitalIdCard.className} • Section {digitalIdCard.sectionName}</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 text-2xs text-left bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+          <div className="grid grid-cols-2 gap-2 text-2xs text-left bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
             <div>
-              <span className="text-slate-400 block">Admission Number</span>
-              <span className="font-mono font-bold text-white">{digitalIdCard.admissionNumber}</span>
+              <span className="text-slate-500 block font-medium">Admission Number</span>
+              <span className="font-mono font-bold text-slate-900">{digitalIdCard.admissionNumber}</span>
             </div>
             <div>
-              <span className="text-slate-400 block">Roll Number</span>
-              <span className="font-mono font-bold text-white">#{digitalIdCard.rollNumber}</span>
+              <span className="text-slate-500 block font-medium">Roll Number</span>
+              <span className="font-mono font-bold text-slate-900">#{digitalIdCard.rollNumber}</span>
             </div>
             <div>
-              <span className="text-slate-400 block">Blood Group</span>
-              <span className="font-bold text-white">{digitalIdCard.bloodGroup}</span>
+              <span className="text-slate-500 block font-medium">Blood Group</span>
+              <span className="font-bold text-rose-700">{digitalIdCard.bloodGroup}</span>
             </div>
             <div>
-              <span className="text-slate-400 block">Emergency Phone</span>
-              <span className="font-mono text-white">{digitalIdCard.emergencyContact}</span>
+              <span className="text-slate-500 block font-medium">Emergency Phone</span>
+              <span className="font-mono text-slate-900 font-semibold">{digitalIdCard.emergencyContact}</span>
             </div>
           </div>
 
-          <div className="pt-2 border-t border-slate-800/80 flex items-center justify-center space-x-2 text-2xs text-slate-400 font-mono">
-            <QrCode className="w-4 h-4 text-brand-400" />
+          <div className="pt-2 border-t border-brand-200/80 flex items-center justify-center space-x-2 text-2xs text-brand-700 font-mono font-bold">
+            <QrCode className="w-4 h-4 text-brand-600" />
             <span>Encrypted QR Verification Active</span>
           </div>
         </div>

@@ -201,12 +201,16 @@ export const getStudentDashboard = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Student profile not located.' });
     }
 
-    const [classData, sectionData, homeworkList, attendanceList] = await Promise.all([
+    const [classData, sectionData, rawHomeworkList, attendanceList] = await Promise.all([
       student.currentClassId ? ClassModel.findById(student.currentClassId) : null,
       student.currentSectionId ? Section.findById(student.currentSectionId) : null,
-      Homework.find({ classId: student.currentClassId }),
+      Homework.find({}),
       Attendance.find({ targetId: student._id })
     ]);
+    const targetClassName = classData?.className || 'Class 10';
+    const homeworkList = rawHomeworkList.filter(
+      h => String(h.classId) === String(student.currentClassId) || h.className === targetClassName || !h.classId
+    );
 
     // Timetable for today (6 periods)
     const todayPeriods = [

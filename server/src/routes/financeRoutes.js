@@ -18,19 +18,19 @@ const router = express.Router();
 router.use(protect);
 
 // Fee Structures
-router.get('/structures', authorize(ROLES.SUPER_ADMIN, ROLES.SCHOOL_OWNER, ROLES.PRINCIPAL, ROLES.ACCOUNTANT), getFeeStructures);
+router.get('/structures', authorize(ROLES.SUPER_ADMIN, ROLES.SCHOOL_OWNER, ROLES.PRINCIPAL, ROLES.ACCOUNTANT, ROLES.ADMIN_STAFF, ROLES.ADMISSION_OFFICER, ROLES.PARENT), getFeeStructures);
 
-router.post('/structures', authorize(ROLES.SUPER_ADMIN, ROLES.ACCOUNTANT, ROLES.PRINCIPAL), createFeeStructure);
+router.post('/structures', authorize(ROLES.SUPER_ADMIN, ROLES.SCHOOL_OWNER, ROLES.ACCOUNTANT, ROLES.PRINCIPAL), createFeeStructure);
 
 // Invoices
-router.get('/invoices', authorize(ROLES.SUPER_ADMIN, ROLES.SCHOOL_OWNER, ROLES.PRINCIPAL, ROLES.ACCOUNTANT, ROLES.ADMIN_STAFF), getInvoices);
+router.get('/invoices', authorize(ROLES.SUPER_ADMIN, ROLES.SCHOOL_OWNER, ROLES.PRINCIPAL, ROLES.ACCOUNTANT, ROLES.ADMIN_STAFF, ROLES.ADMISSION_OFFICER, ROLES.PARENT), getInvoices);
 
-router.post('/invoices/generate-batch', authorize(ROLES.SUPER_ADMIN, ROLES.ACCOUNTANT, ROLES.PRINCIPAL), generateClassInvoices);
+router.post('/invoices/generate-batch', authorize(ROLES.SUPER_ADMIN, ROLES.SCHOOL_OWNER, ROLES.ACCOUNTANT, ROLES.PRINCIPAL), generateClassInvoices);
 
 // Fee Payments & Receipts
-router.post('/payments/collect', authorize(ROLES.SUPER_ADMIN, ROLES.ACCOUNTANT, ROLES.ADMIN_STAFF), collectFeePayment);
+router.post('/payments/collect', authorize(ROLES.SUPER_ADMIN, ROLES.SCHOOL_OWNER, ROLES.PRINCIPAL, ROLES.ACCOUNTANT, ROLES.ADMIN_STAFF, ROLES.PARENT), collectFeePayment);
 
-router.get('/receipts/:receiptNumber', authorize(ROLES.SUPER_ADMIN, ROLES.ACCOUNTANT, ROLES.PARENT, ROLES.STUDENT, ROLES.ADMIN_STAFF), getFeeReceipt);
+router.get('/receipts/:receiptNumber', authorize(ROLES.SUPER_ADMIN, ROLES.SCHOOL_OWNER, ROLES.PRINCIPAL, ROLES.ACCOUNTANT, ROLES.PARENT, ROLES.STUDENT, ROLES.ADMIN_STAFF), getFeeReceipt);
 
 // Operating Expenses
 router.get('/expenses', authorize(ROLES.SUPER_ADMIN, ROLES.SCHOOL_OWNER, ROLES.PRINCIPAL, ROLES.ACCOUNTANT), getExpenses);

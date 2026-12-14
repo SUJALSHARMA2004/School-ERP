@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import Modal from '../../components/common/Modal';
@@ -7,48 +8,40 @@ import LoadingSkeleton from '../../components/feedback/LoadingSkeleton';
 import {
   CreditCard,
   Search,
-  Filter,
   CheckCircle,
   Clock,
-  AlertCircle,
-  FileText,
   Printer,
-  Download,
   PlusCircle,
   QrCode,
   DollarSign,
   TrendingUp,
   Receipt,
   Building,
-  Layers,
-  ArrowUpRight
+  Layers
 } from 'lucide-react';
 
 export const FeeCollection = () => {
+  const { user } = useAuth();
+  const isParent = user?.role === 'parent';
+  const canManageFees = ['super_admin', 'school_owner', 'principal', 'accountant', 'admin_staff'].includes(user?.role);
+
   const [activeTab, setActiveTab] = useState('invoices');
   const [invoices, setInvoices] = useState([]);
   const [structures, setStructures] = useState([]);
-  const [summary, setSummary] = useState({
-    totalBilled: 0,
-    totalCollected: 0,
-    totalPending: 0
-  });
+  const [summary, setSummary] = useState({ totalBilled: 0, totalCollected: 0, totalPending: 0 });
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('all');
 
-  // Modals
   const [showPayModal, setShowPayModal] = useState(false);
   const [showReceiptModal, setShowReceiptModal] = useState(false);
   const [showBatchModal, setShowBatchModal] = useState(false);
   const [showStructureModal, setShowStructureModal] = useState(false);
 
-  // Selected item states
   const [selectedInvoice, setSelectedInvoice] = useState(null);
   const [activeReceiptData, setActiveReceiptData] = useState(null);
   const [receiptLoading, setReceiptLoading] = useState(false);
 
-  // Form states
   const [submitting, setSubmitting] = useState(false);
   const [actionSuccess, setActionSuccess] = useState('');
 
@@ -81,17 +74,13 @@ export const FeeCollection = () => {
     try {
       setLoading(true);
       const [invRes, structRes] = await Promise.all([
-        api.get('/finance/invoices', {
-          params: { status: selectedStatus, search }
-        }),
+        api.get('/finance/invoices', { params: { status: selectedStatus, search } }),
         api.get('/finance/structures')
       ]);
 
       if (invRes.data.success) {
         setInvoices(invRes.data.data);
-        if (invRes.data.summary) {
-          setSummary(invRes.data.summary);
-        }
+        if (invRes.data.summary) setSummary(invRes.data.summary);
       }
       if (structRes.data.success) {
         setStructures(structRes.data.data);
@@ -135,8 +124,6 @@ export const FeeCollection = () => {
         setActionSuccess(res.data.message);
         setShowPayModal(false);
         fetchFinanceData();
-
-        // Load receipt immediately for printing
         if (res.data.receiptNumber) {
           fetchAndShowReceipt(res.data.receiptNumber);
         }
@@ -148,16 +135,16 @@ export const FeeCollection = () => {
     }
   };
 
-  const fetchAndShowReceipt = async (receiptNumber) => {
+  const fetchAndShowReceipt = async (receiptOrInvoice) => {
     try {
       setReceiptLoading(true);
       setShowReceiptModal(true);
-      const res = await api.get(`/finance/receipts/${receiptNumber}`);
+      const res = await api.get(`/finance/receipts/${encodeURIComponent(receiptOrInvoice)}`);
       if (res.data.success) {
         setActiveReceiptData(res.data.data);
       }
     } catch (err) {
-      alert('Error fetching official receipt');
+      alert(err.response?.data?.message || 'Error fetching official receipt');
       setShowReceiptModal(false);
     } finally {
       setReceiptLoading(false);
@@ -200,9 +187,7 @@ export const FeeCollection = () => {
     }
   };
 
-  const formatINR = (val) => {
-    return '₹' + Number(val || 0).toLocaleString('en-IN');
-  };
+  const formatINR = (val) => '₹' + Number(val || 0).toLocaleString('en-IN');
 
   const getStatusBadge = (status) => {
     switch (status) {
@@ -222,51 +207,39 @@ export const FeeCollection = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-emerald-950/70 via-slate-900 to-teal-950/50 p-6 rounded-2xl border border-emerald-800/40 shadow-xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/95 p-6 rounded-3xl border border-slate-200/90 shadow-sm">
         <div>
-          <div className="flex items-center space-x-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-1">
-            <CreditCard className="w-4 h-4" />
+          <div className="flex items-center space-x-2 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-1">
+            <CreditCard className="w-4 h-4 text-emerald-600" />
             <span>Accounts & Fee Management</span>
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">
-            Fee Collection, Invoicing & Receipts
+          <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+            {isParent ? 'Ward Fee Invoices & Online Payments' : 'Fee Collection, Invoicing & Receipts'}
           </h1>
-          <p className="text-sm text-slate-300 mt-1">
-            Class-wise fee billing, instant payment settlement (UPI / Cash / Card), automated balance ledgers, and printable official receipts.
+          <p className="text-xs text-slate-500 mt-1 font-medium">
+            Career Convent High School Garhi • Class-wise fee billing, UPI/Cash/Card settlements & printable receipts.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <Button
-            variant="outline"
-            icon={Layers}
-            onClick={() => setShowStructureModal(true)}
-            size="sm"
-          >
-            Fee Structures
-          </Button>
-          <Button
-            variant="outline"
-            icon={PlusCircle}
-            onClick={() => setShowBatchModal(true)}
-            size="sm"
-          >
-            Batch Invoicing
-          </Button>
-        </div>
+        {canManageFees && (
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant="secondary" icon={Layers} onClick={() => setShowStructureModal(true)} size="sm">
+              Fee Structures
+            </Button>
+            <Button variant="primary" icon={PlusCircle} onClick={() => setShowBatchModal(true)} size="sm">
+              Batch Invoicing
+            </Button>
+          </div>
+        )}
       </div>
 
-      {/* Action Notification Alert */}
       {actionSuccess && (
-        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-between animate-fade-in">
+        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <CheckCircle className="w-5 h-5 flex-shrink-0" />
-            <span className="text-sm font-medium">{actionSuccess}</span>
+            <CheckCircle className="w-5 h-5 flex-shrink-0 text-emerald-600" />
+            <span className="text-sm font-semibold">{actionSuccess}</span>
           </div>
-          <button
-            onClick={() => setActionSuccess('')}
-            className="text-xs text-emerald-400/80 hover:text-emerald-300 font-semibold uppercase"
-          >
+          <button onClick={() => setActionSuccess('')} className="text-xs text-emerald-700 font-bold uppercase">
             Dismiss
           </button>
         </div>
@@ -274,58 +247,45 @@ export const FeeCollection = () => {
 
       {/* Financial Health KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        <div className="bg-slate-900/90 border border-slate-800 p-4 rounded-xl shadow-sm">
+        <div className="bg-white/95 border border-slate-200/90 p-5 rounded-2xl shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">Total Billed Fees</span>
-            <DollarSign className="w-4 h-4 text-blue-400" />
+            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Billed Fees</span>
+            <DollarSign className="w-4 h-4 text-brand-600" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-white font-mono">
-            {formatINR(summary.totalBilled)}
-          </div>
-          <span className="text-2xs text-slate-400 mt-1 block">Active Invoiced Students</span>
+          <div className="mt-2 text-2xl font-black text-slate-900 font-mono">{formatINR(summary.totalBilled)}</div>
+          <span className="text-2xs text-slate-500 mt-1 block font-medium">Active Invoiced Dues</span>
         </div>
 
-        <div className="bg-slate-900/90 border border-slate-800 p-4 rounded-xl shadow-sm">
+        <div className="bg-white/95 border border-slate-200/90 p-5 rounded-2xl shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">Total Collected</span>
-            <CheckCircle className="w-4 h-4 text-emerald-400" />
+            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Collected</span>
+            <CheckCircle className="w-4 h-4 text-emerald-600" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-emerald-400 font-mono">
-            {formatINR(summary.totalCollected)}
-          </div>
-          <span className="text-2xs text-slate-400 mt-1 block">Bank & Counter Settlements</span>
+          <div className="mt-2 text-2xl font-black text-emerald-700 font-mono">{formatINR(summary.totalCollected)}</div>
+          <span className="text-2xs text-slate-500 mt-1 block font-medium">Bank & Counter Settlements</span>
         </div>
 
-        <div className="bg-slate-900/90 border border-slate-800 p-4 rounded-xl shadow-sm">
+        <div className="bg-white/95 border border-slate-200/90 p-5 rounded-2xl shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">Pending Dues Balance</span>
-            <Clock className="w-4 h-4 text-amber-400" />
+            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Pending Dues Balance</span>
+            <Clock className="w-4 h-4 text-amber-600" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-amber-400 font-mono">
-            {formatINR(summary.totalPending)}
-          </div>
-          <span className="text-2xs text-slate-400 mt-1 block">Receivables / Outstanding</span>
+          <div className="mt-2 text-2xl font-black text-amber-600 font-mono">{formatINR(summary.totalPending)}</div>
+          <span className="text-2xs text-slate-500 mt-1 block font-medium">Receivables / Outstanding</span>
         </div>
 
-        <div className="bg-gradient-to-br from-emerald-950/60 to-slate-900 border border-emerald-800/40 p-4 rounded-xl shadow-sm">
+        <div className="bg-emerald-50/70 border border-emerald-200 p-5 rounded-2xl shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-emerald-300">Collection Efficiency</span>
-            <TrendingUp className="w-4 h-4 text-emerald-400" />
+            <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider">Collection Efficiency</span>
+            <TrendingUp className="w-4 h-4 text-emerald-600" />
           </div>
           {(() => {
-            const pct = summary.totalBilled > 0
-              ? Math.round((summary.totalCollected / summary.totalBilled) * 100)
-              : 0;
+            const pct = summary.totalBilled > 0 ? Math.round((summary.totalCollected / summary.totalBilled) * 100) : 0;
             return (
               <>
-                <div className="mt-2 text-2xl font-bold text-white">
-                  {pct}%
-                </div>
-                <div className="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden">
-                  <div
-                    className="bg-emerald-500 h-1.5 rounded-full transition-all duration-500"
-                    style={{ width: `${Math.min(100, pct)}%` }}
-                  />
+                <div className="mt-2 text-2xl font-black text-slate-900">{pct}%</div>
+                <div className="w-full bg-emerald-100 rounded-full h-1.5 mt-2 overflow-hidden">
+                  <div className="bg-emerald-600 h-1.5 rounded-full transition-all duration-500" style={{ width: `${Math.min(100, pct)}%` }} />
                 </div>
               </>
             );
@@ -334,13 +294,11 @@ export const FeeCollection = () => {
       </div>
 
       {/* Tabs Switcher */}
-      <div className="border-b border-slate-800 flex items-center space-x-6 text-sm font-semibold">
+      <div className="border-b border-slate-200 flex items-center space-x-6 text-sm font-bold">
         <button
           onClick={() => setActiveTab('invoices')}
           className={`pb-3 transition-colors border-b-2 flex items-center space-x-2 ${
-            activeTab === 'invoices'
-              ? 'border-emerald-500 text-emerald-400'
-              : 'border-transparent text-slate-400 hover:text-slate-200'
+            activeTab === 'invoices' ? 'border-emerald-600 text-emerald-700' : 'border-transparent text-slate-500 hover:text-slate-900'
           }`}
         >
           <CreditCard className="w-4 h-4" />
@@ -350,9 +308,7 @@ export const FeeCollection = () => {
         <button
           onClick={() => setActiveTab('structures')}
           className={`pb-3 transition-colors border-b-2 flex items-center space-x-2 ${
-            activeTab === 'structures'
-              ? 'border-emerald-500 text-emerald-400'
-              : 'border-transparent text-slate-400 hover:text-slate-200'
+            activeTab === 'structures' ? 'border-emerald-600 text-emerald-700' : 'border-transparent text-slate-500 hover:text-slate-900'
           }`}
         >
           <Layers className="w-4 h-4" />
@@ -362,8 +318,7 @@ export const FeeCollection = () => {
 
       {activeTab === 'invoices' && (
         <div className="space-y-4">
-          {/* Filters & Search */}
-          <div className="bg-slate-900/90 border border-slate-800 p-4 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="bg-white/95 border border-slate-200/90 p-4 rounded-2xl shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center space-x-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
               {[
                 { id: 'all', label: 'All Status' },
@@ -374,10 +329,10 @@ export const FeeCollection = () => {
                 <button
                   key={tab.id}
                   onClick={() => setSelectedStatus(tab.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                     selectedStatus === tab.id
-                      ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-500/20'
-                      : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white'
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
                   }`}
                 >
                   {tab.label}
@@ -392,39 +347,32 @@ export const FeeCollection = () => {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search student, invoice #, admission #..."
-                className="w-full bg-slate-950 border border-slate-700/80 rounded-lg pl-9 pr-4 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-emerald-600"
               />
             </div>
           </div>
 
-          {/* Invoices Table */}
-          <div className="bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden shadow-sm">
+          <div className="bg-white/95 border border-slate-200/90 rounded-3xl overflow-hidden shadow-sm">
             {loading ? (
               <div className="p-8 space-y-3">
                 <LoadingSkeleton className="h-6 w-1/3" />
                 <LoadingSkeleton className="h-10 w-full" />
-                <LoadingSkeleton className="h-10 w-full" />
               </div>
             ) : invoices.length === 0 ? (
               <div className="p-12 text-center space-y-3">
-                <CreditCard className="w-12 h-12 text-slate-600 mx-auto" />
-                <h3 className="text-base font-semibold text-white">No Invoices Found</h3>
-                <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                  No fee invoices match your search. Click 'Batch Invoicing' to generate quarterly invoices for enrolled students.
-                </p>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  icon={PlusCircle}
-                  onClick={() => setShowBatchModal(true)}
-                >
-                  Generate Billing Invoices
-                </Button>
+                <CreditCard className="w-12 h-12 text-slate-300 mx-auto" />
+                <h3 className="text-base font-bold text-slate-900">No Invoices Found</h3>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto">No fee invoices match your search.</p>
+                {canManageFees && (
+                  <Button variant="secondary" size="sm" icon={PlusCircle} onClick={() => setShowBatchModal(true)}>
+                    Generate Billing Invoices
+                  </Button>
+                )}
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs text-slate-300">
-                  <thead className="bg-slate-850/80 uppercase tracking-wider text-2xs font-semibold text-slate-400 border-b border-slate-800">
+                <table className="w-full text-left text-xs text-slate-600">
+                  <thead className="bg-slate-50 uppercase tracking-wider text-2xs font-bold text-slate-500 border-b border-slate-200">
                     <tr>
                       <th className="py-3.5 px-4">Invoice # & Billing Cycle</th>
                       <th className="py-3.5 px-4">Student & Admission</th>
@@ -435,65 +383,41 @@ export const FeeCollection = () => {
                       <th className="py-3.5 px-4 text-right">Settlement</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/80">
+                  <tbody className="divide-y divide-slate-100">
                     {invoices.map((inv) => (
-                      <tr key={inv._id} className="hover:bg-slate-800/40 transition-colors">
-                        {/* Invoice & Cycle */}
+                      <tr key={inv._id} className="hover:bg-slate-50/80 transition-colors">
                         <td className="py-3.5 px-4">
-                          <div className="font-mono font-bold text-white text-xs">{inv.invoiceNumber}</div>
-                          <div className="text-2xs text-slate-400 truncate max-w-xs">{inv.billingCycle}</div>
+                          <div className="font-mono font-bold text-slate-900 text-xs">{inv.invoiceNumber}</div>
+                          <div className="text-2xs text-slate-500 truncate max-w-xs">{inv.billingCycle}</div>
                         </td>
-
-                        {/* Student */}
                         <td className="py-3.5 px-4">
-                          <div className="font-semibold text-white text-sm">{inv.studentName}</div>
-                          <div className="flex items-center space-x-2 text-2xs text-slate-400">
-                            <span className="font-mono text-emerald-400">{inv.admissionNumber}</span>
+                          <div className="font-bold text-slate-900 text-sm">{inv.studentName}</div>
+                          <div className="flex items-center space-x-2 text-2xs text-slate-500">
+                            <span className="font-mono font-bold text-emerald-700">{inv.admissionNumber}</span>
                             <span>•</span>
                             <span>{inv.className}</span>
                           </div>
                         </td>
-
-                        {/* Billed */}
-                        <td className="py-3.5 px-4 font-mono font-medium text-slate-200">
-                          {formatINR(inv.totalAmount)}
-                        </td>
-
-                        {/* Paid */}
-                        <td className="py-3.5 px-4 font-mono font-semibold text-emerald-400">
-                          {formatINR(inv.paidAmount)}
-                        </td>
-
-                        {/* Balance */}
-                        <td className="py-3.5 px-4 font-mono font-bold text-amber-400">
-                          {formatINR(inv.balanceAmount)}
-                        </td>
-
-                        {/* Status */}
-                        <td className="py-3.5 px-4">
-                          {getStatusBadge(inv.status)}
-                        </td>
-
-                        {/* Action Buttons */}
+                        <td className="py-3.5 px-4 font-mono font-semibold text-slate-800">{formatINR(inv.totalAmount)}</td>
+                        <td className="py-3.5 px-4 font-mono font-bold text-emerald-700">{formatINR(inv.paidAmount)}</td>
+                        <td className="py-3.5 px-4 font-mono font-bold text-amber-600">{formatINR(inv.balanceAmount)}</td>
+                        <td className="py-3.5 px-4">{getStatusBadge(inv.status)}</td>
                         <td className="py-3.5 px-4 text-right">
                           <div className="flex items-center justify-end space-x-2">
                             {inv.balanceAmount > 0 && (
                               <button
                                 onClick={() => handleOpenPayModal(inv)}
-                                className="px-3 py-1 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-500 shadow-sm shadow-emerald-600/30 transition-all flex items-center space-x-1"
+                                className="px-3 py-1.5 text-xs font-bold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition-all flex items-center space-x-1"
                               >
                                 <DollarSign className="w-3 h-3" />
-                                <span>Collect Fee</span>
+                                <span>{isParent ? 'Pay Fee' : 'Collect Fee'}</span>
                               </button>
                             )}
 
                             {inv.paidAmount > 0 && (
                               <button
-                                onClick={() => {
-                                  // Find receipt by invoice or fetch
-                                  fetchAndShowReceipt(`RCP-2026-01001`);
-                                }}
-                                className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors flex items-center space-x-1"
+                                onClick={() => fetchAndShowReceipt(inv.invoiceNumber)}
+                                className="px-2.5 py-1.5 text-xs font-bold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors flex items-center space-x-1"
                               >
                                 <Receipt className="w-3 h-3" />
                                 <span>Receipt</span>
@@ -511,41 +435,34 @@ export const FeeCollection = () => {
         </div>
       )}
 
-      {/* Class Fee Structures Tab */}
       {activeTab === 'structures' && (
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {structures.map((st) => (
-              <div key={st._id} className="bg-slate-900/90 border border-slate-800 p-5 rounded-xl shadow-sm space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-2">
-                    <Building className="w-4 h-4 text-emerald-400" />
-                    <h3 className="font-bold text-white text-base">{st.className}</h3>
-                  </div>
-                  <Badge variant="emerald">Active Package</Badge>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {structures.map((st) => (
+            <div key={st._id} className="bg-white/95 border border-slate-200/90 p-5 rounded-3xl shadow-sm space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                  <Building className="w-4 h-4 text-emerald-600" />
+                  <h3 className="font-bold text-slate-900 text-base">{st.className}</h3>
                 </div>
-
-                <div className="space-y-2 text-xs">
-                  <div className="text-2xs font-semibold uppercase tracking-wider text-slate-400">
-                    Fee Breakdown Heads
-                  </div>
-                  {st.feeHeads?.map((h, idx) => (
-                    <div key={idx} className="flex justify-between items-center text-slate-300">
-                      <span>{h.headName}</span>
-                      <span className="font-mono font-semibold text-white">{formatINR(h.amount)}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="pt-3 border-t border-slate-800 flex justify-between items-center">
-                  <span className="text-xs font-semibold text-slate-400">Total Annual Fee</span>
-                  <span className="text-base font-bold text-emerald-400 font-mono">
-                    {formatINR(st.totalAnnualFee)}
-                  </span>
-                </div>
+                <Badge variant="emerald">Active Package</Badge>
               </div>
-            ))}
-          </div>
+
+              <div className="space-y-2 text-xs">
+                <div className="text-2xs font-bold uppercase tracking-wider text-slate-500">Fee Breakdown Heads</div>
+                {st.feeHeads?.map((h, idx) => (
+                  <div key={idx} className="flex justify-between items-center text-slate-600">
+                    <span>{h.headName}</span>
+                    <span className="font-mono font-bold text-slate-900">{formatINR(h.amount)}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-3 border-t border-slate-100 flex justify-between items-center">
+                <span className="text-xs font-bold text-slate-500">Total Annual Fee</span>
+                <span className="text-base font-black text-emerald-700 font-mono">{formatINR(st.totalAnnualFee)}</span>
+              </div>
+            </div>
+          ))}
         </div>
       )}
 
@@ -557,32 +474,28 @@ export const FeeCollection = () => {
         maxWidth="max-w-md"
       >
         <form onSubmit={handleCollectPayment} className="space-y-4">
-          <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1.5 text-xs">
-            <div className="flex justify-between text-slate-400">
+          <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5 text-xs">
+            <div className="flex justify-between text-slate-500">
               <span>Invoice Ref:</span>
-              <span className="font-mono font-semibold text-slate-200">{selectedInvoice?.invoiceNumber}</span>
+              <span className="font-mono font-bold text-slate-900">{selectedInvoice?.invoiceNumber}</span>
             </div>
-            <div className="flex justify-between text-slate-400">
+            <div className="flex justify-between text-slate-500">
               <span>Student / Admission:</span>
-              <span className="text-slate-200">{selectedInvoice?.studentName} ({selectedInvoice?.admissionNumber})</span>
+              <span className="text-slate-800 font-medium">{selectedInvoice?.studentName} ({selectedInvoice?.admissionNumber})</span>
             </div>
-            <div className="flex justify-between text-slate-400">
+            <div className="flex justify-between text-slate-500">
               <span>Total Outstanding Dues:</span>
-              <span className="font-mono font-bold text-amber-400 text-sm">
-                {formatINR(selectedInvoice?.balanceAmount)}
-              </span>
+              <span className="font-mono font-black text-amber-600 text-sm">{formatINR(selectedInvoice?.balanceAmount)}</span>
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-xs font-semibold text-slate-300">
-                Payment Amount (₹) *
-              </label>
+              <label className="text-xs font-bold text-slate-700">Payment Amount (₹) *</label>
               <button
                 type="button"
                 onClick={() => setPaymentForm({ ...paymentForm, amount: String(selectedInvoice?.balanceAmount) })}
-                className="text-2xs text-emerald-400 hover:underline font-semibold"
+                className="text-2xs text-emerald-700 hover:underline font-bold"
               >
                 Pay Full Balance
               </button>
@@ -594,18 +507,16 @@ export const FeeCollection = () => {
               max={selectedInvoice?.balanceAmount}
               value={paymentForm.amount}
               onChange={(e) => setPaymentForm({ ...paymentForm, amount: e.target.value })}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-mono font-bold focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 font-mono font-bold focus:outline-none focus:border-emerald-600"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">
-              Payment Method *
-            </label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">Payment Method *</label>
             <select
               value={paymentForm.paymentMode}
               onChange={(e) => setPaymentForm({ ...paymentForm, paymentMode: e.target.value })}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-medium"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-600 font-medium"
             >
               <option value="UPI">UPI (Google Pay / PhonePe / Paytm / QR)</option>
               <option value="Cash">Cash at Counter</option>
@@ -616,48 +527,33 @@ export const FeeCollection = () => {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">
-              Transaction Ref / UTR / Cheque # *
-            </label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">Transaction Ref / UTR / Cheque # *</label>
             <input
               type="text"
               required
               value={paymentForm.transactionRef}
               onChange={(e) => setPaymentForm({ ...paymentForm, transactionRef: e.target.value })}
-              placeholder="e.g. UPI/391029103/HDFC or Cheque #00129"
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+              placeholder="e.g. UPI/391029103/HDFC"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-600"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">
-              Cashier Remarks
-            </label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">Cashier Remarks</label>
             <input
               type="text"
               value={paymentForm.remarks}
               onChange={(e) => setPaymentForm({ ...paymentForm, remarks: e.target.value })}
-              placeholder="e.g. Q3 fee payment received at counter"
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+              placeholder="e.g. Q3 fee payment received"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-600"
             />
           </div>
 
-          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-800">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setShowPayModal(false)}
-            >
+          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-200">
+            <Button type="button" variant="secondary" size="sm" onClick={() => setShowPayModal(false)}>
               Cancel
             </Button>
-            <Button
-              type="submit"
-              variant="primary"
-              size="sm"
-              loading={submitting}
-              className="bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-600/30"
-            >
+            <Button type="submit" variant="primary" size="sm" loading={submitting} className="bg-emerald-600 hover:bg-emerald-700">
               Receive ₹{Number(paymentForm.amount || 0).toLocaleString('en-IN')} & Print Receipt
             </Button>
           </div>
@@ -673,78 +569,54 @@ export const FeeCollection = () => {
       >
         <form onSubmit={handleBatchGenerate} className="space-y-4">
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">
-              Select Class *
-            </label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">Select Class *</label>
             <select
               value={batchForm.className}
               onChange={(e) => setBatchForm({ ...batchForm, className: e.target.value })}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-medium"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-600 font-medium"
             >
-              <option value="Class 10">Class 10</option>
-              <option value="Class 9">Class 9</option>
-              <option value="Class 8">Class 8</option>
-              <option value="Class 7">Class 7</option>
-              <option value="Class 6">Class 6</option>
+              {['Class 10','Class 9','Class 8','Class 7','Class 6'].map(c => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">
-              Billing Cycle Name *
-            </label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">Billing Cycle Name *</label>
             <input
               type="text"
               required
               value={batchForm.billingCycle}
               onChange={(e) => setBatchForm({ ...batchForm, billingCycle: e.target.value })}
-              placeholder="Quarter 3 (Oct - Dec 2026)"
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-600"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">
-              Total Billed Amount Per Student (₹) *
-            </label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">Total Billed Amount Per Student (₹) *</label>
             <input
               type="number"
               required
               value={batchForm.amount}
               onChange={(e) => setBatchForm({ ...batchForm, amount: Number(e.target.value) })}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-mono font-bold"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-600 font-mono font-bold"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">
-              Due Date *
-            </label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">Due Date *</label>
             <input
               type="date"
               required
               value={batchForm.dueDate}
               onChange={(e) => setBatchForm({ ...batchForm, dueDate: e.target.value })}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-600"
             />
           </div>
 
-          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-800">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setShowBatchModal(false)}
-            >
+          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-200">
+            <Button type="button" variant="secondary" size="sm" onClick={() => setShowBatchModal(false)}>
               Cancel
             </Button>
-            <Button
-              type="submit"
-              variant="primary"
-              size="sm"
-              loading={submitting}
-              className="bg-emerald-600 hover:bg-emerald-500"
-            >
+            <Button type="submit" variant="primary" size="sm" loading={submitting} className="bg-emerald-600 hover:bg-emerald-700">
               Generate Class Invoices
             </Button>
           </div>
@@ -762,19 +634,12 @@ export const FeeCollection = () => {
           <div className="p-8 space-y-3">
             <LoadingSkeleton className="h-6 w-1/2" />
             <LoadingSkeleton className="h-20 w-full" />
-            <LoadingSkeleton className="h-32 w-full" />
           </div>
         ) : (
           <div className="space-y-4">
-            {/* Printable Receipt Container */}
-            <div id="printable-receipt" className="p-6 bg-white text-slate-900 rounded-xl shadow-lg border border-slate-300 font-sans space-y-4">
-              {/* Receipt Header */}
+            <div id="printable-receipt" className="p-6 bg-white text-slate-900 rounded-xl shadow-sm border border-slate-300 font-sans space-y-4">
               <div className="text-center border-b-2 border-slate-900 pb-3">
-                <img
-                  src="/assets/school-logo.png"
-                  alt="Career Convent Logo"
-                  className="w-14 h-14 mx-auto object-contain mb-1.5"
-                />
+                <img src="/assets/school-logo.png" alt="Career Convent Logo" className="w-14 h-14 mx-auto object-contain mb-1.5" />
                 <h2 className="text-xl font-black uppercase tracking-tight text-slate-900">
                   {activeReceiptData.institution?.name || 'Career Convent High School Garhi'}
                 </h2>
@@ -788,7 +653,6 @@ export const FeeCollection = () => {
                 </div>
               </div>
 
-              {/* Receipt Meta */}
               <div className="grid grid-cols-2 text-xs gap-2 py-2 border-b border-slate-200">
                 <div>
                   <p><strong className="text-slate-800">Receipt No:</strong> <span className="font-mono font-bold text-emerald-800">{activeReceiptData.receipt?.receiptNumber}</span></p>
@@ -802,7 +666,6 @@ export const FeeCollection = () => {
                 </div>
               </div>
 
-              {/* Itemized Table */}
               <table className="w-full text-xs text-left border-collapse border border-slate-300">
                 <thead className="bg-slate-100 font-bold uppercase text-2xs text-slate-700">
                   <tr>
@@ -812,12 +675,8 @@ export const FeeCollection = () => {
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="border border-slate-300 p-2 font-medium">Tuition & Institutional Development Fee</td>
-                    <td className="border border-slate-300 p-2 text-right font-mono font-semibold">₹18,000</td>
-                  </tr>
-                  <tr>
-                    <td className="border border-slate-300 p-2 font-medium">Computer Laboratory & Library Charges</td>
-                    <td className="border border-slate-300 p-2 text-right font-mono font-semibold">₹6,500</td>
+                    <td className="border border-slate-300 p-2 font-medium">Tuition, Lab & Development Fee ({activeReceiptData.invoice?.billingCycle || 'Quarterly'})</td>
+                    <td className="border border-slate-300 p-2 text-right font-mono font-semibold">{formatINR(activeReceiptData.receipt?.amountPaid)}</td>
                   </tr>
                   <tr className="bg-emerald-50/50 font-bold">
                     <td className="border border-slate-300 p-2 text-emerald-900">Total Amount Settled on Receipt</td>
@@ -828,7 +687,6 @@ export const FeeCollection = () => {
                 </tbody>
               </table>
 
-              {/* Remarks & Signatures */}
               <div className="pt-4 flex justify-between items-end text-xs">
                 <div>
                   <p className="text-2xs text-slate-500">Remarks: {activeReceiptData.receipt?.remarks || 'Fee acknowledged in full.'}</p>
@@ -837,7 +695,6 @@ export const FeeCollection = () => {
                     <span>VERIFIED DIGITAL LEDGER ENTRY</span>
                   </div>
                 </div>
-
                 <div className="text-center">
                   <div className="w-32 border-b border-slate-400 mb-1"></div>
                   <p className="text-2xs font-bold text-slate-800 uppercase tracking-wider">Authorized Signatory</p>
@@ -846,22 +703,11 @@ export const FeeCollection = () => {
               </div>
             </div>
 
-            {/* Print & Action Footer */}
-            <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-800">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setShowReceiptModal(false)}
-              >
+            <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-200">
+              <Button variant="secondary" size="sm" onClick={() => setShowReceiptModal(false)}>
                 Close
               </Button>
-              <Button
-                variant="primary"
-                size="sm"
-                icon={Printer}
-                onClick={() => window.print()}
-                className="bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-600/30"
-              >
+              <Button variant="primary" size="sm" icon={Printer} onClick={() => window.print()} className="bg-emerald-600 hover:bg-emerald-700">
                 Print Official Receipt
               </Button>
             </div>
@@ -878,23 +724,19 @@ export const FeeCollection = () => {
       >
         <form onSubmit={handleCreateStructure} className="space-y-4">
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">
-              Class Grade *
-            </label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">Class Grade *</label>
             <input
               type="text"
               required
               value={structureForm.className}
               onChange={(e) => setStructureForm({ ...structureForm, className: e.target.value })}
-              placeholder="e.g. Class 9 or Class 11 Science"
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+              placeholder="e.g. Class 9 or Class 10"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-600"
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-300 block">
-              Fee Heads Breakdown
-            </label>
+            <label className="text-xs font-bold text-slate-700 block">Fee Heads Breakdown</label>
             {structureForm.feeHeads.map((head, idx) => (
               <div key={idx} className="flex items-center space-x-2">
                 <input
@@ -905,7 +747,7 @@ export const FeeCollection = () => {
                     heads[idx].headName = e.target.value;
                     setStructureForm({ ...structureForm, feeHeads: heads });
                   }}
-                  className="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white"
+                  className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-900"
                 />
                 <input
                   type="number"
@@ -915,28 +757,17 @@ export const FeeCollection = () => {
                     heads[idx].amount = Number(e.target.value);
                     setStructureForm({ ...structureForm, feeHeads: heads });
                   }}
-                  className="w-28 bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white font-mono"
+                  className="w-28 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-900 font-mono font-bold"
                 />
               </div>
             ))}
           </div>
 
-          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-800">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setShowStructureModal(false)}
-            >
+          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-200">
+            <Button type="button" variant="secondary" size="sm" onClick={() => setShowStructureModal(false)}>
               Cancel
             </Button>
-            <Button
-              type="submit"
-              variant="primary"
-              size="sm"
-              loading={submitting}
-              className="bg-emerald-600 hover:bg-emerald-500"
-            >
+            <Button type="submit" variant="primary" size="sm" loading={submitting} className="bg-emerald-600 hover:bg-emerald-700">
               Save Fee Structure
             </Button>
           </div>
@@ -947,4 +778,3 @@ export const FeeCollection = () => {
 };
 
 export default FeeCollection;
-

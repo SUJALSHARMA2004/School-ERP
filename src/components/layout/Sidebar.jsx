@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import api from '../../services/api';
 import { getRoleDefaultPath } from '../../utils/roles';
 import {
   LayoutDashboard,
@@ -60,11 +61,29 @@ const ALL_ROLES = [
 ];
 
 export const Sidebar = ({ isOpen, setIsOpen }) => {
-  const { user, switchRole, switchBranch, activeBranch, logout } = useAuth();
+  const { user, canSimulateRoles, switchRole, switchBranch, activeBranch, logout } = useAuth();
+  const [branches, setBranches] = useState([]);
   const location = useLocation();
   const navigate = useNavigate();
 
-  const userRole = user?.role || 'super_admin';
+  const userRole = user?.role || 'student';
+
+  useEffect(() => {
+    const loadBranches = async () => {
+      if (!['super_admin', 'school_owner', 'principal', 'vice_principal', 'admin_staff', 'it_admin'].includes(userRole)) {
+        return;
+      }
+      try {
+        const res = await api.get('/superadmin/branches');
+        if (res.data.success && Array.isArray(res.data.data)) {
+          setBranches(res.data.data);
+        }
+      } catch {
+        // Ignore if user lacks branch listing permission
+      }
+    };
+    loadBranches();
+  }, [userRole]);
 
   // Role-Based Navigation Sections & Module Mapping
   const rawNavSections = [
@@ -141,11 +160,13 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
     }))
     .filter(section => section.items.length > 0);
 
-  const handleRoleChange = (e) => {
+  const handleRoleChange = async (e) => {
     const newRole = e.target.value;
-    switchRole(newRole);
-    const targetPath = getRoleDefaultPath(newRole);
-    navigate(targetPath);
+    const res = await switchRole(newRole);
+    if (res?.success) {
+      const targetPath = getRoleDefaultPath(newRole);
+      navigate(targetPath);
+    }
   };
 
   const handleLogout = () => {
@@ -190,44 +211,56 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
         </button>
       </div>
 
-      {/* Campus Branch Switcher */}
+      {/* Campus Branch Switcher / Active Campus Indicator */}
       <div className="px-3.5 py-2 bg-slate-50/50 border-b border-slate-100">
         <div className="flex items-center justify-between text-3xs font-bold uppercase tracking-wider text-slate-400 mb-1">
           <span>Active Branch</span>
           <span className="text-emerald-600 font-semibold">Online</span>
         </div>
-        <select
-          value={activeBranch || 'main'}
-          onChange={(e) => switchBranch(e.target.value)}
-          className="w-full text-2xs font-semibold bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:border-brand-600 shadow-2xs"
-        >
-          <option value="main">Main Campus (Garhi)</option>
-          <option value="gurugram">City Branch Campus</option>
-        </select>
+        {branches.length > 0 ? (
+          <select
+            value={activeBranch || 'all'}
+            onChange={(e) => switchBranch(e.target.value)}
+            className="w-full text-2xs font-semibold bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:border-brand-600 shadow-2xs"
+          >
+            <option value="all">All Campus Wings</option>
+            {branches.map((b) => (
+              <option key={b._id} value={b._id}>
+                {b.branchName}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <div className="w-full text-2xs font-semibold bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 truncate">
+            {user?.branchName || 'Main Campus (Garhi)'}
+          </div>
+        )}
       </div>
 
-      {/* 21-Role Simulation Switcher */}
-      <div className="px-3.5 py-2 bg-brand-50/40 border-b border-slate-100">
-        <div className="flex items-center justify-between mb-1">
-          <span className="text-3xs uppercase tracking-wider text-brand-800 font-bold">
-            Simulate Persona (21 Roles)
-          </span>
-          <span className="text-3xs bg-brand-100 text-brand-800 px-1.5 py-0.2 rounded font-mono font-bold">
-            {user?.role}
-          </span>
+      {/* 21-Role Simulation Switcher — Strictly restricted to verified Super Admin / School Owner */}
+      {canSimulateRoles && (
+        <div className="px-3.5 py-2 bg-brand-50/40 border-b border-slate-100">
+          <div className="flex items-center justify-between mb-1">
+            <span className="text-3xs uppercase tracking-wider text-brand-800 font-bold">
+              Simulate Persona (21 Roles)
+            </span>
+            <span className="text-3xs bg-brand-100 text-brand-800 px-1.5 py-0.2 rounded font-mono font-bold">
+              {user?.role}
+            </span>
+          </div>
+          <select
+            value={user?.role || 'super_admin'}
+            onChange={handleRoleChange}
+            className="w-full text-2xs bg-white text-slate-800 border border-brand-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-brand-600 font-semibold shadow-2xs"
+          >
+            {ALL_ROLES.map((r) => (
+              <option key={r.key} value={r.key}>
+                {r.label}
+              </option>
+            ))}
+          </select>
         </div>
-        <select
-          value={user?.role || 'super_admin'}
-          onChange={handleRoleChange}
-          className="w-full text-2xs bg-white text-slate-800 border border-brand-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-brand-600 font-semibold shadow-2xs"
-        >
-          {ALL_ROLES.map((r) => (
-            <option key={r.key} value={r.key}>
-              {r.label}
-            </option>
-          ))}
-        </select>
-      </div>
+      )}
 
       {/* Navigation Scroll: Displays All ERP Options Cleanly */}
       <div className="flex-1 overflow-y-auto px-2.5 py-3 space-y-4 scrollbar-thin">

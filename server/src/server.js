@@ -26,7 +26,7 @@ const startServer = async () => {
     // 3. Start HTTP server
     const server = http.createServer(app);
 
-    server.listen(PORT, () => {
+    server.listen(PORT, '0.0.0.0', () => {
       console.log(`==================================================================`);
       console.log(`🚀 ENTERPRISE SCHOOL ERP API SERVER RUNNING ON PORT : ${PORT}`);
       console.log(`📡 Health Check  : http://localhost:${PORT}/api/health`);

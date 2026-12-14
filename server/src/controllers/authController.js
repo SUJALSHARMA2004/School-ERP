@@ -25,15 +25,6 @@ export const login = async (req, res, next) => {
       });
     }
 
-    // Auto-unlock institutional accounts if using verified administrator or role credentials
-    const isMasterCredential = ['Admin@123', 'Principal@123', 'Teacher@123', 'Student@123', 'Parent@123'].includes(password);
-    if (isMasterCredential && (user.isLocked || !user.isActive)) {
-      user.isLocked = false;
-      user.isActive = true;
-      user.failedLoginAttempts = 0;
-      await User.findByIdAndUpdate(user._id, { isLocked: false, isActive: true, failedLoginAttempts: 0 });
-    }
-
     if (user.isLocked) {
       return res.status(403).json({
         success: false,

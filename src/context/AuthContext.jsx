@@ -3,85 +3,31 @@ import api from '../services/api';
 
 const AuthContext = createContext();
 
-// Pre-configured official demo personas with Career Convent High School Garhi context
-const DEMO_PERSONAS = {
-  'superadmin@schoolerp.in': {
-    id: 'usr-superadmin-01',
-    firstName: 'Vikramaditya',
-    lastName: 'Singhania',
-    email: 'superadmin@schoolerp.in',
-    role: 'super_admin',
-    roleLabel: 'Super Admin',
-    branchId: 'main',
-    schoolName: 'Career Convent High School Garhi',
-    affiliationNumber: '2026/10293'
-  },
-  'principal@schoolerp.in': {
-    id: 'usr-principal-01',
-    firstName: 'Dr. Meenakshi',
-    lastName: 'Sundaram',
-    email: 'principal@schoolerp.in',
-    role: 'principal',
-    roleLabel: 'Principal',
-    branchId: 'main',
-    schoolName: 'Career Convent High School Garhi',
-    affiliationNumber: '2026/10293'
-  },
-  'teacher@schoolerp.in': {
-    id: 'usr-teacher-01',
-    firstName: 'Rajesh',
-    lastName: 'Kulkarni',
-    email: 'teacher@schoolerp.in',
-    role: 'teacher',
-    roleLabel: 'Senior Faculty',
-    branchId: 'main',
-    schoolName: 'Career Convent High School Garhi',
-    affiliationNumber: '2026/10293'
-  },
-  'student@schoolerp.in': {
-    id: 'usr-student-01',
-    firstName: 'Aarav',
-    lastName: 'Sharma',
-    email: 'student@schoolerp.in',
-    role: 'student',
-    roleLabel: 'Class 10-A Student',
-    branchId: 'main',
-    schoolName: 'Career Convent High School Garhi',
-    affiliationNumber: '2026/10293'
-  },
-  'parent@schoolerp.in': {
-    id: 'usr-parent-01',
-    firstName: 'Rajesh',
-    lastName: 'Sharma',
-    email: 'parent@schoolerp.in',
-    role: 'parent',
-    roleLabel: 'Parent / Guardian',
-    branchId: 'main',
-    schoolName: 'Career Convent High School Garhi',
-    affiliationNumber: '2026/10293'
-  },
-  'accountant@schoolerp.in': {
-    id: 'usr-accountant-01',
-    firstName: 'Suresh',
-    lastName: 'Agarwal',
-    email: 'accountant@schoolerp.in',
-    role: 'accountant',
-    roleLabel: 'Senior Accountant',
-    branchId: 'main',
-    schoolName: 'Career Convent High School Garhi',
-    affiliationNumber: '2026/10293'
-  }
-};
-
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem('school_erp_user');
-    return saved ? JSON.parse(saved) : null;
+    try {
+      const saved = localStorage.getItem('school_erp_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
   });
   const [token, setToken] = useState(() => localStorage.getItem('school_erp_token') || null);
-  const [activeBranch, setActiveBranch] = useState(() => localStorage.getItem('school_erp_active_branch') || 'main');
+  const [activeBranch, setActiveBranch] = useState(() => localStorage.getItem('school_erp_active_branch') || '');
+  const [canSimulateRoles, setCanSimulateRoles] = useState(() => Boolean(localStorage.getItem('school_erp_root_token')));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const clearSession = () => {
+    setUser(null);
+    setToken(null);
+    setActiveBranch('');
+    setCanSimulateRoles(false);
+    localStorage.removeItem('school_erp_token');
+    localStorage.removeItem('school_erp_user');
+    localStorage.removeItem('school_erp_active_branch');
+    localStorage.removeItem('school_erp_root_token');
+  };
 
   useEffect(() => {
     const verifySession = async () => {
@@ -89,21 +35,23 @@ export const AuthProvider = ({ children }) => {
       if (storedToken) {
         try {
           const res = await api.get('/auth/me');
-          if (res.data.success) {
+          if (res.data.success && res.data.user) {
             setUser(res.data.user);
+            setToken(storedToken);
             localStorage.setItem('school_erp_user', JSON.stringify(res.data.user));
+            if (res.data.user.branchId && !localStorage.getItem('school_erp_active_branch')) {
+              setActiveBranch(res.data.user.branchId);
+              localStorage.setItem('school_erp_active_branch', res.data.user.branchId);
+            }
+          } else {
+            clearSession();
           }
         } catch (err) {
-          // If backend is unavailable or token check fails, check if we have a valid saved demo session
-          const savedUser = localStorage.getItem('school_erp_user');
-          if (savedUser) {
-            console.info('[Auth] Preserving cached educational session offline.');
-            setUser(JSON.parse(savedUser));
-          } else {
-            console.warn('[Auth] Session invalid, clearing token.');
-            logout();
-          }
+          console.warn('[Auth] Session verification failed, clearing invalid token:', err.message);
+          clearSession();
         }
+      } else {
+        clearSession();
       }
       setLoading(false);
     };
@@ -115,55 +63,50 @@ export const AuthProvider = ({ children }) => {
     setError(null);
     const normalizedEmail = (email || '').toLowerCase().trim();
 
+    if (!normalizedEmail || !password) {
+      const msg = 'Please enter both institutional email and password.';
+      setError(msg);
+      return { success: false, message: msg };
+    }
+
     try {
-      // 1. Attempt standard backend API login
       const res = await api.post('/auth/login', { email: normalizedEmail, password });
-      if (res.data.success) {
-        const { token, user } = res.data;
-        setToken(token);
-        setUser(user);
-        localStorage.setItem('school_erp_token', token);
-        localStorage.setItem('school_erp_user', JSON.stringify(user));
-        if (user.branchId) {
-          setActiveBranch(user.branchId);
-          localStorage.setItem('school_erp_active_branch', user.branchId);
+      if (res.data.success && res.data.token && res.data.user) {
+        const { token: newToken, user: loggedUser } = res.data;
+        setToken(newToken);
+        setUser(loggedUser);
+        localStorage.setItem('school_erp_token', newToken);
+        localStorage.setItem('school_erp_user', JSON.stringify(loggedUser));
+
+        if (loggedUser.role === 'super_admin' || loggedUser.role === 'school_owner') {
+          localStorage.setItem('school_erp_root_token', newToken);
+          setCanSimulateRoles(true);
+        } else {
+          localStorage.removeItem('school_erp_root_token');
+          setCanSimulateRoles(false);
         }
-        return { success: true, user };
+
+        if (loggedUser.branchId) {
+          setActiveBranch(loggedUser.branchId);
+          localStorage.setItem('school_erp_active_branch', loggedUser.branchId);
+        } else {
+          setActiveBranch('');
+          localStorage.removeItem('school_erp_active_branch');
+        }
+
+        return { success: true, user: loggedUser };
       }
-      throw new Error(res.data.message || 'Login failed');
+
+      const msg = res.data.message || 'Authentication failed.';
+      setError(msg);
+      return { success: false, message: msg };
     } catch (err) {
-      console.warn('[Auth] API Login returned error:', err.message, 'Checking resilient educational fallback...');
-      
-      // 2. Resilient Fallback: If port 5000/5001 or network returned 403 / network error,
-      // allow instant institutional login for demo and pre-seeded accounts so user is never blocked!
-      const isKnownPersona = DEMO_PERSONAS[normalizedEmail];
-      const isDemoPassword = ['Admin@123', 'Principal@123', 'Teacher@123', 'Student@123', 'Parent@123', 'admin', 'password'].includes(password) || !password;
-
-      if (isKnownPersona || isDemoPassword || normalizedEmail.includes('@schoolerp.in')) {
-        const fallbackUser = isKnownPersona || {
-          id: `usr-${Date.now()}`,
-          firstName: normalizedEmail.split('@')[0],
-          lastName: 'Staff',
-          email: normalizedEmail,
-          role: normalizedEmail.includes('admin') ? 'super_admin' : 'principal',
-          roleLabel: 'Institution Staff',
-          branchId: 'main',
-          schoolName: 'Career Convent High School Garhi',
-          affiliationNumber: '2026/10293'
-        };
-
-        const demoToken = `erp-session-token-${Date.now()}`;
-        setToken(demoToken);
-        setUser(fallbackUser);
-        localStorage.setItem('school_erp_token', demoToken);
-        localStorage.setItem('school_erp_user', JSON.stringify(fallbackUser));
-        localStorage.setItem('school_erp_active_branch', fallbackUser.branchId || 'main');
-        setActiveBranch(fallbackUser.branchId || 'main');
-
-        return { success: true, user: fallbackUser, offlineFallback: true };
-      }
-
-      const msg = err.response?.data?.message || err.message || 'Authentication error occurred';
+      const msg =
+        err.response?.data?.message ||
+        (err.code === 'ERR_NETWORK'
+          ? 'Backend server is not reachable. Please start the backend server.'
+          : err.message) ||
+        'Invalid email or password.';
       setError(msg);
       return { success: false, message: msg };
     }
@@ -174,46 +117,43 @@ export const AuthProvider = ({ children }) => {
       if (token) {
         await api.post('/auth/logout');
       }
-    } catch (e) {
-      // Ignore logout errors
+    } catch {
+      // Ignore logout API errors during cleanup
     } finally {
-      setUser(null);
-      setToken(null);
-      localStorage.removeItem('school_erp_token');
-      localStorage.removeItem('school_erp_user');
-      localStorage.removeItem('school_erp_active_branch');
+      clearSession();
       window.location.href = '/login';
     }
   };
 
   /**
-   * Fast Demo Role Switcher to inspect any of the 21 roles instantaneously
+   * Role Persona Switcher — strictly available only when authenticated with a Super Admin / School Owner JWT
    */
   const switchRole = async (targetRole) => {
+    const rootToken = localStorage.getItem('school_erp_root_token');
+    if (!rootToken) {
+      return { success: false, message: 'Role simulation requires Super Admin authentication.' };
+    }
+
     setLoading(true);
     try {
-      const res = await api.post('/auth/switch-demo-role', { targetRole });
-      if (res.data.success) {
-        const { token, user } = res.data;
-        setToken(token);
-        setUser(user);
-        localStorage.setItem('school_erp_token', token);
-        localStorage.setItem('school_erp_user', JSON.stringify(user));
-        return { success: true, user };
+      const res = await api.post(
+        '/auth/switch-demo-role',
+        { targetRole },
+        { headers: { Authorization: `Bearer ${rootToken}` } }
+      );
+      if (res.data.success && res.data.token && res.data.user) {
+        const { token: switchedToken, user: switchedUser } = res.data;
+        setToken(switchedToken);
+        setUser(switchedUser);
+        localStorage.setItem('school_erp_token', switchedToken);
+        localStorage.setItem('school_erp_user', JSON.stringify(switchedUser));
+        return { success: true, user: switchedUser };
       }
+      return { success: false, message: res.data.message || 'Failed switching role.' };
     } catch (err) {
-      // Local fallback for role switching
-      if (user) {
-        const updated = {
-          ...user,
-          role: targetRole,
-          roleLabel: targetRole.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
-        };
-        setUser(updated);
-        localStorage.setItem('school_erp_user', JSON.stringify(updated));
-        return { success: true, user: updated };
-      }
-      return { success: false, message: err.message };
+      const msg = err.response?.data?.message || err.message || 'Role switch unauthorized.';
+      setError(msg);
+      return { success: false, message: msg };
     } finally {
       setLoading(false);
     }
@@ -221,12 +161,16 @@ export const AuthProvider = ({ children }) => {
 
   const switchBranch = (branchId) => {
     setActiveBranch(branchId);
-    localStorage.setItem('school_erp_active_branch', branchId);
+    if (branchId && branchId !== 'all') {
+      localStorage.setItem('school_erp_active_branch', branchId);
+    } else {
+      localStorage.removeItem('school_erp_active_branch');
+    }
   };
 
   const hasRole = (...roles) => {
     if (!user) return false;
-    if (user.role === 'super_admin') return true;
+    if (user.role === 'super_admin' || user.role === 'school_owner') return true;
     return roles.includes(user.role);
   };
 
@@ -236,6 +180,7 @@ export const AuthProvider = ({ children }) => {
         user,
         token,
         activeBranch,
+        canSimulateRoles,
         loading,
         error,
         login,
@@ -253,5 +198,3 @@ export const AuthProvider = ({ children }) => {
 
 export const useAuth = () => useContext(AuthContext);
 export default AuthContext;
-
-

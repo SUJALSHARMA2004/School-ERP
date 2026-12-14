@@ -167,8 +167,8 @@ export const ParentDashboard = () => {
         </div>
 
         {/* Multi-Child Selector Buttons */}
-        <div className="flex items-center space-x-2 bg-slate-800/80 p-1.5 rounded-2xl border border-slate-700/80">
-          <span className="text-2xs font-semibold text-slate-400 px-2 uppercase tracking-wider">
+        <div className="flex items-center space-x-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+          <span className="text-2xs font-bold text-slate-500 px-2 uppercase tracking-wider">
             Child:
           </span>
           {children.map((c) => (
@@ -177,8 +177,8 @@ export const ParentDashboard = () => {
               onClick={() => setSelectedChildId(c._id)}
               className={`px-3 py-1.5 text-xs font-bold rounded-xl transition-all ${
                 activeChild._id === c._id
-                  ? 'bg-brand-600 text-white shadow-md shadow-brand-500/30'
-                  : 'text-slate-300 hover:bg-slate-700/60'
+                  ? 'bg-brand-600 text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-white hover:text-slate-900'
               }`}
             >
               {c.firstName} ({c.admissionNumber})

@@ -81,13 +81,17 @@ const runApiTest = async () => {
     console.log(`✓ RBAC Security check: Unauthenticated request rejected with status ${unauthorizedRes.status}`);
     if (unauthorizedRes.status !== 401) throw new Error('Expected 401 Unauthorized for missing token!');
 
-    // 7. Test Quick Role Switch
+    // 7. Test Quick Role Switch (with Super Admin token)
     const roleSwitchRes = await fetch(`${baseUrl}/api/auth/switch-demo-role`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
       body: JSON.stringify({ targetRole: 'teacher' })
     }).then(r => r.json());
     console.log(`✓ Quick Role Switch test: Switched to ${roleSwitchRes.user?.roleLabel} (${roleSwitchRes.user?.role})`);
+    if (!roleSwitchRes.success) throw new Error('Quick Role Switch failed!');
 
     console.log('--- ALL PHASE 1 API INTEGRATION TESTS PASSED WITH 100% SUCCESS ---');
     server.close(() => {

@@ -93,18 +93,25 @@ export const TeacherDashboard = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner: Teacher Greeting */}
-      <div className="p-6 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-slate-800 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center space-x-2">
-            <Badge variant="primary" size="xs">Faculty Command Console</Badge>
-            <span className="text-2xs text-slate-400">EMP #{teacher.employeeCode || 'EMP-T-042'}</span>
+      <div className="p-6 rounded-3xl bg-white/95 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center space-x-3.5">
+          <img
+            src="/assets/school-logo.png"
+            alt="Career Convent Logo"
+            className="w-12 h-12 object-contain rounded-2xl bg-white p-1 border border-slate-200 shadow-xs flex-shrink-0"
+          />
+          <div>
+            <div className="flex items-center space-x-2">
+              <Badge variant="primary" size="xs">Faculty Command Console</Badge>
+              <span className="text-2xs text-slate-500 font-mono font-semibold">EMP #{teacher.employeeCode || 'EMP-T-042'}</span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-1 tracking-tight">
+              Welcome, {teacher.fullName || 'Senior Faculty'}
+            </h1>
+            <p className="text-xs text-slate-500 mt-0.5 font-medium">
+              {teacher.designation || 'Senior PGT Mathematics'} • Class Teacher for Class 10-A • Career Convent High School Garhi
+            </p>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold mt-1 tracking-tight">
-            Welcome, {teacher.fullName || 'Senior Faculty'}
-          </h1>
-          <p className="text-xs text-slate-300 mt-0.5">
-            Senior PGT Mathematics • Class Teacher for Class 10-A • Academic Session 2026-27
-          </p>
         </div>
 
         <div className="flex items-center space-x-2.5">
@@ -113,7 +120,7 @@ export const TeacherDashboard = () => {
             variant="primary"
             icon={Plus}
             onClick={() => setShowHwModal(true)}
-            className="text-xs"
+            className="text-xs shadow-sm"
           >
             Assign Homework
           </Button>

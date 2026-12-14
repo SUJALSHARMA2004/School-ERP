@@ -319,7 +319,7 @@ export const Login = () => {
 
                 <button
                   type="button"
-                  onClick={() => handleQuickLoginAndEnter('principal@schoolerp.in', 'Principal@123')}
+                  onClick={() => handleQuickLoginAndEnter('principal@schoolerp.in', 'Admin@123')}
                   className="p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50/80 text-left border border-slate-200 hover:border-indigo-300 transition-all group"
                 >
                   <div className="font-bold text-indigo-700 group-hover:text-indigo-800 flex items-center justify-between">

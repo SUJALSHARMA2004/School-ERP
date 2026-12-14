@@ -14,15 +14,15 @@ const router = express.Router();
 
 router.use(protect);
 
-router.get('/inquiries', authorize(ROLES.SUPER_ADMIN, ROLES.PRINCIPAL, ROLES.ADMISSION_OFFICER, ROLES.ADMIN_STAFF), getInquiries);
+router.get('/inquiries', authorize(ROLES.SUPER_ADMIN, ROLES.SCHOOL_OWNER, ROLES.PRINCIPAL, ROLES.VICE_PRINCIPAL, ROLES.ADMISSION_OFFICER, ROLES.ADMIN_STAFF, ROLES.RECEPTIONIST), getInquiries);
 
-router.post('/inquiries', authorize(ROLES.SUPER_ADMIN, ROLES.PRINCIPAL, ROLES.ADMISSION_OFFICER, ROLES.ADMIN_STAFF, ROLES.RECEPTIONIST), createInquiry);
+router.post('/inquiries', authorize(ROLES.SUPER_ADMIN, ROLES.SCHOOL_OWNER, ROLES.PRINCIPAL, ROLES.VICE_PRINCIPAL, ROLES.ADMISSION_OFFICER, ROLES.ADMIN_STAFF, ROLES.RECEPTIONIST), createInquiry);
 
-router.patch('/inquiries/:id', authorize(ROLES.SUPER_ADMIN, ROLES.PRINCIPAL, ROLES.ADMISSION_OFFICER), updateInquiryStatus);
+router.patch('/inquiries/:id', authorize(ROLES.SUPER_ADMIN, ROLES.SCHOOL_OWNER, ROLES.PRINCIPAL, ROLES.VICE_PRINCIPAL, ROLES.ADMISSION_OFFICER, ROLES.ADMIN_STAFF), updateInquiryStatus);
 
-router.post('/inquiries/:id/convert', authorize(ROLES.SUPER_ADMIN, ROLES.PRINCIPAL, ROLES.ADMISSION_OFFICER), convertInquiryToAdmission);
+router.post('/inquiries/:id/convert', authorize(ROLES.SUPER_ADMIN, ROLES.SCHOOL_OWNER, ROLES.PRINCIPAL, ROLES.ADMISSION_OFFICER, ROLES.ADMIN_STAFF), convertInquiryToAdmission);
 
-router.get('/stats', authorize(ROLES.SUPER_ADMIN, ROLES.PRINCIPAL, ROLES.ADMISSION_OFFICER), getAdmissionFunnelStats);
+router.get('/stats', authorize(ROLES.SUPER_ADMIN, ROLES.SCHOOL_OWNER, ROLES.PRINCIPAL, ROLES.VICE_PRINCIPAL, ROLES.ADMISSION_OFFICER, ROLES.ADMIN_STAFF, ROLES.RECEPTIONIST), getAdmissionFunnelStats);
 
 export default router;
 

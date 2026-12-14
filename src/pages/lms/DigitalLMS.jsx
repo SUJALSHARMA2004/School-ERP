@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import Modal from '../../components/common/Modal';
@@ -8,19 +9,19 @@ import {
   BookOpen,
   PlusCircle,
   Search,
-  Calendar,
-  Clock,
   CheckCircle,
   FileText,
   Download,
   Users,
-  Award,
-  Sparkles,
-  ExternalLink,
+  Upload,
   Check
 } from 'lucide-react';
 
 export const DigitalLMS = () => {
+  const { user } = useAuth();
+  const isStudent = user?.role === 'student';
+  const canManageHomework = !['student', 'parent'].includes(user?.role);
+
   const [activeTab, setActiveTab] = useState('homework');
   const [homeworkList, setHomeworkList] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -30,9 +31,11 @@ export const DigitalLMS = () => {
   // Modals
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showSubmissionsModal, setShowSubmissionsModal] = useState(false);
+  const [showStudentSubmitModal, setShowStudentSubmitModal] = useState(false);
   const [selectedHomework, setSelectedHomework] = useState(null);
   const [submissions, setSubmissions] = useState([]);
   const [submissionsLoading, setSubmissionsLoading] = useState(false);
+  const [studentNotes, setStudentNotes] = useState('');
 
   // Evaluation state
   const [evaluatingSub, setEvaluatingSub] = useState(null);
@@ -116,6 +119,29 @@ export const DigitalLMS = () => {
     }
   };
 
+  const handleStudentSubmit = async (e) => {
+    e.preventDefault();
+    if (!selectedHomework) return;
+    try {
+      setSubmitting(true);
+      const res = await api.post('/portal/student/submit-homework', {
+        homeworkId: selectedHomework._id,
+        studentNotes
+      });
+      if (res.data.success) {
+        setActionSuccess('Assignment solution submitted to teacher gradebook.');
+        setShowStudentSubmitModal(false);
+        setStudentNotes('');
+        fetchHomework();
+        setTimeout(() => setActionSuccess(''), 4000);
+      }
+    } catch (err) {
+      alert(err.response?.data?.message || 'Error submitting assignment.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleEvaluate = async (subId) => {
     try {
       const res = await api.post(`/academics/homework/submissions/${subId}/evaluate`, {
@@ -125,7 +151,6 @@ export const DigitalLMS = () => {
       if (res.data.success) {
         setActionSuccess(`Submission evaluated: ${evalMarks}/${selectedHomework?.maxMarks}`);
         setEvaluatingSub(null);
-        // Refresh submissions
         const subRes = await api.get(`/academics/homework/${selectedHomework._id}/submissions`);
         if (subRes.data.success) {
           setSubmissions(subRes.data.data);
@@ -140,7 +165,7 @@ export const DigitalLMS = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/95 p-6 rounded-3xl border border-slate-200/90 shadow-sm">
         <div className="flex items-center space-x-3.5">
           <img
             src="/assets/school-logo.png"
@@ -156,34 +181,36 @@ export const DigitalLMS = () => {
               Digital Homework, Submissions & Study Vault
             </h1>
             <p className="text-xs text-slate-500 mt-0.5 font-medium">
-              Career Convent High School Garhi • Online homework assignments, student submissions, evaluation rubrics, and MP Board syllabus resources.
+              Career Convent High School Garhi • Online homework assignments, submissions, evaluation rubrics & MP Board study materials.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Button
-            variant="primary"
-            icon={PlusCircle}
-            onClick={() => setShowCreateModal(true)}
-            size="sm"
-            className="shadow-sm font-bold text-xs"
-          >
-            Assign New Homework
-          </Button>
-        </div>
+        {canManageHomework && (
+          <div className="flex items-center gap-3">
+            <Button
+              variant="primary"
+              icon={PlusCircle}
+              onClick={() => setShowCreateModal(true)}
+              size="sm"
+              className="shadow-sm font-bold text-xs"
+            >
+              Assign New Homework
+            </Button>
+          </div>
+        )}
       </div>
 
       {/* Success Notification Alert */}
       {actionSuccess && (
-        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-between animate-fade-in">
+        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <CheckCircle className="w-5 h-5 flex-shrink-0" />
-            <span className="text-sm font-medium">{actionSuccess}</span>
+            <CheckCircle className="w-5 h-5 flex-shrink-0 text-emerald-600" />
+            <span className="text-sm font-semibold">{actionSuccess}</span>
           </div>
           <button
             onClick={() => setActionSuccess('')}
-            className="text-xs text-emerald-400/80 hover:text-emerald-300 font-semibold uppercase"
+            className="text-xs text-emerald-700 hover:underline font-bold uppercase"
           >
             Dismiss
           </button>
@@ -191,13 +218,13 @@ export const DigitalLMS = () => {
       )}
 
       {/* Tabs */}
-      <div className="border-b border-slate-800 flex items-center space-x-6 text-sm font-semibold">
+      <div className="border-b border-slate-200 flex items-center space-x-6 text-sm font-bold">
         <button
           onClick={() => setActiveTab('homework')}
           className={`pb-3 transition-colors border-b-2 flex items-center space-x-2 ${
             activeTab === 'homework'
-              ? 'border-emerald-500 text-emerald-400'
-              : 'border-transparent text-slate-400 hover:text-slate-200'
+              ? 'border-brand-600 text-brand-700'
+              : 'border-transparent text-slate-500 hover:text-slate-900'
           }`}
         >
           <BookOpen className="w-4 h-4" />
@@ -208,8 +235,8 @@ export const DigitalLMS = () => {
           onClick={() => setActiveTab('notes')}
           className={`pb-3 transition-colors border-b-2 flex items-center space-x-2 ${
             activeTab === 'notes'
-              ? 'border-emerald-500 text-emerald-400'
-              : 'border-transparent text-slate-400 hover:text-slate-200'
+              ? 'border-brand-600 text-brand-700'
+              : 'border-transparent text-slate-500 hover:text-slate-900'
           }`}
         >
           <FileText className="w-4 h-4" />
@@ -220,16 +247,16 @@ export const DigitalLMS = () => {
       {activeTab === 'homework' && (
         <div className="space-y-4">
           {/* Filters & Search */}
-          <div className="bg-slate-900/90 border border-slate-800 p-4 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="bg-white/95 border border-slate-200/90 p-4 rounded-2xl shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center space-x-2 w-full md:w-auto">
               {['all', 'Class 10', 'Class 9', 'Class 8'].map((c) => (
                 <button
                   key={c}
                   onClick={() => setSelectedClass(c)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                     selectedClass === c
-                      ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-500/20'
-                      : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white'
+                      ? 'bg-brand-600 text-white shadow-sm'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
                   }`}
                 >
                   {c === 'all' ? 'All Classes' : c}
@@ -244,82 +271,92 @@ export const DigitalLMS = () => {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search homework title, subject..."
-                className="w-full bg-slate-950 border border-slate-700/80 rounded-lg pl-9 pr-4 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-brand-600"
               />
             </div>
           </div>
 
           {/* Homework Cards Grid */}
           {loading ? (
-            <div className="p-8 space-y-3">
+            <div className="p-8 space-y-3 bg-white rounded-3xl border border-slate-200">
               <LoadingSkeleton className="h-6 w-1/3" />
               <LoadingSkeleton className="h-20 w-full" />
               <LoadingSkeleton className="h-20 w-full" />
             </div>
           ) : homeworkList.length === 0 ? (
-            <div className="bg-slate-900/90 border border-slate-800 p-12 rounded-xl text-center space-y-3">
-              <BookOpen className="w-12 h-12 text-slate-600 mx-auto" />
-              <h3 className="text-base font-semibold text-white">No Homework Assigned</h3>
-              <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                No active homework matches your filter. Click 'Assign New Homework' to create tasks for your classes.
+            <div className="bg-white/95 border border-slate-200/90 p-12 rounded-3xl text-center space-y-3 shadow-sm">
+              <BookOpen className="w-12 h-12 text-slate-300 mx-auto" />
+              <h3 className="text-base font-bold text-slate-900">No Homework Assigned</h3>
+              <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                No active homework matches your filter.
               </p>
-              <Button
-                variant="outline"
-                size="sm"
-                icon={PlusCircle}
-                onClick={() => setShowCreateModal(true)}
-              >
-                Assign Homework
-              </Button>
+              {canManageHomework && (
+                <Button variant="secondary" size="sm" icon={PlusCircle} onClick={() => setShowCreateModal(true)}>
+                  Assign Homework
+                </Button>
+              )}
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {homeworkList.map((hw) => (
                 <div
                   key={hw._id}
-                  className="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl shadow-sm space-y-4 hover:border-slate-700 transition-colors"
+                  className="bg-white/95 border border-slate-200/90 p-5 rounded-3xl shadow-sm space-y-4 hover:border-brand-300 transition-colors"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-2xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                    <span className="text-2xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
                       {hw.subjectName}
                     </span>
-                    <span className="text-2xs font-mono font-bold text-slate-300">
+                    <span className="text-2xs font-mono font-bold text-slate-600">
                       Max: {hw.maxMarks} M
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-bold text-white line-clamp-1">{hw.title}</h3>
-                    <p className="text-xs text-slate-400 mt-1 line-clamp-2">{hw.description}</p>
+                    <h3 className="text-sm font-bold text-slate-900 line-clamp-1">{hw.title}</h3>
+                    <p className="text-xs text-slate-500 mt-1 line-clamp-2">{hw.description}</p>
                   </div>
 
-                  <div className="p-3 bg-slate-950/80 rounded-xl border border-slate-800/80 space-y-1.5 text-xs text-slate-400">
+                  <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-1.5 text-xs text-slate-500">
                     <div className="flex justify-between">
                       <span>Target:</span>
-                      <span className="text-white font-medium">{hw.className} ({hw.sectionName})</span>
+                      <span className="text-slate-900 font-semibold">{hw.className} ({hw.sectionName})</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Faculty:</span>
-                      <span className="text-slate-300">{hw.teacherName}</span>
+                      <span className="text-slate-700 font-medium">{hw.teacherName}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Due Date:</span>
-                      <span className="text-amber-400 font-semibold">{hw.dueDate}</span>
+                      <span className="text-amber-700 font-bold">{hw.dueDate}</span>
                     </div>
                   </div>
 
-                  <div className="pt-2 flex items-center justify-between border-t border-slate-800">
-                    <div className="flex items-center space-x-1.5 text-xs font-medium text-slate-400">
-                      <Users className="w-3.5 h-3.5 text-blue-400" />
+                  <div className="pt-2 flex items-center justify-between border-t border-slate-100">
+                    <div className="flex items-center space-x-1.5 text-xs font-semibold text-slate-500">
+                      <Users className="w-3.5 h-3.5 text-brand-600" />
                       <span>{hw.submissionCount || 1} Submissions</span>
                     </div>
 
-                    <button
-                      onClick={() => handleOpenSubmissions(hw)}
-                      className="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-800 text-slate-200 hover:bg-emerald-600 hover:text-white transition-all flex items-center space-x-1"
-                    >
-                      <span>Review & Grade</span>
-                    </button>
+                    {isStudent ? (
+                      <button
+                        onClick={() => {
+                          setSelectedHomework(hw);
+                          setShowStudentSubmitModal(true);
+                        }}
+                        className="px-3 py-1.5 text-xs font-bold rounded-xl bg-brand-600 text-white hover:bg-brand-700 transition-all flex items-center space-x-1"
+                      >
+                        <Upload className="w-3 h-3" />
+                        <span>Submit Work</span>
+                      </button>
+                    ) : canManageHomework ? (
+                      <button
+                        onClick={() => handleOpenSubmissions(hw)}
+                        className="px-3 py-1.5 text-xs font-bold rounded-xl bg-slate-100 text-slate-700 hover:bg-emerald-600 hover:text-white transition-all flex items-center space-x-1"
+                      >
+                        <span>Review & Grade</span>
+                      </button>
+                    ) : null}
                   </div>
                 </div>
               ))}
@@ -339,18 +376,18 @@ export const DigitalLMS = () => {
             { title: 'First Flight: Two Stories about Flying Grammar Analysis', subject: 'English Language', pages: '16 Pages PDF', downloads: 95 },
             { title: 'Computer Applications: HTML, CSS & Cyber Ethics Guide', subject: 'IT Code 402', pages: '32 Pages PDF', downloads: 120 }
           ].map((note, idx) => (
-            <div key={idx} className="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl shadow-sm space-y-3">
+            <div key={idx} className="bg-white/95 border border-slate-200/90 p-5 rounded-3xl shadow-sm space-y-3">
               <div className="flex items-center justify-between">
                 <Badge variant="purple">{note.subject}</Badge>
-                <span className="text-2xs text-slate-400 font-mono">{note.pages}</span>
+                <span className="text-2xs text-slate-500 font-mono font-semibold">{note.pages}</span>
               </div>
-              <h4 className="text-sm font-bold text-white line-clamp-2">{note.title}</h4>
-              <p className="text-xs text-slate-400">Verified MP Board (MPBSE) / NCERT curriculum revision material prepared by Senior Faculty.</p>
-              <div className="pt-3 border-t border-slate-800 flex justify-between items-center text-xs">
-                <span className="text-2xs text-slate-500">{note.downloads} Student Downloads</span>
+              <h4 className="text-sm font-bold text-slate-900 line-clamp-2">{note.title}</h4>
+              <p className="text-xs text-slate-500">Verified MP Board (MPBSE) / NCERT curriculum revision material prepared by Senior Faculty.</p>
+              <div className="pt-3 border-t border-slate-100 flex justify-between items-center text-xs">
+                <span className="text-2xs text-slate-500 font-medium">{note.downloads} Student Downloads</span>
                 <button
                   onClick={() => alert(`Downloading verified MP Board (MPBSE) syllabus material: ${note.title}`)}
-                  className="px-2.5 py-1 rounded-lg bg-purple-600/20 text-purple-300 hover:bg-purple-600 hover:text-white transition-colors flex items-center space-x-1 text-2xs font-semibold"
+                  className="px-2.5 py-1 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-600 hover:text-white transition-colors flex items-center space-x-1 text-2xs font-bold"
                 >
                   <Download className="w-3 h-3" />
                   <span>Download PDF</span>
@@ -371,13 +408,11 @@ export const DigitalLMS = () => {
         <form onSubmit={handleCreateHomework} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
-                Target Class *
-              </label>
+              <label className="text-xs font-bold text-slate-700 block mb-1">Target Class *</label>
               <select
                 value={createForm.className}
                 onChange={(e) => setCreateForm({ ...createForm, className: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-medium"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs text-slate-900 focus:outline-none focus:border-brand-600 font-medium"
               >
                 <option value="Class 10">Class 10</option>
                 <option value="Class 9">Class 9</option>
@@ -387,13 +422,11 @@ export const DigitalLMS = () => {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
-                Section *
-              </label>
+              <label className="text-xs font-bold text-slate-700 block mb-1">Section *</label>
               <select
                 value={createForm.sectionName}
                 onChange={(e) => setCreateForm({ ...createForm, sectionName: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-medium"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs text-slate-900 focus:outline-none focus:border-brand-600 font-medium"
               >
                 <option value="A">Section A</option>
                 <option value="B">Section B</option>
@@ -402,65 +435,55 @@ export const DigitalLMS = () => {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">
-              Subject Name *
-            </label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">Subject Name *</label>
             <input
               type="text"
               required
               value={createForm.subjectName}
               onChange={(e) => setCreateForm({ ...createForm, subjectName: e.target.value })}
               placeholder="e.g. Science (Physics)"
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-brand-600"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">
-              Homework Title *
-            </label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">Homework Title *</label>
             <input
               type="text"
               required
               value={createForm.title}
               onChange={(e) => setCreateForm({ ...createForm, title: e.target.value })}
               placeholder="e.g. Spherical Mirrors Ray Diagram Problem Set"
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-brand-600"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">
-              Instructions & Questions *
-            </label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">Instructions & Questions *</label>
             <textarea
               rows={3}
               required
               value={createForm.description}
               onChange={(e) => setCreateForm({ ...createForm, description: e.target.value })}
               placeholder="Describe tasks, required derivations, diagrams, and formatting guidelines..."
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-brand-600"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
-                Submission Due Date *
-              </label>
+              <label className="text-xs font-bold text-slate-700 block mb-1">Submission Due Date *</label>
               <input
                 type="date"
                 required
                 value={createForm.dueDate}
                 onChange={(e) => setCreateForm({ ...createForm, dueDate: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-brand-600"
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
-                Maximum Evaluation Marks *
-              </label>
+              <label className="text-xs font-bold text-slate-700 block mb-1">Maximum Marks *</label>
               <input
                 type="number"
                 required
@@ -468,34 +491,23 @@ export const DigitalLMS = () => {
                 max="100"
                 value={createForm.maxMarks}
                 onChange={(e) => setCreateForm({ ...createForm, maxMarks: Number(e.target.value) })}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-mono font-bold"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-brand-600 font-mono font-bold"
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-800">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setShowCreateModal(false)}
-            >
+          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-200">
+            <Button type="button" variant="secondary" size="sm" onClick={() => setShowCreateModal(false)}>
               Cancel
             </Button>
-            <Button
-              type="submit"
-              variant="primary"
-              size="sm"
-              loading={submitting}
-              className="bg-emerald-600 hover:bg-emerald-500"
-            >
+            <Button type="submit" variant="primary" size="sm" loading={submitting}>
               Assign to Class
             </Button>
           </div>
         </form>
       </Modal>
 
-      {/* MODAL 2: Review & Grade Submissions */}
+      {/* MODAL 2: Review & Grade Submissions (Teacher/Admin) */}
       <Modal
         isOpen={showSubmissionsModal}
         onClose={() => setShowSubmissionsModal(false)}
@@ -506,26 +518,27 @@ export const DigitalLMS = () => {
           <div className="p-8 space-y-3">
             <LoadingSkeleton className="h-6 w-1/3" />
             <LoadingSkeleton className="h-16 w-full" />
-            <LoadingSkeleton className="h-16 w-full" />
           </div>
         ) : submissions.length === 0 ? (
-          <div className="p-8 text-center text-slate-400 text-xs">
+          <div className="p-8 text-center text-slate-500 text-xs">
             No student submissions received yet for this homework assignment.
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="divide-y divide-slate-800">
+            <div className="divide-y divide-slate-200">
               {submissions.map((sub) => (
                 <div key={sub._id} className="py-3.5 space-y-2">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-xs font-bold text-white">{sub.studentName}</h4>
-                      <p className="text-2xs text-slate-400 font-mono">Admission: {sub.admissionNumber} • Submitted: {new Date(sub.submissionDate).toLocaleDateString()}</p>
+                      <h4 className="text-xs font-bold text-slate-900">{sub.studentName}</h4>
+                      <p className="text-2xs text-slate-500 font-mono">
+                        Admission: {sub.admissionNumber} • Submitted: {new Date(sub.submissionDate).toLocaleDateString()}
+                      </p>
                     </div>
 
                     <div>
                       {sub.evaluationStatus === 'Evaluated' ? (
-                        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-bold">
+                        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-mono font-bold">
                           <Check className="w-3 h-3" />
                           <span>{sub.marksObtained} / {selectedHomework?.maxMarks} M</span>
                         </span>
@@ -533,10 +546,10 @@ export const DigitalLMS = () => {
                         <button
                           onClick={() => {
                             setEvaluatingSub(sub._id);
-                            setEvalMarks(String(selectedHomework?.maxMarks - 2));
+                            setEvalMarks(String((selectedHomework?.maxMarks || 20) - 2));
                             setEvalRemarks('Well structured derivations and clean work.');
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white hover:bg-emerald-500 text-xs font-semibold"
+                          className="px-2.5 py-1 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-bold"
                         >
                           Grade Solution
                         </button>
@@ -544,16 +557,15 @@ export const DigitalLMS = () => {
                     </div>
                   </div>
 
-                  <p className="text-xs text-slate-300 bg-slate-950 p-2.5 rounded-lg border border-slate-800">
-                    "{sub.submissionText || 'Completed questions with step-by-step calculations.'}"
+                  <p className="text-xs text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                    "{sub.submissionText || sub.studentNotes || 'Completed questions with step-by-step calculations.'}"
                   </p>
 
-                  {/* Grading Inline Form */}
                   {evaluatingSub === sub._id && (
-                    <div className="p-3 bg-emerald-950/30 border border-emerald-800/50 rounded-xl space-y-3 mt-2">
+                    <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl space-y-3 mt-2">
                       <div className="flex items-center space-x-3">
                         <div className="w-32">
-                          <label className="text-3xs font-semibold text-emerald-300 block mb-1">
+                          <label className="text-3xs font-bold text-emerald-800 block mb-1">
                             Marks (Max {selectedHomework?.maxMarks})
                           </label>
                           <input
@@ -561,36 +573,27 @@ export const DigitalLMS = () => {
                             max={selectedHomework?.maxMarks}
                             value={evalMarks}
                             onChange={(e) => setEvalMarks(e.target.value)}
-                            className="w-full bg-slate-950 border border-emerald-700 rounded-lg px-2 py-1 text-xs text-white font-mono font-bold"
+                            className="w-full bg-white border border-emerald-300 rounded-lg px-2 py-1 text-xs text-slate-900 font-mono font-bold"
                           />
                         </div>
                         <div className="flex-1">
-                          <label className="text-3xs font-semibold text-emerald-300 block mb-1">
+                          <label className="text-3xs font-bold text-emerald-800 block mb-1">
                             Teacher Feedback Remarks
                           </label>
                           <input
                             type="text"
                             value={evalRemarks}
                             onChange={(e) => setEvalRemarks(e.target.value)}
-                            className="w-full bg-slate-950 border border-emerald-700 rounded-lg px-2 py-1 text-xs text-white"
+                            className="w-full bg-white border border-emerald-300 rounded-lg px-2 py-1 text-xs text-slate-900"
                           />
                         </div>
                       </div>
 
                       <div className="flex justify-end space-x-2">
-                        <Button
-                          size="xs"
-                          variant="outline"
-                          onClick={() => setEvaluatingSub(null)}
-                        >
+                        <Button size="xs" variant="secondary" onClick={() => setEvaluatingSub(null)}>
                           Cancel
                         </Button>
-                        <Button
-                          size="xs"
-                          variant="primary"
-                          className="bg-emerald-600 hover:bg-emerald-500"
-                          onClick={() => handleEvaluate(sub._id)}
-                        >
+                        <Button size="xs" variant="primary" onClick={() => handleEvaluate(sub._id)}>
                           Submit Grade
                         </Button>
                       </div>
@@ -600,21 +603,52 @@ export const DigitalLMS = () => {
               ))}
             </div>
 
-            <div className="pt-3 border-t border-slate-800 flex justify-end">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setShowSubmissionsModal(false)}
-              >
+            <div className="pt-3 border-t border-slate-200 flex justify-end">
+              <Button variant="secondary" size="sm" onClick={() => setShowSubmissionsModal(false)}>
                 Done
               </Button>
             </div>
           </div>
         )}
       </Modal>
+
+      {/* MODAL 3: Student Submit Assignment */}
+      <Modal
+        isOpen={showStudentSubmitModal}
+        onClose={() => setShowStudentSubmitModal(false)}
+        title={`Submit Assignment: ${selectedHomework?.title}`}
+        maxWidth="max-w-md"
+      >
+        <form onSubmit={handleStudentSubmit} className="space-y-4">
+          <div className="p-3 bg-brand-50 border border-brand-200 rounded-xl text-xs text-brand-900">
+            <span className="font-bold uppercase text-2xs">{selectedHomework?.subjectName}</span>
+            <p className="font-bold mt-0.5">{selectedHomework?.title}</p>
+          </div>
+          <div>
+            <label className="text-xs font-bold text-slate-700 block mb-1">
+              Answer Summary / Notes for Teacher *
+            </label>
+            <textarea
+              rows={4}
+              required
+              value={studentNotes}
+              onChange={(e) => setStudentNotes(e.target.value)}
+              placeholder="Write your solutions summary or notes here..."
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-brand-600"
+            />
+          </div>
+          <div className="flex justify-end space-x-2 pt-3 border-t border-slate-200">
+            <Button type="button" variant="secondary" size="sm" onClick={() => setShowStudentSubmitModal(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="primary" size="sm" loading={submitting}>
+              Submit Assignment
+            </Button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 };
 
 export default DigitalLMS;
-

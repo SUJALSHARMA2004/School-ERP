@@ -13,8 +13,8 @@ export const authorize = (...allowedRoles) => {
       });
     }
 
-    // Super Admin has master bypass authority
-    if (req.user.role === ROLES.SUPER_ADMIN) {
+    // Super Admin and School Owner have master institutional authority
+    if (req.user.role === ROLES.SUPER_ADMIN || req.user.role === ROLES.SCHOOL_OWNER) {
       return next();
     }
 

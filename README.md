@@ -53,8 +53,8 @@ A production-ready, highly modular, scalable, and secure School ERP platform eng
 |---|---|---|---|
 | **Super Admin** | `superadmin@schoolerp.in` | `Admin@123` | Institutional Master Console, Telemetry, Multi-Branch, Audit Logs |
 | **School Owner** | `owner@schoolerp.in` | `Admin@123` | High-level financial analytics, revenue, recruitment approvals |
-| **Principal** | `principal@schoolerp.in` | `Principal@123` | School-wide approvals, staff reviews, notices, academic leadership |
-| **Teacher** | `teacher@schoolerp.in` | `Teacher@123` | Class registers, CBSE marks entry, homework, student remarks |
+| **Principal** | `principal@schoolerp.in` | `Admin@123` | School-wide approvals, staff reviews, notices, academic leadership |
+| **Teacher** | `teacher@schoolerp.in` | `Teacher@123` | Class registers, MP Board marks entry, homework, student remarks |
 | **Student** | `student@schoolerp.in` | `Student@123` | Digital ID card, timetable, online LMS, exam results, report cards |
 | **Parent** | `parent@schoolerp.in` | `Parent@123` | Multi-child switcher, fee dues, attendance tracking, report cards |
 | **Accountant** | `accountant@schoolerp.in` | `Admin@123` | Tuition invoicing, payments, receipts, balance ledgers |

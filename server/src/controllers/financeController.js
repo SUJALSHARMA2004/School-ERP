@@ -3,6 +3,7 @@ import FeeStructure from '../models/FeeStructure.js';
 import PaymentTransaction from '../models/PaymentTransaction.js';
 import SchoolExpense from '../models/SchoolExpense.js';
 import Student from '../models/Student.js';
+import Parent from '../models/Parent.js';
 import { INVOICE_STATUS, PAYMENT_MODES } from '../config/constants.js';
 
 /**
@@ -60,6 +61,16 @@ export const getInvoices = async (req, res, next) => {
 
     if (status && status !== 'all') {
       query.status = status;
+    }
+
+    // Scope invoices for parent users to their linked child(ren)
+    if (req.user.role === 'parent') {
+      const parentDoc = await Parent.findOne({
+        $or: [{ userId: req.user._id }, { fatherEmail: req.user.email }]
+      });
+      if (parentDoc?.studentIds?.length) {
+        query.studentId = { $in: parentDoc.studentIds };
+      }
     }
 
     let invoices = await FeeInvoice.find(query);
@@ -238,13 +249,40 @@ export const getFeeReceipt = async (req, res, next) => {
   try {
     const { receiptNumber } = req.params;
 
-    const transaction = await PaymentTransaction.findOne({ receiptNumber });
+    let transaction = await PaymentTransaction.findOne({
+      $or: [
+        { receiptNumber },
+        { invoiceNumber: receiptNumber },
+        { feeInvoiceId: receiptNumber }
+      ]
+    });
+
+    let invoice = transaction
+      ? await FeeInvoice.findById(transaction.feeInvoiceId)
+      : await FeeInvoice.findOne({ $or: [{ invoiceNumber: receiptNumber }, { _id: receiptNumber }] });
+
+    if (!transaction && invoice && Number(invoice.paidAmount || 0) > 0) {
+      const stu = invoice.studentId ? await Student.findById(invoice.studentId) : null;
+      transaction = {
+        receiptNumber: `RCP-${invoice.invoiceNumber}`,
+        invoiceNumber: invoice.invoiceNumber,
+        feeInvoiceId: invoice._id,
+        studentId: invoice.studentId,
+        studentName: stu ? `${stu.firstName} ${stu.lastName}` : 'Enrolled Student',
+        admissionNumber: stu?.admissionNumber || 'ADM-2026-001',
+        amountPaid: invoice.paidAmount,
+        paymentDate: invoice.updatedAt || invoice.createdAt || new Date().toISOString(),
+        paymentMode: 'Online / Counter Settlement',
+        transactionReference: `LEDGER-${invoice.invoiceNumber}`,
+        remarks: `${invoice.billingCycle} fee settlement`
+      };
+    }
+
     if (!transaction) {
       return res.status(404).json({ success: false, message: 'Payment transaction receipt not found.' });
     }
 
-    const invoice = await FeeInvoice.findById(transaction.feeInvoiceId);
-    const student = await Student.findById(transaction.studentId);
+    const student = transaction.studentId ? await Student.findById(transaction.studentId) : null;
 
     res.json({
       success: true,

@@ -15,7 +15,7 @@ api.interceptors.request.use(
       config.headers.Authorization = `Bearer ${token}`;
     }
     const activeBranchId = localStorage.getItem('school_erp_active_branch');
-    if (activeBranchId) {
+    if (activeBranchId && activeBranchId !== 'all' && activeBranchId !== 'main' && activeBranchId !== 'gurugram') {
       config.headers['x-branch-id'] = activeBranchId;
     }
     return config;
@@ -32,6 +32,8 @@ api.interceptors.response.use(
       if (window.location.pathname !== '/login') {
         localStorage.removeItem('school_erp_token');
         localStorage.removeItem('school_erp_user');
+        localStorage.removeItem('school_erp_root_token');
+        localStorage.removeItem('school_erp_active_branch');
         window.location.href = '/login?expired=true';
       }
     }
@@ -40,4 +42,3 @@ api.interceptors.response.use(
 );
 
 export default api;
-
