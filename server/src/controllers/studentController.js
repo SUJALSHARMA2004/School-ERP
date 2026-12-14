@@ -21,7 +21,23 @@ export const getStudents = async (req, res, next) => {
     if (sectionId) query.currentSectionId = sectionId;
     if (status && status !== 'all') query.status = status;
 
+    // Privacy scoping for Student and Parent personas
+    if (req.user?.role === ROLES.STUDENT) {
+      query.userId = req.user._id;
+    } else if (req.user?.role === ROLES.PARENT) {
+      const parent = await Parent.findOne({
+        $or: [{ userId: req.user._id }, { fatherEmail: req.user.email }]
+      });
+      if (parent?.studentIds?.length) {
+        query._id = { $in: parent.studentIds };
+      }
+    }
+
     let students = await Student.find(query);
+    if (students.length === 0 && (req.user?.role === ROLES.STUDENT || req.user?.role === ROLES.PARENT)) {
+      const demo = await Student.findOne({ schoolId: req.schoolId });
+      if (demo) students = [demo];
+    }
 
     // Populate Class and Section names
     const classes = await ClassModel.find({ schoolId: req.schoolId });

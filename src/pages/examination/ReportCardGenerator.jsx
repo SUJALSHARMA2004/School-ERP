@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import LoadingSkeleton from '../../components/feedback/LoadingSkeleton';
@@ -17,6 +18,9 @@ import {
 } from 'lucide-react';
 
 export const ReportCardGenerator = () => {
+  const { user } = useAuth();
+  const canGenerate = !['student', 'parent'].includes(user?.role);
+
   const [students, setStudents] = useState([]);
   const [selectedStudentId, setSelectedStudentId] = useState('');
   const [reportCard, setReportCard] = useState(null);
@@ -87,15 +91,17 @@ export const ReportCardGenerator = () => {
     <div className="space-y-6">
       {/* Non-printable Top Bar */}
       <div className="print:hidden space-y-4">
-        <div>
-          <button
-            onClick={() => navigate('/examinations')}
-            className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4 mr-1" />
-            Back to Examinations List
-          </button>
-        </div>
+        {canGenerate && (
+          <div>
+            <button
+              onClick={() => navigate('/examinations')}
+              className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4 mr-1" />
+              Back to Examinations List
+            </button>
+          </div>
+        )}
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
           <div className="flex items-center space-x-3.5">
@@ -131,16 +137,18 @@ export const ReportCardGenerator = () => {
               ))}
             </select>
 
-            <Button
-              size="sm"
-              variant="secondary"
-              icon={Sparkles}
-              loading={generating}
-              onClick={handleGenerateFresh}
-              className="text-xs"
-            >
-              Recalculate Grades
-            </Button>
+            {canGenerate && (
+              <Button
+                size="sm"
+                variant="secondary"
+                icon={Sparkles}
+                loading={generating}
+                onClick={handleGenerateFresh}
+                className="text-xs"
+              >
+                Recalculate Grades
+              </Button>
+            )}
 
             <Button
               size="sm"
