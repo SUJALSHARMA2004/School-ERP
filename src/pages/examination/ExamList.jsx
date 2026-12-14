@@ -31,7 +31,7 @@ export const ExamList = () => {
     examType: 'Half_Yearly',
     startDate: new Date().toISOString().split('T')[0],
     endDate: new Date(Date.now() + 86400000 * 14).toISOString().split('T')[0],
-    gradingSystem: 'CBSE_CCE'
+    gradingSystem: 'MPBSE_Standard'
   });
 
   // Subject Schedule Form
@@ -85,7 +85,7 @@ export const ExamList = () => {
           examType: 'Half_Yearly',
           startDate: new Date().toISOString().split('T')[0],
           endDate: new Date(Date.now() + 86400000 * 14).toISOString().split('T')[0],
-          gradingSystem: 'CBSE_CCE'
+          gradingSystem: 'MPBSE_Standard'
         });
         fetchExams();
       }

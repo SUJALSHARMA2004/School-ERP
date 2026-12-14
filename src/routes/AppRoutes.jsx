@@ -47,26 +47,6 @@ import AiAcademicAssistant from '../pages/ai/AiAcademicAssistant';
 import InstitutionalAnalytics from '../pages/analytics/InstitutionalAnalytics';
 import StudentCounseling from '../pages/counseling/StudentCounseling';
 
-import ModulePlaceholder from '../pages/common/ModulePlaceholder';
-import {
-  GraduationCap,
-  Users,
-  CalendarCheck,
-  Award,
-  CreditCard,
-  BookOpen,
-  Bus,
-  Library,
-  Briefcase,
-  Layers,
-  Building,
-  HeartPulse,
-  Smile,
-  DoorOpen,
-  Sparkles,
-  BarChart3
-} from 'lucide-react';
-
 const ProtectedRoute = ({ children }) => {
   const { user, loading, isAuthenticated } = useAuth();
 
